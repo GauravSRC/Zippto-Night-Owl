@@ -11,9 +11,17 @@ def main():
         "doctor", help="Check required input files without writing anything"
     )
     doctor.add_argument("--data-dir", type=Path, help="Directory containing orders.csv")
+    build = commands.add_parser("run", help="Rebuild local analysis from the immutable inputs")
+    build.add_argument("--data-dir", type=Path)
+    build.add_argument("--output-dir", type=Path, default=Path("artifacts"))
     args = parser.parse_args()
     try:
         root = data_path(args.data_dir)
+        if args.command == "run":
+            from .pipeline import run
+
+            print("Reports written to", run(root, args.output_dir))
+            return
     except (OSError, ValueError) as exc:
         parser.error(str(exc))
     print(f"Found {len(REQUIRED)} nonempty inputs in {root}")

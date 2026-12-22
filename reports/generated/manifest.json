@@ -1,0 +1,64 @@
+{
+  "source": "Zippto Night Owl v1.1",
+  "files": {
+    "README.md": {
+      "bytes": 810,
+      "sha256": "a26302af0458a483b89f3dcfd8d970adb097de0d5f43f3168236ec2bae2c2107"
+    },
+    "cost_rider_by_hour.csv": {
+      "bytes": 208,
+      "sha256": "4f8ba6517b8b0ee5b9c973fd2251528237cc6de68f49ccd79a35f2b010ec9340"
+    },
+    "cost_sheet.json": {
+      "bytes": 324,
+      "sha256": "fc6edd8559a59e517c8d1db386a632f9e3e6b2519b9c3c671a541ebe90a920e7"
+    },
+    "customers.csv": {
+      "bytes": 1172579,
+      "sha256": "27f8a912c85715843d158ba13d9fd1bff4f69c5de262e88b216a5da3da02323a"
+    },
+    "experiment_assignment.csv": {
+      "bytes": 1260629,
+      "sha256": "93f293de82d980d78f0d2a9793a25604db3c3939819ba5575467c3433e50a721"
+    },
+    "orders.csv": {
+      "bytes": 36922116,
+      "sha256": "edc4f4fe34450a0651fdc2e34a60a2aca5d440c7de36e5461391f58b191b643a"
+    },
+    "questions.md": {
+      "bytes": 1811,
+      "sha256": "182127572eda790da460d73f006decd3d777f2bfa7633bf92853fa56c13bb916"
+    },
+    "riders.csv": {
+      "bytes": 4094,
+      "sha256": "08f1467ad0ae74ebe0b993a83b5646badde1343a4dbf73bbf1af531f36f2bfa9"
+    },
+    "stores.csv": {
+      "bytes": 628,
+      "sha256": "1cb786716e2d85a68eefa7f1b2af90df827f821b33f6dbe6423703759534adfc"
+    }
+  },
+  "contract": {
+    "start": "2026-08-03",
+    "launch": "2026-09-28",
+    "end": "2026-11-22",
+    "timezone": "Asia/Kolkata",
+    "night_hours": [
+      0,
+      1,
+      2,
+      3
+    ]
+  },
+  "version": "0.1.0",
+  "code_sha256": "c3e1e06685dcaab47bd1529760dd06a0ddd35c1dd5654c77292728c1efacb6fa",
+  "python": "3.12.3",
+  "packages": {
+    "duckdb": "1.5.6",
+    "pandas": "2.3.3",
+    "pyarrow": "23.0.1",
+    "plotly": "6.9.0",
+    "streamlit": "1.59.2",
+    "tzdata": "2026.6"
+  }
+}

@@ -1,7 +1,7 @@
 # Evidence checklist
 
 - [x] Installable package, isolated setup, calendar contract and read-only file doctor (slot 1).
-- [ ] Input hashes, raw diagnostics, examples and schema inventory (2).
+- [x] Input hashes, raw diagnostics, examples and schema inventory (2).
 - [ ] Validated dimensions, survivor ledger, refund attribution, waterfall, store calendar and user outcomes (3).
 - [ ] Twelve reproducible queries, accounting checks, assumptions and sensitivity (4).
 - [ ] Executed notebook, export, local dashboard smoke tests and handoff (5).

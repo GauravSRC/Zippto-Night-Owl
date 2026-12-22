@@ -80,3 +80,16 @@ def connect():
 def save_table(db, output, name):
     with atomic(output / f"{name}.parquet") as temp:
         db.table(name).write_parquet(str(temp), compression="zstd")
+
+
+@contextmanager
+def prepared(output_dir="artifacts"):
+    """Expose local Parquet relations in an ephemeral DuckDB session."""
+    root = Path(output_dir)
+    if not (root / "reports/manifest.json").is_file():
+        raise FileNotFoundError("No completed build in " + str(root))
+    with connect() as db:
+        for path in sorted(root.glob("*.parquet")):
+            if path.stem.isidentifier():
+                db.read_parquet(str(path)).create_view(path.stem)
+        yield db

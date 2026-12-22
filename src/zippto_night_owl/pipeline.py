@@ -1,8 +1,10 @@
 from pathlib import Path
 
+from .answers import answer_table
 from .audit import audit
 from .clean import clean
 from .config import data_path
+from .economics import economics
 from .storage import connect, dump, inputs, manifest
 
 
@@ -19,6 +21,8 @@ def run(data_dir=None, output_dir="artifacts"):
     with connect() as db:
         summary = audit(db, root, output, reports)
         clean(db, output, reports, summary)
+        economics(db, output, reports, summary["costs"])
+        answer_table(db, root, reports)
     if inputs(root) != files:
         raise ValueError("Input checksums changed during the run")
     dump(marker, manifest(files))

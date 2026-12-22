@@ -29,4 +29,19 @@ if ($LASTEXITCODE -eq 0) { Copy-Item artifacts/reports/* reports/generated/ }
 
 The manifest records input hashes, package code digest, calendar and environment. It is written last after a second checksum pass. Raw tables retain text and one-based data record numbers. Review flags overlap. Large GMV and long delivery times stay in the analysis.
 
+## Review the economics
+
+Read the [12 answers and executed queries](reports/generated/answers.md), [financial bridge](reports/generated/bridge.md) and [refund assumptions](docs/METRIC_DEFINITIONS.md). The free-delivery comparison is a descriptive estimate pending inference.
+
+To reproduce any answer from Parquet, use the installed SQL resources in an in-memory DuckDB connection.
+
+```python
+from zippto_night_owl.answers import query
+from zippto_night_owl.storage import prepared
+
+with prepared("artifacts") as db:
+    path, sql = query(6)
+    print(db.sql(sql).fetchall())
+```
+
 Keep all nine supplied files together and unchanged. The doctor checks presence and nonempty files. The explicit directory wins over the optional shell variable `ZIPPTO_DATA_DIR`, then discovery looks under `data/raw` or a single extracted `*zippto_night_owl_v*` directory. No automatic downloads. The example environment file documents shell settings and is never auto-loaded. Leave future optional `GEMINI_API_KEY` and `GEMINI_MODEL` empty. Keep credentials, data and local builds out of version control.

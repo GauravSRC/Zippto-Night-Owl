@@ -18,3 +18,23 @@ The raw Parquet tables keep original strings and record order. The city dictiona
 Compare each ID on instant, canonical city, status, identifiers, monetary fields, promotion, timing and test flag. Choose the first source record only after agreement. See duplicates.parquet for removed rows and survivor references. Conflicts stop the build and write quarantine.parquet. Fix the upstream discrepancy before rebuilding. A run without a manifest is incomplete.
 
 The [waterfall](../reports/generated/waterfall.csv) removes repeated records, test events and cancellations in order, then routes refunds to a separate ledger. The [coverage checks](../reports/generated/cleaning.json) count later refunds by event date. The ledger contains both refund time and original placement cohorts. The delivered table joins a single refund total per parent. Each assigned customer has one post-launch outcome and one row per post-launch Monday in user_weeks.parquet, including zero-order periods.
+
+## Accounting assumptions
+
+The supplied sheet defines revenue before refund treatment. It does not specify whether goods cost is recoverable after a refund. The primary model assumes recovery in proportion to refunded GMV. A separate full-cash sensitivity assumes no recovery. Neither convention has been confirmed against an official answer key.
+
+```text
+refunded_gmv = -sum(linked negative GMV)
+net_gmv = gross_gmv - refunded_gmv
+net_revenue = margin * (net_gmv - discount) + delivery_fee
+sensitivity_revenue = margin * (gross_gmv - discount) + delivery_fee - refunded_gmv
+variable_contribution = net_revenue - hourly_rider_cost - packaging
+contribution = sum(variable_contribution) - sum(applicable store-night expenses)
+contribution_per_order = contribution / delivered purchases
+```
+
+For sensitivity, replace net revenue with sensitivity revenue and leave all expenses unchanged. Preserve original fees and discounts. Price each delivered parent once at its local placement hour. The supplied v1.1 files give 22% margin, INR 7 packaging and INR 2,300 per enabled store-night. The 24-row rider lookup gives INR 58 at hours 0–3, 42 at 4–5 and 22–23, and 34 otherwise. All rates come from the files.
+
+Q6 and Q7 use the independent calendar expense, including empty nights. Day receives no overhead. For detail only, divide each occupied night across its orders in units of INR 0.00000001. Assign remaining units in ascending order ID order so the exact sum is conserved. Empty nights retain the whole amount in unallocated. Shared costs are descriptive accounting. No expense is ascribed to treatment assignment. Hour bands here are Day and Night.
+
+DuckDB stores purchase amounts at scale 2, rates at scale 4 and revenue at scale 6. Use exact sums before division. Only final ratios use floating point. The bridge displays two decimals and the answer review shows up to six. Machine-readable summaries preserve exact component strings and unrounded ratios. A second calculation uses Python Decimal, hourly counts, the raw rates, refund ledger and date count to verify the day and night totals against pooled city results.

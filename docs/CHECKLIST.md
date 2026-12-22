@@ -4,7 +4,8 @@
 - [x] Input hashes, raw diagnostics, examples and schema inventory (2).
 - [x] Validated dimensions, survivor ledger, refund attribution, waterfall, store calendar and user outcomes (3).
 - [x] Twelve reproducible queries, accounting checks, assumptions and sensitivity (4).
-- [ ] Executed notebook, export, local dashboard smoke tests and handoff (5).
+- [x] Executed local notebook, export, dashboard smoke tests and [handoff](PHASE_1_HANDOFF.md) (5).
+- [ ] Confirm Run All inside an authenticated Kaggle notebook with the final SHA.
 - [ ] Experimental inference and spillover checks (6–7).
 - [ ] Full interactive dashboard and public no-login verification (8–9).
 - [ ] Forecast, grounded assistant and scenarios (10–12).

@@ -2,6 +2,8 @@
 
 Can midnight to 4 AM grocery orders cover their costs? How much does night ordering differ between users assigned free delivery and control? This India AI Open Data Analyst (Build) project starts with the supplied v1.1 files. See the [analysis contract](docs/METRIC_DEFINITIONS.md), [checklist](docs/CHECKLIST.md) and [commit ledger](docs/ROADMAP.md).
 
+**Phase 1 results** · Night contribution was −₹24.36 per order after all enabled store costs, versus ₹94.88 by day. Free-delivery users averaged 0.746706 night orders per assigned user and control averaged 0.650129. The 14.85% lift awaits statistical checks. Read the [handoff and results](docs/PHASE_1_HANDOFF.md) and [AI assistance log](docs/AI_USAGE.md).
+
 ## Local setup
 
 Use Python 3.12 from the checkout root. In PowerShell run
@@ -14,9 +16,18 @@ $py = ".\.venv\Scripts\python.exe"
 & $py -m zippto_night_owl run --output-dir artifacts
 & $py -m pytest -q
 & $py -m ruff check .
+& $py -m streamlit run streamlit_app.py --server.address 127.0.0.1
 ```
 
 On Linux use `python3.12 -m venv .venv` and substitute `.venv/bin/python` for `& $py`. For runtime only, install with `python -m pip install .`.
+
+## Local dashboard and notebook
+
+Open [localhost:8501](http://localhost:8501) while Streamlit runs. Choose Dark for the navy palette, Light or System from the top-right menu. City and All / Day / Night controls affect Overview only. Use Reset to clear them. Data Quality explains the waterfall. Questions & SQL keeps official populations fixed, with search, replay and download controls. The dashboard reads prepared files and caches results by manifest digest. To read a custom output directory set `$env:ZIPPTO_ARTIFACTS` to that directory before starting Streamlit. Run the pipeline first so the two real-data dashboard tests also run.
+
+Use the [foundation notebook](notebooks/01_foundation.ipynb) with the local .venv kernel or follow the [Kaggle guide](docs/KAGGLE.md). Its final cell exports the review bundle and charts. No API key or cloud services are required for local analysis.
+
+The source of truth is the shared [Python package](src/zippto_night_owl) and its [SQL models](src/zippto_night_owl/sql/models). The CLI and notebook call the same pipeline. Only compact review files live in Git. Public dashboard hosting, experimental inference and the full report are later milestones.
 
 ## Rebuild and inspect
 

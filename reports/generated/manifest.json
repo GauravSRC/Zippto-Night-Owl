@@ -51,7 +51,7 @@
     ]
   },
   "version": "0.1.0",
-  "code_sha256": "4e953b3a3bb120ed7a8719b9dc644876d940e2d847c1038489276ec7091e593f",
+  "code_sha256": "0501594024a8474c91a9bd86fef3d8e176bcb13f55c42ea8f9db0a6c4cf5f5df",
   "python": "3.12.3",
   "packages": {
     "duckdb": "1.5.6",
@@ -59,6 +59,7 @@
     "pyarrow": "23.0.1",
     "plotly": "6.9.0",
     "streamlit": "1.59.2",
+    "starlette": "0.52.1",
     "tzdata": "2026.6"
   }
 }

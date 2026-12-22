@@ -68,7 +68,8 @@ def manifest(files):
         "code_sha256": hashlib.sha256(json.dumps(sources, sort_keys=True).encode()).hexdigest(),
         "python": platform.python_version(),
         "packages": {
-            p: version(p) for p in ("duckdb", "pandas", "pyarrow", "plotly", "streamlit", "tzdata")
+            p: version(p)
+            for p in ("duckdb", "pandas", "pyarrow", "plotly", "streamlit", "starlette", "tzdata")
         },
     }
 

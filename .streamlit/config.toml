@@ -1,0 +1,24 @@
+[theme]
+base = "dark"
+font = "sans"
+
+[theme.dark]
+primaryColor = "#20b6a6"
+backgroundColor = "#091323"
+secondaryBackgroundColor = "#132238"
+textColor = "#eef4fb"
+
+[theme.light]
+primaryColor = "#00796f"
+backgroundColor = "#fbfcfe"
+secondaryBackgroundColor = "#eef3f8"
+textColor = "#102139"
+
+[client]
+toolbarMode = "viewer"
+
+[browser]
+gatherUsageStats = false
+
+[server]
+headless = true

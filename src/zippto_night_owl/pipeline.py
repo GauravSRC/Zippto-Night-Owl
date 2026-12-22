@@ -1,6 +1,7 @@
 from pathlib import Path
 
 from .audit import audit
+from .clean import clean
 from .config import data_path
 from .storage import connect, dump, inputs, manifest
 
@@ -16,7 +17,8 @@ def run(data_dir=None, output_dir="artifacts"):
     marker.unlink(missing_ok=True)
     files = inputs(root)
     with connect() as db:
-        audit(db, root, output, reports)
+        summary = audit(db, root, output, reports)
+        clean(db, output, reports, summary)
     if inputs(root) != files:
         raise ValueError("Input checksums changed during the run")
     dump(marker, manifest(files))

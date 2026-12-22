@@ -10,3 +10,11 @@ The observation calendar runs Monday 3 August to Sunday 22 November 2026. Weeks 
 - Q12 divides night purchases by all assigned users in each arm, including inactive users. Relative lift is 100 times (treatment mean / control mean minus one). This descriptive estimate alone establishes neither experimental validity nor significance.
 
 Use pooled numerators and denominators. Zero denominators give unavailable ratios. Report shares as percentages. Retain fixed-precision INR components until presentation.
+
+## Event reconciliation
+
+The raw Parquet tables keep original strings and record order. The city dictionary trims and case-folds Bangalore, BLR and Bengaluru to Bengaluru, Bombay and Mumbai to Mumbai, Gurgaon and Gurugram to Gurugram, and Hyd and Hyderabad to Hyderabad. Every event must agree with store and rider geography. Validate customers and assignments one-to-one. The raw test records use C_TEST_QA outside the customer dimension. Record their count and exempt only test rows from customer geography checks.
+
+Compare each ID on instant, canonical city, status, identifiers, monetary fields, promotion, timing and test flag. Choose the first source record only after agreement. See duplicates.parquet for removed rows and survivor references. Conflicts stop the build and write quarantine.parquet. Fix the upstream discrepancy before rebuilding. A run without a manifest is incomplete.
+
+The [waterfall](../reports/generated/waterfall.csv) removes repeated records, test events and cancellations in order, then routes refunds to a separate ledger. The [coverage checks](../reports/generated/cleaning.json) count later refunds by event date. The ledger contains both refund time and original placement cohorts. The delivered table joins a single refund total per parent. Each assigned customer has one post-launch outcome and one row per post-launch Monday in user_weeks.parquet, including zero-order periods.

@@ -5,8 +5,8 @@ The public repository started empty. The budget is 16 reachable commits includin
 | Slot | Deliverable | Revision or status |
 |---|---|---|
 | 1 | Environment, input doctor and analysis contracts | ced9c28 |
-| 2 | Schema and raw quality audit | This milestone |
-| 3 | Canonical events, refunds, panels and reconciliation | Planned |
+| 2 | Schema and raw quality audit | a8bbae8 |
+| 3 | Canonical events, refunds, panels and reconciliation | This milestone |
 | 4 | Economics, financial bridge and SQL answers | Planned |
 | 5 | Local dashboard, notebook and Phase 1 handoff | Planned |
 | 6 | Randomisation checks, user inference, confidence intervals and significance | Deferred |

@@ -1,0 +1,315 @@
+{
+  "start": "2026-11-23",
+  "end": "2026-12-20",
+  "reference": [
+    "2026-09-28",
+    "2026-11-22"
+  ],
+  "stores": 16,
+  "store_nights": 448,
+  "path_sha256": "19aab1f2d669c3f5a558c883ff0998b997f0b449fb26e636db94fc0ceadfe50d",
+  "draws": 4000,
+  "observed": -714893.0512,
+  "primary": {
+    "orders": 14322.666666666668,
+    "variable": 656770.5477831464,
+    "fixed": 1030400.0,
+    "contribution": -373629.4522168536,
+    "low95": -400230.0769714321,
+    "high95": -347348.873918314,
+    "break_even_paths": 0,
+    "cities": [
+      {
+        "city": "Bengaluru",
+        "orders": 4818.666666666667,
+        "unit": 46.46942820258192,
+        "fixed": 257600.0,
+        "variable": 223920.68469884145,
+        "contribution": -33679.31530115854,
+        "threshold": 5544,
+        "gap": 724.7628517040212,
+        "low95": -45327.65197060577,
+        "high95": -22418.22386673288,
+        "break_even_paths": 0
+      },
+      {
+        "city": "Gurugram",
+        "orders": 2580.0,
+        "unit": 44.85170795953426,
+        "fixed": 257600.0,
+        "variable": 115717.40653559839,
+        "contribution": -141882.5934644016,
+        "threshold": 5744,
+        "gap": 3163.3710268605546,
+        "low95": -145739.84034892154,
+        "high95": -138115.0499958007,
+        "break_even_paths": 0
+      },
+      {
+        "city": "Hyderabad",
+        "orders": 2449.3333333333335,
+        "unit": 47.12499181979846,
+        "fixed": 257600.0,
+        "variable": 115424.81329729303,
+        "contribution": -142175.18670270697,
+        "threshold": 5467,
+        "gap": 3016.980612885229,
+        "low95": -148599.89392080618,
+        "high95": -135687.6461621814,
+        "break_even_paths": 0
+      },
+      {
+        "city": "Mumbai",
+        "orders": 4474.666666666667,
+        "unit": 45.07769142984509,
+        "fixed": 257600.0,
+        "variable": 201707.6432514135,
+        "contribution": -55892.356748586484,
+        "threshold": 5715,
+        "gap": 1239.9116941374955,
+        "low95": -65343.646051710704,
+        "high95": -46591.32641689514,
+        "break_even_paths": 0
+      }
+    ],
+    "grid": [
+      {
+        "volume_pct": 80,
+        "extra_fee": 0,
+        "operating": -504983.5617734828
+      },
+      {
+        "volume_pct": 80,
+        "extra_fee": 10,
+        "operating": -390402.22844014957
+      },
+      {
+        "volume_pct": 80,
+        "extra_fee": 20,
+        "operating": -275820.8951068162
+      },
+      {
+        "volume_pct": 80,
+        "extra_fee": 30,
+        "operating": -161239.56177348294
+      },
+      {
+        "volume_pct": 100,
+        "extra_fee": 0,
+        "operating": -373629.4522168536
+      },
+      {
+        "volume_pct": 100,
+        "extra_fee": 10,
+        "operating": -230402.78555018696
+      },
+      {
+        "volume_pct": 100,
+        "extra_fee": 20,
+        "operating": -87176.11888352025
+      },
+      {
+        "volume_pct": 100,
+        "extra_fee": 30,
+        "operating": 56050.54778314632
+      },
+      {
+        "volume_pct": 120,
+        "extra_fee": 0,
+        "operating": -242275.34266022436
+      },
+      {
+        "volume_pct": 120,
+        "extra_fee": 10,
+        "operating": -70403.34266022441
+      },
+      {
+        "volume_pct": 120,
+        "extra_fee": 20,
+        "operating": 101468.65733977567
+      },
+      {
+        "volume_pct": 120,
+        "extra_fee": 30,
+        "operating": 273340.6573397756
+      },
+      {
+        "volume_pct": 160,
+        "extra_fee": 0,
+        "operating": 20432.876453034318
+      },
+      {
+        "volume_pct": 160,
+        "extra_fee": 10,
+        "operating": 249595.54311970092
+      },
+      {
+        "volume_pct": 160,
+        "extra_fee": 20,
+        "operating": 478758.2097863676
+      },
+      {
+        "volume_pct": 160,
+        "extra_fee": 30,
+        "operating": 707920.8764530341
+      }
+    ],
+    "fee_gap": 26.086584356976374,
+    "pooled": {
+      "contribution": -373446.83938203997,
+      "target": 22464.426108325923,
+      "threshold": 22465.0
+    }
+  },
+  "cash": {
+    "orders": 14322.666666666668,
+    "variable": 512451.1091180499,
+    "fixed": 1030400.0,
+    "contribution": -517948.8908819501,
+    "low95": -538722.1944318548,
+    "high95": -497396.13580137223,
+    "break_even_paths": 0,
+    "cities": [
+      {
+        "city": "Bengaluru",
+        "orders": 4818.666666666667,
+        "unit": 36.10517549155909,
+        "fixed": 257600.0,
+        "variable": 173978.80563532608,
+        "contribution": -83621.19436467394,
+        "threshold": 7135,
+        "gap": 2316.0445345078983,
+        "low95": -92671.55835455807,
+        "high95": -74871.70683721945,
+        "break_even_paths": 0
+      },
+      {
+        "city": "Gurugram",
+        "orders": 2580.0,
+        "unit": 34.80752781065089,
+        "fixed": 257600.0,
+        "variable": 89803.42175147928,
+        "contribution": -167796.5782485207,
+        "threshold": 7401,
+        "gap": 4820.697958249594,
+        "low95": -170790.02564023668,
+        "high95": -164872.74591242603,
+        "break_even_paths": 0
+      },
+      {
+        "city": "Hyderabad",
+        "orders": 2449.3333333333335,
+        "unit": 38.15505346769413,
+        "fixed": 257600.0,
+        "variable": 93454.44429353884,
+        "contribution": -164145.55570646116,
+        "threshold": 6752,
+        "gap": 4302.065933296179,
+        "low95": -169347.3613292235,
+        "high95": -158892.8766790753,
+        "break_even_paths": 0
+      },
+      {
+        "city": "Mumbai",
+        "orders": 4474.666666666667,
+        "unit": 34.68737427839073,
+        "fixed": 257600.0,
+        "variable": 155214.43743770572,
+        "contribution": -102385.56256229428,
+        "threshold": 7427,
+        "gap": 2951.6665556919265,
+        "low95": -109658.34870266356,
+        "high95": -95228.401002853,
+        "break_even_paths": 0
+      }
+    ],
+    "grid": [
+      {
+        "volume_pct": 80,
+        "extra_fee": 0,
+        "operating": -620439.11270556
+      },
+      {
+        "volume_pct": 80,
+        "extra_fee": 10,
+        "operating": -505857.7793722267
+      },
+      {
+        "volume_pct": 80,
+        "extra_fee": 20,
+        "operating": -391276.4460388934
+      },
+      {
+        "volume_pct": 80,
+        "extra_fee": 30,
+        "operating": -276695.11270556005
+      },
+      {
+        "volume_pct": 100,
+        "extra_fee": 0,
+        "operating": -517948.8908819501
+      },
+      {
+        "volume_pct": 100,
+        "extra_fee": 10,
+        "operating": -374722.2242152834
+      },
+      {
+        "volume_pct": 100,
+        "extra_fee": 20,
+        "operating": -231495.55754861672
+      },
+      {
+        "volume_pct": 100,
+        "extra_fee": 30,
+        "operating": -88268.89088195012
+      },
+      {
+        "volume_pct": 120,
+        "extra_fee": 0,
+        "operating": -415458.66905834014
+      },
+      {
+        "volume_pct": 120,
+        "extra_fee": 10,
+        "operating": -243586.6690583401
+      },
+      {
+        "volume_pct": 120,
+        "extra_fee": 20,
+        "operating": -71714.66905834014
+      },
+      {
+        "volume_pct": 120,
+        "extra_fee": 30,
+        "operating": 100157.33094165983
+      },
+      {
+        "volume_pct": 160,
+        "extra_fee": 0,
+        "operating": -210478.22541112007
+      },
+      {
+        "volume_pct": 160,
+        "extra_fee": 10,
+        "operating": 18684.44125554664
+      },
+      {
+        "volume_pct": 160,
+        "extra_fee": 20,
+        "operating": 247847.10792221327
+      },
+      {
+        "volume_pct": 160,
+        "extra_fee": 30,
+        "operating": 477009.7745888799
+      }
+    ],
+    "fee_gap": 36.16288104277253,
+    "pooled": {
+      "contribution": -517741.8161979893,
+      "target": 28787.360076617682,
+      "threshold": 28788.0
+    }
+  }
+}

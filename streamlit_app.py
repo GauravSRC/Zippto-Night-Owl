@@ -453,15 +453,20 @@ elif section == "Experiment":
     experiment_page(REPORTS)
 elif section == "Forecast":
     from zippto_night_owl.benchmark_view import model_panel
+    from zippto_night_owl.outlook_view import outlook_panel
 
     forecast_page(REPORTS)
+    outlook_panel(HERE / "reports/generated", "forecast")
     model_panel(HERE / "reports/generated")
 elif section == "Report & decision":
     from zippto_night_owl.documents import report_page
 
     report_page(HERE)
 elif section == "Scenarios":
+    from zippto_night_owl.outlook_view import outlook_panel
+
     scenario_page(ROOT, identity)
+    outlook_panel(HERE / "reports/generated", "scenario")
 elif section == "Ask the data":
     from zippto_night_owl.study_view import study_panel
 

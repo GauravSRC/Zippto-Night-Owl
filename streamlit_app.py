@@ -20,7 +20,6 @@ from zippto_night_owl.answers import display
 from zippto_night_owl.ask_view import ask_page
 from zippto_night_owl.bundle import validate
 from zippto_night_owl.config import END, LAUNCH, START
-from zippto_night_owl.delivery import RELEASE
 from zippto_night_owl.metrics import PERIODS, Filters, details
 from zippto_night_owl.review import (
     city_chart,
@@ -437,8 +436,14 @@ if public:
             f"Dashboard data validation failed. Restore the complete app_data directory. {exc}"
         )
         st.stop()
+    # Read the same revision as this entrypoint, even if imported modules survive a Cloud refresh.
+    metadata = HERE / "src" / "zippto_night_owl" / "release.json"
+    try:
+        release_label = "Release " + str(read_json(metadata)["release"])
+    except (OSError, ValueError, KeyError, TypeError):
+        release_label = "Release metadata unavailable"
     st.caption(
-        f"Zippto v1.1  ·  Dashboard schema {version}  ·  Snapshot {identity[:12]}  ·  Release {RELEASE['release']}  ·  Python {platform.python_version()}  ·  Streamlit {st.__version__}"
+        f"Zippto v1.1  ·  Dashboard schema {version}  ·  Snapshot {identity[:12]}  ·  {release_label}  ·  Python {platform.python_version()}  ·  Streamlit {st.__version__}"
     )
 with st.skeleton(height=80):
     audit, cleaning, answers, waterfall, stores = summaries(ROOT, identity)

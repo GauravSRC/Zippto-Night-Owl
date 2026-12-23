@@ -8,7 +8,7 @@ The public app tracks `GauravSRC/Zippto-Night-Owl`, branch `main`, entrypoint `s
 
 On 23 December 2026 at 10:02:23 UTC, a fresh signed-out Chrome session completed all eight sections on dashboard schema 2, snapshot **260dedb40435**. It displayed 173,726 purchases, 29,343 at night and −₹24.36 per night purchase. Detail, spillover, forecast and audit downloads worked. Changing the refund convention, resetting scenarios, running a local query and replaying all twelve SQL answers worked. Both hosted PDF downloads matched the tracked bytes.
 
-At 10:03:06 UTC an additional signed-out session submitted official Q6 to the hosted Gemini route. The model label was gemini-3.5-flash-lite and the evidence showed ₹94.882926 by day and −₹24.363325 at night. This was a live request. Access and quota can change. No private Cloud logs or billing settings were inspected. These observations followed milestone 14. The final handoff includes the post-push checks for the release revision.
+At 10:03:06 UTC an additional signed-out session submitted official Q6 to the hosted Gemini route. The model label was gemini-3.5-flash-lite and the evidence showed ₹94.882926 by day and −₹24.363325 at night. This was a live request. Access and quota can change. No private Cloud logs or billing settings were inspected. These observations followed milestone 14. After milestone 15 the hosted traceback identified the new RELEASE import from delivery. The final correction reads release.json directly from the checkout. The release caption can fall back independently of the analytics if metadata is missing. See the final handoff for post-push checks.
 
 ## Data and publication
 

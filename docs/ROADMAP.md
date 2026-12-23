@@ -18,7 +18,7 @@ The public repository started empty. The budget is 16 reachable commits includin
 | 12 | Break-even scenarios and UI refinements | 91427b4 |
 | 13 | Public report and one-page CFO memo | 37846df |
 | 14 | Reconciliation, AI judgment evidence and walkthrough | 0863e61 |
-| 15 | Release documentation and submission-link checks | [Release](SUBMISSION.md) |
-| 16 | Necessary correction only | Reserved |
+| 15 | Release documentation and submission-link checks | f3333bc · [Release](SUBMISSION.md) |
+| 16 | Read release metadata directly after a hosted refresh | Final correction |
 
-Submission target is 27 December 2026 at 11:59 PM IST. Five planned release milestones followed Phase 2. Slot 16 remains reserved for a necessary correction.
+Submission target is 27 December 2026 at 11:59 PM IST. Five planned release milestones followed Phase 2. The confirmed Cloud import failure required slot 16. All 16 slots are used.

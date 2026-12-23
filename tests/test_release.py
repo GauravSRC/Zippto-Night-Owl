@@ -66,3 +66,20 @@ def test_cross_view_reconciliation():
         if r["band"] == "Night"
     )
     assert night["contribution_per_order"] == t["contribution_per_order"]
+
+
+def test_entrypoint_refresh_without_new_module_attribute(monkeypatch):
+    from streamlit.testing.v1 import AppTest
+
+    from zippto_night_owl import delivery
+
+    # Simulate an earlier import still in sys.modules when the entrypoint is refreshed.
+    monkeypatch.delattr(delivery, "RELEASE", raising=False)
+    monkeypatch.setenv("ZIPPTO_ARTIFACTS", str(PUBLIC))
+    page = AppTest.from_file(str(ROOT / "streamlit_app.py"), default_timeout=60).run()
+    assert not page.exception and not page.error
+    release = read_json(ROOT / "src/zippto_night_owl/release.json")
+    assert f"Release {release['release']}" in page.caption[0].value
+    assert release["snapshot"][:12] in page.caption[0].value
+    page.button_group(key="section").set_value("Forecast").run()
+    assert not page.exception and page.metric[0].value == "14,322.7"

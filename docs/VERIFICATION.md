@@ -25,3 +25,5 @@ The [assistant record](ASSISTANT.md) separates three live local Gemini requests 
 ## Release checks
 
 [Milestone 14 CI](https://github.com/GauravSRC/Zippto-Night-Owl/actions/runs/51304341387) passed and the anonymous app recovered after the import change. The eight-section browser check and hosted Gemini example are in [the deployment record](DEPLOYMENT.md). Both revised notebooks completed on fresh local kernels. Their outputs reproduced twelve answers with unchanged input hashes.
+
+[Milestone 15 CI](https://github.com/GauravSRC/Zippto-Night-Owl/actions/runs/51305353288) passed with 39 tests and two expected skips. Three subsequent signed-out visits encountered an ImportError for the release caption. The correction removes the new import dependency and exercises refresh with an earlier module interface in [test_release.py](../tests/test_release.py). This distinguishes the earlier successful eight-section check from the later release verification.

@@ -22,6 +22,7 @@ from zippto_night_owl.review import (
     verify_answers,
     weekly_chart,
 )
+from zippto_night_owl.scenario_view import scenario_page
 from zippto_night_owl.storage import checksum
 from zippto_night_owl.views import experiment_page, forecast_page
 
@@ -114,6 +115,9 @@ def cards(t):
 
 
 def overview_page(identity, stores):
+    st.caption(
+        "These filters apply to Overview only. Experiment and official answers retain their published populations."
+    )
     a, b, c = st.columns([2, 2, 1], vertical_alignment="bottom")
     city = a.selectbox(
         "City",
@@ -393,7 +397,15 @@ def questions(answers):
 st.html(Path(__file__).with_name("dashboard.html"))
 section = st.pills(
     "Workspace",
-    ["Overview", "Experiment", "Forecast", "Ask the data", "Data Quality", "Questions & SQL"],
+    [
+        "Overview",
+        "Experiment",
+        "Forecast",
+        "Scenarios",
+        "Ask the data",
+        "Data Quality",
+        "Questions & SQL",
+    ],
     default="Overview",
     required=True,
     label_visibility="collapsed",
@@ -425,6 +437,8 @@ elif section == "Experiment":
     experiment_page(REPORTS)
 elif section == "Forecast":
     forecast_page(REPORTS)
+elif section == "Scenarios":
+    scenario_page(ROOT, identity)
 elif section == "Ask the data":
     ask_page(ROOT, identity)
 elif section == "Data Quality":

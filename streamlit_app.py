@@ -1,6 +1,7 @@
 """Local Streamlit reader. Only the CLI and notebook build artifacts."""
 
 import os
+import platform
 import sys
 from dataclasses import asdict
 from decimal import Decimal
@@ -19,6 +20,7 @@ from zippto_night_owl.answers import display
 from zippto_night_owl.ask_view import ask_page
 from zippto_night_owl.bundle import validate
 from zippto_night_owl.config import END, LAUNCH, START
+from zippto_night_owl.delivery import RELEASE
 from zippto_night_owl.metrics import PERIODS, Filters, details
 from zippto_night_owl.review import (
     city_chart,
@@ -435,7 +437,9 @@ if public:
             f"Dashboard data validation failed. Restore the complete app_data directory. {exc}"
         )
         st.stop()
-    st.caption(f"Zippto v1.1  ·  Dashboard schema {version}  ·  Snapshot {identity[:12]}")
+    st.caption(
+        f"Zippto v1.1  ·  Dashboard schema {version}  ·  Snapshot {identity[:12]}  ·  Release {RELEASE['release']}  ·  Python {platform.python_version()}  ·  Streamlit {st.__version__}"
+    )
 with st.skeleton(height=80):
     audit, cleaning, answers, waterfall, stores = summaries(ROOT, identity)
 if section == "Overview":

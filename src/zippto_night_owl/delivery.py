@@ -13,7 +13,8 @@ from .review import city_chart, overview, read_json, verify_answers, weekly_char
 from .storage import atomic, prepared, write
 
 EXTRA = ("association.json", "balance.json", "forecast_predictions.csv", "weekly.md")
-STATUS = "Deployment-ready, manual publication pending. Streamlit Community Cloud sign-in required."
+RELEASE = read_json(Path(__file__).with_name("release.json"))
+STATUS = f"{RELEASE['dashboard']} · {RELEASE['observed']} Checked {RELEASE['verified_utc']}"
 
 
 def forecast_figure(reports, city="All cities"):

@@ -1,5 +1,7 @@
 # Phase 2 handoff
 
+> Historical milestone record. See the [current release](../README.md), [deployment](DEPLOYMENT.md) and [submission links](SUBMISSION.md) for current instructions.
+
 The working branch is main. Phase 2 spans commits 6–10 after 3cf706e. The [ledger](ROADMAP.md) reserves five further planned milestones and one necessary correction. The analysis uses the original v1.1 inputs and a 22 November 2026 order cutoff. See the [README](../README.md) for commands.
 
 ## What the evidence says

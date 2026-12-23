@@ -1,0 +1,18 @@
+{
+  "release": "15",
+  "repository": "https://github.com/GauravSRC/Zippto-Night-Owl",
+  "dashboard": "https://zippto-night-owl-india-ai.streamlit.app/",
+  "branch": "main",
+  "entrypoint": "streamlit_app.py",
+  "report": "reports/Zippto_Night_Owl_Report.pdf",
+  "memo": "reports/Zippto_Night_Owl_CFO_Memo.pdf",
+  "snapshot": "260dedb40435f93d09fc242c9bfa5ab51c6d317ae23fbd2a4ee5f0d376151faf",
+  "verified_utc": "2026-12-23T10:02:23Z",
+  "observed": "Signed-out Chrome on the existing app after milestone 14. Eight sections, SQL replay and both PDF downloads passed.",
+  "hosted_gemini": {
+    "model": "gemini-3.5-flash-lite",
+    "utc": "2026-12-23T10:03:06Z",
+    "scope": "Official Q6 route and numerical evidence verified"
+  },
+  "private_cloud_logs_reviewed": false
+}

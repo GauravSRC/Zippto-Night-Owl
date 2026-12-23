@@ -1,39 +1,23 @@
-# Streamlit Community Cloud
+# Existing Streamlit Community Cloud application
 
-## Runtime data
+[Open Zippto Night Owl](https://zippto-night-owl-india-ai.streamlit.app/) · [Release record](../src/zippto_night_owl/release.json) · [Verification](VERIFICATION.md)
 
-Build from the original Zippto Night Owl v1.1 challenge inputs in an analysis environment. Retain the files in their original directory. From the repository root run
+The public app tracks `GauravSRC/Zippto-Night-Owl`, branch `main`, entrypoint `streamlit_app.py`. Keep this deployment and URL. The dashboard runtime uses `requirements.txt` with an editable dashboard and AI install. The entrypoint resolves its own checkout's src first to avoid stale package imports after a source-only push. Local clean testing used Python 3.12 and Streamlit 1.59.2. The release caption prints the Python and Streamlit versions actually serving the page.
 
-```powershell
-$py = ".\.venv\Scripts\python.exe"
-& $py -m zippto_night_owl phase2 --output-dir artifacts
-& $py -m zippto_night_owl bundle --artifact-dir artifacts --output-dir app_data
-```
+## Public observations
 
-The [inventory](../app_data/bundle.json) lists the payload's sizes and SHA-256 digests. The [analysis manifest](../app_data/reports/manifest.json) records the source file checksums, package digest, calendar and software versions. The separate reviewer ZIP cannot serve the dashboard.
+On 23 December 2026 at 10:02:23 UTC, a fresh signed-out Chrome session completed all eight sections on dashboard schema 2, snapshot **260dedb40435**. It displayed 173,726 purchases, 29,343 at night and −₹24.36 per night purchase. Detail, spillover, forecast and audit downloads worked. Changing the refund convention, resetting scenarios, running a local query and replaying all twelve SQL answers worked. Both hosted PDF downloads matched the tracked bytes.
 
-Only seven projections and selected report files go into the runtime package. Order references and customer join keys are replaced with consistent synthetic references to the real observations. Store IDs are retained for drill-down. No customer identifiers from the source, exact timestamps, raw audit tables, rider records or signup dates are published in the bundle. Pseudonymized rows still describe transactions. The public version assumes the supplied challenge data may be used for this dashboard.
+At 10:03:06 UTC an additional signed-out session submitted official Q6 to the hosted Gemini route. The model label was gemini-3.5-flash-lite and the evidence showed ₹94.882926 by day and −₹24.363325 at night. This was a live request. Access and quota can change. No private Cloud logs or billing settings were inspected. These observations followed milestone 14. The final handoff includes the post-push checks for the release revision.
 
-A clean checkout uses app_data. An existing local artifacts/reports/manifest.json or explicit ZIPPTO_ARTIFACTS selects local files. The app validates public file membership and checksums before loading. Read-only DuckDB queries and report reads are cached by snapshot. Public page visits never rebuild the pipeline. A missing snapshot requires restoring the whole bundle from the same revision. A hibernating free instance may need to wake on the first visit.
+## Data and publication
 
-## Publish and check
+The [dashboard inventory](../app_data/bundle.json) covers seven projected tables and selected summaries. Store references remain for drill-down. Purchase and customer keys are synthetic, with exact placement times, rider data and signup dates excluded. Treat the remaining rows as transaction-level challenge data. [Input checksums](../app_data/reports/manifest.json) and the analytical digest are independent of the [PDF inventory](../reports/publication.json). On page visits the app checks public membership and hashes, then runs cached read-only queries. Only an explicit submitted question may invoke Gemini.
 
-Use the [Community Cloud workspace](https://share.streamlit.io/) and [deployment instructions](https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app/deploy). Sign in with an authorized GitHub account, enable access to the public repository if prompted and create an app from existing code.
+The [README](../README.md) shows a side-by-side rebuild. When deliberately replacing a published snapshot, run `python -m zippto_night_owl bundle --artifact-dir artifacts --output-dir app_data`, synchronize the aggregate reports from the same run, rebuild the documents, update release metadata and verify everything together. Changing measured forecast runtimes changes the digest. Restore the whole snapshot from a single revision if validation fails.
 
-| Setting | Value |
-|---|---|
-| Repository | GauravSRC/Zippto-Night-Owl |
-| Branch | main |
-| Main file | streamlit_app.py |
-| Python under Advanced settings | 3.12 |
-| Visibility | Public |
-| Requirements | requirements.txt installs the dashboard extra |
-| Secrets | None |
+## Maintenance
 
-Select Deploy on the free service. Record the actual URL and revision. Open a new signed-out browser, confirm no login, inspect cold-start logs and compare the snapshot prefix against the SHA-256 of app_data/bundle.json. Check 173,726 default purchases, 29,343 at night and −₹24.36 per night purchase. Check a city, store, week, group, detail download and SQL replay. Recheck after subsequent pushes. Do not schedule wake-up requests.
+A sleeping instance may need to wake on first visit. If the checked-out revision does not appear after automatic redeployment, open [Community Cloud](https://share.streamlit.io/), find this existing app and use its menu → Reboot. For private settings use Manage app → Settings → Secrets. Follow [the assistant guide](ASSISTANT.md) to replace a key. Use the free tier only. API access is optional. Never schedule keep-alive traffic or publish raw credentials.
 
-## Phase 2 publication status
-
-**Deployment-ready, manual publication pending.** After the ninth push, the Community Cloud workspace required sign-in. No authenticated publishing session or existing public URL was available. The repository had no listed deployment. Sign in, choose **Create app** and **Yup, I have an app**, use the settings above and select **Deploy**. Verify the final main revision before sharing its actual URL. No remote cold start, anonymous session or server log review has been completed.
-
-The ninth revision's CI run caught a missing Experiment download. Schema 2 includes spillover.csv and the precomputed forecast. Check for dashboard schema 2 and snapshot **96325b661a71** on this revision. Open Experiment and download spillover.csv, then Forecast and download forecast_weekly.csv. Confirm the four-city estimate of 14,322.7 orders and the 22 November cutoff. Rebuilding the analysis measures fresh execution times and changes the snapshot digest. For a new build use the prefix of its own bundle.json checksum.
+After a push, use a new signed-out browser to compare the version caption and the dashboard inventory, exercise the filters and Report & decision downloads and inspect the workflow for that SHA. A green workflow alone cannot prove that Community Cloud has refreshed.

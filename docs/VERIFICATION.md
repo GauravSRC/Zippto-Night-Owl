@@ -21,3 +21,7 @@ The existing signed-out Streamlit app initially showed snapshot 96325b661a71 and
 The [assistant record](ASSISTANT.md) separates three live local Gemini requests from offline dispatch, mock failures and hosted credential status. No key is required to serve the reports or examples. The [AI log](AI_USAGE.md) records actual implementation mistakes.
 
 [Milestone 11 CI](https://github.com/GauravSRC/Zippto-Night-Owl/actions/runs/51301326941), [milestone 12 CI](https://github.com/GauravSRC/Zippto-Night-Owl/actions/runs/51301698157) and [milestone 13 CI](https://github.com/GauravSRC/Zippto-Night-Owl/actions/runs/51302997751) succeeded. Check the [latest workflow](https://github.com/GauravSRC/Zippto-Night-Owl/actions/workflows/verify.yml) against the exact revision you are using.
+
+## Release checks
+
+[Milestone 14 CI](https://github.com/GauravSRC/Zippto-Night-Owl/actions/runs/51304341387) passed and the anonymous app recovered after the import change. The eight-section browser check and hosted Gemini example are in [the deployment record](DEPLOYMENT.md). Both revised notebooks completed on fresh local kernels. Their outputs reproduced twelve answers with unchanged input hashes.

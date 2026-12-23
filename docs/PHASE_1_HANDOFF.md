@@ -1,5 +1,7 @@
 # Phase 1 handoff
 
+> Historical milestone record. See the [current release](../README.md), [deployment](DEPLOYMENT.md) and [submission links](SUBMISSION.md) for current instructions.
+
 The public repository contains reproducible source and compact evidence. The dashboard runs locally. It needs the prepared tables. The [ledger](ROADMAP.md) reserves ten planned milestones after this one plus a correction slot. Use the full fifth SHA supplied after the push for [Kaggle](KAGGLE.md).
 
 ## What the numbers say

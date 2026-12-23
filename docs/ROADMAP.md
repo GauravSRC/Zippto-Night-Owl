@@ -12,13 +12,13 @@ The public repository started empty. The budget is 16 reachable commits includin
 | 6 | Randomisation checks, user inference, confidence intervals and significance | 6010093 |
 | 7 | Weekly novelty and daytime spillover | 2145743 |
 | 8 | Complete filters, interactions and drill-down | 6a2a7f7 |
-| 9 | Streamlit packaging and publication check | afabd0b · sign-in pending |
-| 10 | Four-week demand forecast and chronological evaluation | This milestone · [handoff](PHASE_2_HANDOFF.md) |
-| 11 | Grounded Gemini questions | Deferred |
-| 12 | Break-even scenarios and UI refinements | Deferred |
-| 13 | Public report and one-page CFO memo | Deferred |
-| 14 | Reconciliation, AI judgment evidence and walkthrough | Deferred |
-| 15 | Release documentation and submission-link checks | Deferred |
+| 9 | Streamlit packaging and publication check | afabd0b · initial publication handoff |
+| 10 | Four-week demand forecast and chronological evaluation | dbbe52d · [handoff](PHASE_2_HANDOFF.md) |
+| 11 | Grounded Gemini questions | 48b25ae |
+| 12 | Break-even scenarios and UI refinements | 91427b4 |
+| 13 | Public report and one-page CFO memo | 37846df |
+| 14 | Reconciliation, AI judgment evidence and walkthrough | 0863e61 |
+| 15 | Release documentation and submission-link checks | [Release](SUBMISSION.md) |
 | 16 | Necessary correction only | Reserved |
 
-Submission target is 27 December 2026 at 11:59 PM IST. Phase 2 ends at slot 10. Five planned milestones and one necessary-correction slot remain.
+Submission target is 27 December 2026 at 11:59 PM IST. Five planned release milestones followed Phase 2. Slot 16 remains reserved for a necessary correction.

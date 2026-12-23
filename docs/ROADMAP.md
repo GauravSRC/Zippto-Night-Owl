@@ -10,8 +10,8 @@ The public repository started empty. The budget is 16 reachable commits includin
 | 4 | Economics, financial bridge and SQL answers | 48f48b2 |
 | 5 | Local dashboard, notebook and Phase 1 handoff | 3cf706e |
 | 6 | Randomisation checks, user inference, confidence intervals and significance | 6010093 |
-| 7 | Weekly novelty and daytime spillover | This milestone |
-| 8 | Complete filters, interactions and drill-down | Deferred |
+| 7 | Weekly novelty and daytime spillover | 2145743 |
+| 8 | Complete filters, interactions and drill-down | This milestone |
 | 9 | Public Streamlit deployment and verification | Deferred |
 | 10 | Four-week demand forecast and chronological evaluation | Deferred |
 | 11 | Grounded Gemini questions | Deferred |

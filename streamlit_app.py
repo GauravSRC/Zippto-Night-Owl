@@ -1,6 +1,7 @@
 """Local Streamlit reader. Only the CLI and notebook build artifacts."""
 
 import os
+from dataclasses import asdict
 from decimal import Decimal
 from pathlib import Path
 
@@ -9,6 +10,8 @@ import pandas as pd
 import streamlit as st
 
 from zippto_night_owl.answers import display
+from zippto_night_owl.config import END, LAUNCH, START
+from zippto_night_owl.metrics import PERIODS, Filters, details
 from zippto_night_owl.review import (
     city_chart,
     complete,
@@ -18,6 +21,7 @@ from zippto_night_owl.review import (
     weekly_chart,
 )
 from zippto_night_owl.storage import checksum
+from zippto_night_owl.views import experiment_page
 
 st.set_page_config(page_title="Zippto Night Owl", page_icon="🌙", layout="wide")
 ROOT = Path(os.environ.get("ZIPPTO_ARTIFACTS", "artifacts")).resolve()
@@ -32,17 +36,32 @@ def summaries(root, identity):
         read_json(reports / "cleaning.json"),
         read_json(reports / "answers.json"),
         pd.read_csv(reports / "waterfall.csv"),
-        sorted(pd.read_parquet(root / "city_band.parquet").city.unique()),
+        pd.read_parquet(root / "stores.parquet"),
     )
 
 
-@st.cache_data(show_spinner=False)
-def selection(root, identity, city, band):
-    return overview(root, city, band)
+@st.cache_data(show_spinner=False, max_entries=64)
+def selection(root, identity, filters):
+    return overview(root, filters=filters)
+
+
+@st.cache_data(show_spinner=False, max_entries=32)
+def sample(root, identity, filters, term):
+    return details(root, filters, term)
+
+
+def change_city():
+    st.session_state.store = "All stores"
 
 
 def reset():
     st.session_state.city = "All cities"
+    st.session_state.period = "Since launch"
+    st.session_state.arm = "All"
+    st.session_state.pop("window", None)
+    st.session_state.detail_open = False
+    st.session_state.lookup = ""
+    change_city()
     st.session_state.band = "All"
     st.toast("Overview filters reset", icon=":material/restart_alt:")
 
@@ -81,9 +100,15 @@ def cards(t):
     st.html(f'<div class="z-grid">{content}</div>')
 
 
-def overview_page(identity, cities):
+def overview_page(identity, stores):
     a, b, c = st.columns([2, 2, 1], vertical_alignment="bottom")
-    city = a.selectbox("City", ["All cities", *cities], key="city")
+    city = a.selectbox(
+        "City",
+        ["All cities", *sorted(stores.city.unique())],
+        key="city",
+        on_change=change_city,
+        persist_state="session",
+    )
     st.session_state.setdefault("band", "All")
     band = b.segmented_control(
         "Placement time · IST",
@@ -91,19 +116,61 @@ def overview_page(identity, cities):
         required=True,
         key="band",
         width="stretch",
+        persist_state="session",
     )
     c.button("Reset", icon=":material/restart_alt:", on_click=reset, width="stretch")
-    with st.skeleton(height=220):
-        t, groups, weekly = selection(ROOT, identity, city, band)
-    st.caption(
-        f"SINCE LAUNCH   /   28 Sep – 22 Nov 2026   /   {city}   /   {band}   ·   Night runs from 00:00 until 04:00 IST."
+    d, e, f = st.columns(3)
+    options = stores if city == "All cities" else stores[stores.city == city]
+    store = d.selectbox(
+        "Store", ["All stores", *sorted(options.store_id)], key="store", persist_state="session"
     )
+    period = e.selectbox(
+        "Observation window",
+        ["Since launch", "Custom dates", *list(PERIODS)[1:]],
+        key="period",
+        persist_state="session",
+    )
+    group = f.selectbox(
+        "Assignment", ["All", "control", "free_delivery"], key="arm", persist_state="session"
+    )
+    if period == "Custom dates":
+        dates = st.date_input(
+            "Inclusive dates · launch 28 Sep 2026",
+            min_value=START,
+            max_value=END,
+            key="window",
+            value=(LAUNCH, END),
+            persist_state="session",
+        )
+        if not dates or len(dates) != 2:
+            st.info("Choose the end of the date range.")
+            return
+    else:
+        dates = PERIODS[period]
+    filters = Filters(city, band, *dates, group, store)
+    with st.skeleton(height=220):
+        t, groups, weekly = selection(ROOT, identity, filters)
+    st.markdown(
+        f"**{period} · {dates[0]:%d %b %Y} – {dates[1]:%d %b %Y}**  /  {city}  /  {store}  /  {band} hours  /  {group} assignment"
+    )
+    st.caption(
+        f"Night 00:00–04:00 IST, excluding 04:00 · Launch 28 Sep 2026 · {t['assigned_users']:,} assigned users in the selected geography and arm, including nonbuyers. Stores have no separate assignment roster."
+    )
+    if group != "All":
+        st.caption(
+            "Exploratory accounting only. Store-night costs use each arm’s original order shares and half of any empty-night expense. Assignment before launch denotes future group membership."
+        )
     if not t["orders"]:
         st.info(
             "No purchases in this selection. Per-order metrics are unavailable. Reset the filters to see all orders."
         )
         if t["fixed_cost"]:
-            st.write("Fixed expense retained", money(t["fixed_cost"]))
+            st.write(
+                "Fixed expense retained",
+                money(t["fixed_cost"]),
+                "· Total contribution",
+                money(t["contribution"]),
+            )
         return
     cards(t)
     st.caption(
@@ -117,7 +184,7 @@ def overview_page(identity, cities):
         st.markdown("**Contribution per order by city · INR**")
         st.plotly_chart(city_chart(groups["city"]), config={"displayModeBar": False})
     st.subheader("Operating comparisons")
-    for group in ["band", "city"]:
+    for group in ["band", "city", "store_id"]:
         frame = groups[group].copy()
         frame["orders"] = frame.orders.map(lambda n: f"{n:,.0f}")
         for col in ["gross_gmv", "net_gmv", "contribution", "contribution_per_order"]:
@@ -126,7 +193,7 @@ def overview_page(identity, cities):
             lambda v: "Unavailable" if pd.isna(v) else f"{v:.2f}%"
         )
         frame.columns = [
-            group.title(),
+            group.replace("_", " ").title(),
             "Orders",
             "Gross GMV",
             "Net GMV",
@@ -135,6 +202,24 @@ def overview_page(identity, cities):
             "On time",
         ]
         st.dataframe(frame, hide_index=True)
+    if st.toggle("Inspect delivered orders", key="detail_open"):
+        term = st.text_input("Search order IDs", key="lookup", max_chars=60).strip()
+        with st.skeleton(height=160):
+            rows = sample(ROOT, identity, filters, term)
+        st.caption(
+            "Latest 100 matches at most. Use city, store and week or date controls to narrow the selection. Detail expense excludes empty nights."
+        )
+        if rows.empty:
+            st.info("No matching orders.")
+        else:
+            st.dataframe(rows, hide_index=True)
+            st.download_button(
+                "Download visible orders",
+                rows.to_csv(index=False),
+                "orders_sample.csv",
+                "text/csv",
+                on_click="ignore",
+            )
     st.subheader("Margin bridge")
     st.caption(
         "INR · Expenses and refunds are shown as positive deductions. Only night orders carry store costs."
@@ -162,7 +247,7 @@ def overview_page(identity, cities):
     )
     st.download_button(
         "Download selection CSV",
-        pd.DataFrame([dict(city=city, band=band, **t)]).to_csv(index=False),
+        pd.DataFrame([{**asdict(filters), **t}]).to_csv(index=False),
         "selection.csv",
         "text/csv",
         on_click="ignore",
@@ -239,7 +324,9 @@ def questions(answers):
     st.caption(
         "Official populations stay fixed. Q1 spans all 16 weeks. Q10 and Q11 use raw records. Operating comparisons start at launch."
     )
-    st.warning("Q12 reports a point estimate. Randomisation and uncertainty checks are pending.")
+    st.caption(
+        "Q12 gives the official point estimate. See Experiment for uncertainty and assumptions."
+    )
     with st.container(horizontal=True):
         for ext, mime in [
             ("csv", "text/csv"),
@@ -291,9 +378,9 @@ def questions(answers):
 
 
 st.html(Path(__file__).with_name("dashboard.html"))
-section = st.segmented_control(
+section = st.pills(
     "Workspace",
-    ["Overview", "Data Quality", "Questions & SQL"],
+    ["Overview", "Experiment", "Data Quality", "Questions & SQL"],
     default="Overview",
     required=True,
     label_visibility="collapsed",
@@ -305,9 +392,11 @@ if not complete(ROOT):
     st.stop()
 identity = checksum(REPORTS / "manifest.json")
 with st.skeleton(height=80):
-    audit, cleaning, answers, waterfall, cities = summaries(ROOT, identity)
+    audit, cleaning, answers, waterfall, stores = summaries(ROOT, identity)
 if section == "Overview":
-    overview_page(identity, cities)
+    overview_page(identity, stores)
+elif section == "Experiment":
+    experiment_page(REPORTS)
 elif section == "Data Quality":
     quality(audit, cleaning, waterfall)
 else:

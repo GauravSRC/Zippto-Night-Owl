@@ -23,7 +23,9 @@ On Linux use `python3.12 -m venv .venv` and substitute `.venv/bin/python` for `&
 
 ## Local dashboard and notebook
 
-Open [localhost:8501](http://localhost:8501) while Streamlit runs. Choose Dark for the navy palette, Light or System from the top-right menu. City and All / Day / Night controls affect Overview only. Use Reset to clear them. Data Quality explains the waterfall. Questions & SQL keeps official populations fixed, with search, replay and download controls. The dashboard reads prepared files and caches results by manifest digest. To read a custom output directory set `$env:ZIPPTO_ARTIFACTS` to that directory before starting Streamlit. Run the pipeline first so the two real-data dashboard tests also run.
+Open [localhost:8501](http://localhost:8501) while Streamlit runs. Choose Dark for the navy palette, Light or System from the top-right menu. The Overview defaults to the eight post-launch weeks. Select a city, store, week or date range, time band and assignment. Inspect delivered orders searches the selection and shows up to 100 matches. Use Reset to restore defaults.
+
+Experiment displays the full randomized population and [weekly](reports/generated/weekly.md) and [spillover](reports/generated/spillover.md) comparisons. Data Quality explains corrections and exclusions. Questions & SQL keeps official populations fixed, with search, replay and downloads. The dashboard reads prepared files and caches results by manifest digest. To read a custom output directory set `$env:ZIPPTO_ARTIFACTS` before starting Streamlit. Rebuild first for the real-data integration tests.
 
 Use the [foundation notebook](notebooks/01_foundation.ipynb) with the local .venv kernel or follow the [Kaggle guide](docs/KAGGLE.md). Its final cell exports the review bundle and charts. No API key or cloud services are required for local analysis.
 

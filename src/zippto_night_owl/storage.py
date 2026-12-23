@@ -100,13 +100,18 @@ def save_table(db, output, name):
 
 
 @contextmanager
-def prepared(output_dir="artifacts"):
+def prepared(output_dir="artifacts", names=None):
     """Expose local Parquet relations in an ephemeral DuckDB session."""
     root = Path(output_dir)
     if not (root / "reports/manifest.json").is_file():
         raise FileNotFoundError("No completed build in " + str(root))
     with connect() as db:
-        for path in sorted(root.glob("*.parquet")):
+        paths = (
+            sorted(root.glob("*.parquet"))
+            if names is None
+            else [root / f"{name}.parquet" for name in names]
+        )
+        for path in paths:
             if path.stem.isidentifier():
                 db.read_parquet(str(path)).create_view(path.stem)
         yield db

@@ -6,8 +6,9 @@
 - [x] Twelve reproducible queries, accounting checks, assumptions and sensitivity (4).
 - [x] Executed local notebook, export, dashboard smoke tests and [handoff](PHASE_1_HANDOFF.md) (5).
 - [ ] Confirm Run All inside an authenticated Kaggle notebook with the final SHA.
-- [ ] Experimental inference and spillover checks (6–7).
-- [ ] Full interactive dashboard and public no-login verification (8–9).
+- [x] Experimental inference and spillover checks (6–7).
+- [x] Interactive dashboard with bounded drill-down (8).
+- [ ] Public no-login verification (9).
 - [ ] Forecast, grounded assistant and scenarios (10–12).
 - [ ] Report, CFO memo, verified AI evidence, walkthrough and public links (13–15).
 

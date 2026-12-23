@@ -27,13 +27,26 @@ def test_sections_filters_and_search(monkeypatch):
     monkeypatch.setenv("ZIPPTO_ARTIFACTS", str(OUT))
     page = app()
     assert not page.exception
-    assert len(page.dataframe) == 3
+    assert len(page.dataframe) == 4
     page.button_group(key="band").set_value("Night").run()
     page.selectbox(key="city").select("Hyderabad").run()
     value = overview(OUT, "Hyderabad", "Night")[0]["orders"]
     assert f"{value:,}" in page.get("html")[-1].proto.body
     page.button[0].click().run()
     assert page.selectbox[0].value == "All cities" and page.button_group(key="band").value == "All"
+    page.selectbox(key="period").select("Custom dates").run()
+    assert not page.exception
+    from zippto_night_owl.config import LAUNCH, START
+
+    page.date_input[0].set_value((START, LAUNCH)).run()
+    assert not page.exception
+    page.selectbox(key="period").select("Prelaunch").run()
+    page.button_group(key="band").set_value("Night").run()
+    assert page.info and not page.exception
+    page.button[0].click().run()
+    if read_json(OUT / "reports/manifest.json")["analysis"] == "phase2":
+        page.button_group(key="section").set_value("Experiment").run()
+        assert not page.exception and len(page.get("download_button")) >= 6
     page.button_group(key="section").set_value("Data Quality").run()
     assert not page.exception and len(page.get("download_button")) == 1
     page.text_input[0].set_value("no such audit item").run()

@@ -12,3 +12,6 @@
 - [x] Local fresh-kernel runs, public snapshot tests, report checks, [verification](VERIFICATION.md) and [interview plan](WALKTHROUGH.md).
 - [ ] Optional authenticated Kaggle Save & Run All for the final SHA.
 - [ ] Owner reviews the [submission fields](SUBMISSION.md) and submits personally before the deadline.
+
+- [x] Linked [evaluation evidence](EVALUATION.md), full outlook and subgroup limits.
+- [ ] Confirm the controlling date with the organizer. Aim to finish before 26 December 2026 at 23:59 IST.

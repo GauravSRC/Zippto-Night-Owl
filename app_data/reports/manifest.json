@@ -54,6 +54,7 @@
   "analytical_sources": [
     "answers.py",
     "audit.py",
+    "benchmarks.py",
     "clean.py",
     "config.py",
     "economics.py",
@@ -62,7 +63,9 @@
     "inference.py",
     "longitudinal.py",
     "metrics.py",
+    "outlook.py",
     "pipeline.py",
+    "robustness.py",
     "scenarios.py",
     "sql/answers/q01.sql",
     "sql/answers/q02.sql",
@@ -85,7 +88,7 @@
     "sql/models/users.sql",
     "storage.py"
   ],
-  "code_sha256": "020bc6c87cac9a0a750fcdaaaf4e4d3b5b1fb5345e562dde764828870343331c",
+  "code_sha256": "1f03190cba068fcb8ddf5b0a9eb510a54ecf488c8997b43cde5e77a43a31fa96",
   "python": "3.12.3",
   "packages": {
     "duckdb": "1.5.6",

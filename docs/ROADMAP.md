@@ -1,6 +1,6 @@
 # Commit ledger
 
-The public repository started empty. The budget is 16 reachable commits including setup. Each milestone goes to main separately. Record prior revisions in the following milestone.
+The public repository started empty. The reviewed baseline used 16 commits. The current budget is 21 reachable commits including setup. Each milestone goes to main separately. Record prior revisions in the following milestone.
 
 | Slot | Deliverable | Revision or status |
 |---|---|---|
@@ -19,6 +19,11 @@ The public repository started empty. The budget is 16 reachable commits includin
 | 13 | Public report and one-page CFO memo | 37846df |
 | 14 | Reconciliation, AI judgment evidence and walkthrough | 0863e61 |
 | 15 | Release documentation and submission-link checks | f3333bc · [Release](SUBMISSION.md) |
-| 16 | Read release metadata directly after a hosted refresh | Final correction |
+| 16 | Read release metadata directly after a hosted refresh | 12eb24c |
+| 17 | Paired live and mock trials, scope validation | e8577a1 |
+| 18 | Forecast horizons, challengers and joint paths | 7051890 |
+| 19 | Four-week city economics and exposure calendar | 6ceaa30 |
+| 20 | Adjusted contrasts and subgroup interaction tests | 58b2f54 |
+| 21 | Rebuilt publication, dashboard and verification | Final release |
 
-Submission target is 27 December 2026 at 11:59 PM IST. Five planned release milestones followed Phase 2. The confirmed Cloud import failure required slot 16. All 16 slots are used.
+The owner authorized five additional milestones after reviewing revision 16. This completes the 21-commit budget. See [deadline and handoff](SUBMISSION.md).

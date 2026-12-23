@@ -56,7 +56,7 @@ def installed(name):
 
 # Include computation and data contracts. UI, distribution and release text evolve separately.
 ANALYTICS = frozenset(
-    "answers audit clean config economics experiment forecast inference longitudinal metrics pipeline scenarios storage".split()
+    "answers audit benchmarks clean config economics experiment forecast inference longitudinal metrics outlook pipeline robustness scenarios storage".split()
 )
 
 

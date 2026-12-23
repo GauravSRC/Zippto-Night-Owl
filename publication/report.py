@@ -60,6 +60,7 @@ class Report(Book):
             "Decision for Finance and Operations   /   28 September – 22 November 2026   /   Four cities",
         )
         n, b = self.night, self.b
+        outlook = read("outlook")
         freq, margin = self.effects[:2]
         total = self.spill[3]
         top = self.y - 6
@@ -86,7 +87,7 @@ class Report(Book):
             ),
             (
                 "Night operations also need a separate cost test",
-                f"{n['orders']:,} night purchases lost {money(-Decimal(n['contribution']))} after store expense, or {money(-b['per_order'])} per order. At the observed unit margin, cost coverage requires {num(b['required_rate'])} orders per store-night versus {num(b['orders_per_night'])} observed.",
+                f"Night operations lost {money(-b['per_order'])} per order. At {num(outlook['primary']['orders'], 0)} deliveries over 23 Nov – 20 Dec, unchanged city margins and {outlook['store_nights']} store-nights imply a {money(-outlook['primary']['contribution'])} loss, or {money(-outlook['cash']['contribution'])} with full refunds.",
             ),
         ]
         for i, (title, body) in enumerate(evidence, 1):
@@ -569,6 +570,258 @@ class Report(Book):
             font="B",
         )
 
+    def horizons(self):
+        self.page(
+            "Evaluation   /   Demand",
+            "Where the forecast holds up",
+            "Retrospective CPU comparison   /   56 operating days   /   Errors in delivered orders",
+        )
+        frame = csv("forecast_comparison")
+        city = frame[frame.scope == "Pooled city-days"]
+        total = frame[frame.scope == "National daily"]
+        self.heading("City-day MAE across complete weekly origins")
+        rows = []
+        names = ["Seasonal naive", "Weekday mean", "Damped trend", "Ridge", "Poisson"]
+        for label, (_key, g) in zip(names, city.groupby("model", sort=False), strict=True):
+            last = g.iloc[-1]
+            rows.append(
+                [label, *[num(v, 3) for v in g.mae], num(last.wape, 3) + "%", num(last.mase, 3)]
+            )
+        self.table(
+            ["Model", "7 days", "14 days", "28 days", "28d WAPE", "28d MASE"],
+            rows,
+            [1.55, 1, 1, 1, 1.2, 1.2],
+            h=20,
+        )
+        self.paragraph(
+            "At least 28 training days. Four, three and one origins respectively give 112, 168 and 112 pooled forecast rows. The two-week targets overlap. Errors are correlated and this month was already inspected. There is no realized score for 23 Nov – 20 Dec."
+        )
+        self.paragraph(
+            "Ridge and Poisson use city, weekday and a trend scaled within each prefix. All methods forecast directly. Seasonal MASE divides by each training series’ average absolute seven-day change. Positive bias means overforecasting."
+        )
+        self.heading("Four-city daily totals   /   one 28-day origin")
+        self.table(
+            ["Model", "MAE", "WAPE", "RMSE", "Bias", "MASE"],
+            [
+                [label, num(r.mae), num(r.wape) + "%", num(r.rmse), num(r.bias), num(r.mase, 3)]
+                for label, r in zip(names, total[total.horizon == 28].itertuples(), strict=True)
+            ],
+            [1.6, 1, 1, 1, 1, 1],
+            h=20,
+        )
+        self.paragraph(
+            "Keep the weekday mean for city planning. It leads on pooled city-day MAE at each horizon. Seasonal naive wins on the four-city total at seven and 28 days."
+        )
+        self.heading("Original city-day intervals   /   unchanged calibration")
+        quality = csv("interval_quality")
+        self.table(
+            ["Nominal", "Covered", "Observed", "Mean width", "Interval score"],
+            [
+                [
+                    f"{r.nominal}%",
+                    f"{r.hits}/{r.n}",
+                    num(r.coverage) + "%",
+                    num(r.width),
+                    num(r.interval_score),
+                ]
+                for r in quality[quality.scope == "Pooled city-days"].itertuples()
+            ],
+            h=20,
+        )
+        self.paragraph(
+            "Score adds a tail penalty to width for missed observations. Only two development weeks supplied joint errors. Coverage fell below both nominal levels.",
+            10,
+        )
+        self.link("Protocol and full results", REPO + "/blob/main/docs/FORECAST_EXTENSION.md")
+
+    def outlook(self):
+        data = read("outlook")
+        primary, cash = data["primary"], data["cash"]
+        self.page(
+            "Decision   /   Finance",
+            "What would cover the footprint?",
+            "23 November – 20 December   /   Joint simulation   /   INR unless stated",
+        )
+        self.heading("Fixed costs are due on every enabled night")
+        self.paragraph(
+            f"{data['stores']} stores × 28 nights = {data['store_nights']} store-nights. Hold the observed assignment mix and each city’s 28 Sep – 22 Nov variable margin per delivery constant. The new calendar costs {money(primary['fixed'])} even with no orders."
+        )
+        self.table(
+            ["City", "Orders", "Unit INR", "Operating", "Required", "Shortfall"],
+            [
+                [
+                    r["city"],
+                    num(r["orders"], 1),
+                    num(r["unit"]),
+                    num(r["contribution"], 0),
+                    num(r["threshold"], 0),
+                    num(r["gap"], 1),
+                ]
+                for r in primary["cities"]
+            ],
+            [1.4, 1, 1, 1.3, 1.1, 1.1],
+            h=20,
+        )
+        self.paragraph(
+            "Primary accounting. Required orders round up. Shortfall uses the exact threshold minus expected orders. Requiring each city to cover its costs differs from allowing the historical sales mix to subsidize weaker locations.",
+            10.4,
+        )
+        self.heading("Demand-only ranges   /   city-specific margins")
+        self.table(
+            ["Refunds", "Variable", "Operating", "2.5%", "97.5%"],
+            [
+                [name, *[num(d[k], 0) for k in ("variable", "contribution", "low95", "high95")]]
+                for name, d in (("Primary", primary), ("Full cash", cash))
+            ],
+            h=20,
+        )
+        self.paragraph(
+            f"Sum each path across cities and dates before computing quantiles. {primary['break_even_paths']} of {data['draws']:,} simulated paths reached primary break-even under these assumptions. This limited history cannot establish the true probability of a profit."
+        )
+        self.heading("Hypothetical additional fee per order   /   operating INR")
+        self.table(
+            ["Volume", "No change", "+10", "+20", "+30"],
+            [
+                [
+                    str(m) + "%",
+                    *[
+                        num(row["operating"], 0)
+                        for row in primary["grid"]
+                        if row["volume_pct"] == m
+                    ],
+                ]
+                for m in (80, 100, 120, 160)
+            ],
+            h=20,
+        )
+        self.paragraph(
+            f"Closing the primary gap at unchanged volume takes an additional {money(primary['fee_gap'])} per delivery. The grid changes volume independently and adds each fee once. It makes no estimate of elasticity. The pooled historical margin implies {num(primary['pooled']['threshold'], 0)} whole orders at break-even."
+        )
+        self.link("Future store calendar and assumptions", REPO + "/blob/main/docs/OUTLOOK.md")
+
+    def adjustment(self):
+        info = read("robustness")
+        self.page(
+            "Exploratory   /   Offer design",
+            "Is there a case for targeting?",
+            "All assigned users   /   Free night delivery minus control   /   Eight-week outcomes",
+        )
+        corr = info["correlations"]
+        self.paragraph(
+            f"All {info['assigned']:,} users include {info['nonbuyers']:,} post-launch nonbuyers. Prelaunch orders correlate {corr['total_variable_contribution']:.3f} with total variable INR and {corr['night_orders']:.3f} with night orders. Test precision separately for each outcome."
+        )
+        self.heading("Centered adjustment   /   marginal 95% intervals")
+        rows = []
+        for label, r in zip(
+            ("Total variable INR", "Night orders"), info["adjustments"], strict=True
+        ):
+            for method in ("raw", "adjusted"):
+                v = r[method]
+                rows.append(
+                    [label, method, num(v["difference"], 4), num(v["se"], 4), interval(v, 4)]
+                )
+        self.table(
+            ["Outcome", "Model", "Effect", "SE", "95% interval"],
+            rows,
+            [1.5, 1, 0.9, 0.9, 1.9],
+            size=9.4,
+            left=(0, 1),
+            h=20,
+        )
+        self.paragraph(
+            f"Center baseline order counts and city indicators, then interact each with treatment. The treatment coefficient averages the fitted contrast over all assignees. HC3 standard errors fall {info['adjustments'][0]['se_reduction_pct']:.2f}% for total variable INR and barely change for orders. Interference remains possible."
+        )
+        self.heading("Separate baseline groups   /   marginal 95% intervals")
+        groups = csv("segments")
+        rows = []
+        for name, g in groups.groupby("segment", sort=False):
+            r = g.iloc[0]
+            rows.append(
+                [
+                    name,
+                    f"{r.free_delivery_n:,}",
+                    f"{r.control_n:,}",
+                    f"{r.free_delivery_nonbuyers + r.control_nonbuyers:,}",
+                    interval(r, 2),
+                    interval(g.iloc[1], 3),
+                ]
+            )
+        self.table(
+            ["Group", "Offer", "Control", "No orders", "Total INR", "Night orders"],
+            rows,
+            [1.16, 0.74, 0.82, 0.91, 1.55, 1.54],
+            size=8.9,
+            h=21,
+        )
+        self.paragraph(
+            f"Separate partitions by city and by prelaunch orders. Each covers everyone. Smallest Holm p = {min(r['holm_p'] for r in info['interactions']):.3f} across four joint interaction tests. No convincing evidence supports targeting a profitable segment."
+        )
+        self.paragraph(
+            "Randomize a capped discount against paid delivery. Require a positive lower bound for incremental total variable INR after added costs, with on-time and refund guardrails. Check full-cash sensitivity before expansion.",
+            10.5,
+        )
+        self.link(
+            "Group sizes, nonbuyers, interaction tests and limitations",
+            REPO + "/blob/main/docs/ROBUSTNESS.md",
+        )
+
+    def routing_card(self):
+        data = read("assistant_evaluation")
+        self.page(
+            "Evaluation   /   Ask the data",
+            "Can the assistant answer in scope?",
+            "Synthetic questions drafted with AI   /   First comparison   /   No visitor conversations",
+        )
+        self.heading("Arithmetic and interpretation")
+        self.paragraph(
+            f"Direct checks passed for {data['analytical'][0]}/{data['analytical'][1]} labeled answer alternatives across both partitions. Thirty development examples informed the routing changes. The first evaluation below uses 30 separate questions. Each task requires the requested scope and result with evidence, or the appropriate clarification or refusal."
+        )
+
+        def ratio(x):
+            return f"{x[0]}/{x[1]}" if x[1] else "–"
+
+        rows = []
+        for name, key in [
+            ("Task success", "success"),
+            ("Supported coverage", "coverage"),
+            ("Intent and metric", "operation"),
+            ("Exact scope", "scope"),
+            ("Numeric if understood", "numeric"),
+            ("False refusals", "false_refusal"),
+            ("Appropriate decline", "handling"),
+            ("Evidence present", "evidence"),
+        ]:
+            rows.append(
+                [
+                    name,
+                    *[
+                        ratio(data[k][v][key])
+                        for k in ("evaluation_mock", "evaluation_live")
+                        for v in ("original", "candidate")
+                    ],
+                ]
+            )
+        self.table(
+            ["Measure", "Mock old", "Mock new", "Live old", "Live new"], rows, [2, 1, 1, 1, 1], h=20
+        )
+        self.paragraph(
+            "Mocks inject hypothetical routes into each validator. A correct calculation can still answer the wrong question. R42 lost a date window in the original mock. The new date check declined R41 on ‘since launch’. The subsequent fix is a separate retest."
+        )
+        self.heading("Live Gemini   /   gemini-3.5-flash-lite")
+        for name, r in data["evaluation_live"].items():
+            times = r["latency_ms"]
+            self.paragraph(
+                f"{name.title()}   /   {r['attempts']} attempts, {r['cached']} cached, {len(r['unrun'])} unrun. Recorded usable responses {ratio(r['availability'])}. Median {times[0]:,.0f} ms, p95 {times[1]:,.0f} ms across {r['latency_n']} timed calls.",
+                10.5,
+            )
+        self.paragraph(
+            "Includes local screening. One original call lost its local write and counts as a failed task with unknown timing. Two candidate provider calls failed. Host load affected latency. Free-tier access and synthetic inputs limit generalization. Check the printed scope and inspect the underlying SQL."
+        )
+        self.link(
+            "Methods, case-level outcomes and error categories",
+            REPO + "/blob/main/docs/ROUTING_STUDY.md",
+        )
+
     def guide(self):
         self.page(
             "Product  /  M5 + bonus",
@@ -690,6 +943,10 @@ def main():
     book.persistence()
     book.forecast()
     book.scenarios()
+    book.horizons()
+    book.outlook()
+    book.adjustment()
+    book.routing_card()
     book.guide()
     book.evidence()
     book.appendix()

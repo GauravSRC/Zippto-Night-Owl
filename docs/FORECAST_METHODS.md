@@ -27,3 +27,7 @@ Both the holdout and delivered intervals use only the two development error bloc
 The recent weekday mean won with development MAE 10.85, compared with 11.39 for seasonal naive and 11.57 for damped trend. On the single 28-day test it achieved city-day MAE 10.65 and WAPE 8.35%. Repeating the last week gave 12.05 and 9.45%. Damped trend gave 11.94 and 9.37%. Coverage was 88 of 112 at 80% and 102 of 112 at 95%. A single month does not establish future calibration.
 
 The expected four-city total was 14,322.7 night orders. The 80% range is 13,927–14,692 and the 95% range is 13,744–14,893. See the [forecast](../reports/generated/forecast.md), [per-origin errors and timings](../reports/generated/forecast_metrics.csv), [held-out intervals](../reports/generated/forecast_backtest.csv), [candidate predictions](../reports/generated/forecast_predictions.csv) and [selection record](../reports/generated/forecast.json). Reruns retain the locked design. Wall-clock measurements and resulting file hashes can vary.
+
+## Release 21
+
+See the [extended methods and results](FORECAST_EXTENSION.md) and [evaluation card](EVALUATION.md).

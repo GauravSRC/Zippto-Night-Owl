@@ -52,3 +52,7 @@ Scenarios cover both arms and all 56 post-launch dates. Start with the independe
 For observed orders N, calendar nights S, variable INR V under the selected refund rule, demand multiplier m, incremental fee f, additional rider expense r and fixed INR c per night, expected contribution is m × (V + N × (f − r)) − c × S. Multiply existing revenue only through volume. Apply the fee increment exactly once. For positive v = V/N + f − r, divide c × S by v and round up for the pooled integer threshold. Divide the expected threshold by S before rounding for a uniform store-night threshold. The latter is illustrative because local margins differ. Zero orders leave unit economics unknown and preserve expense. A nonpositive margin cannot cover positive fixed expense through volume.
 
 The default volume gap is conditional on constant unit economics. The experiment supplies no price elasticity curve, store closure counterfactual or guarantee that demand can grow at that margin. The full-cash switch changes both the displayed baseline and the scenario.
+
+## Release 21
+
+See the [extended methods and results](OUTLOOK.md) and [evaluation card](EVALUATION.md).

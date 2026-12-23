@@ -4,6 +4,8 @@
 
 **Should Zippto expand free night delivery, and can the night service cover its costs?** This India AI Open Data Analyst (Build) project uses the supplied Zippto Night Owl v1.1 files. The [official answers](reports/generated/answers.md), [operating bridge](reports/generated/bridge.md) and [experiment](reports/generated/experiment.md) answer different parts of that decision.
 
+[Evaluation card](docs/EVALUATION.md) · [Forecast tests](docs/FORECAST_EXTENSION.md) · [Four-week outlook](docs/OUTLOOK.md) · [Robustness](docs/ROBUSTNESS.md) · [Assistant trials](docs/ROUTING_STUDY.md)
+
 ## Decision
 
 Keep paid delivery as the reference and test a narrower offer before increasing the subsidy. Evaluate the operating footprint separately. Customers in both randomized groups could shop at night.
@@ -16,12 +18,14 @@ Keep paid delivery as the reference and test a narrower offer before increasing 
 | Conditional scenario | At the observed margin, 50.14 orders per store-night cover expense compared with 32.75 observed. Changing fees could also change demand. |
 | Forecast | As of 22 Nov 2026, expected night demand for 23 Nov – 20 Dec was 14,322.7 orders with a conditional 95% range of 13,744–14,893. Observed holdout coverage was 91.07%. |
 
+At forecast volume and unchanged city margins, **448 future store-nights imply a ₹373,629 operating loss** or ₹517,949 under full-cash refunds. Holding volume fixed, the primary shortfall is ₹26.09 per delivery. The adjusted total variable contribution effect is −₹7.37 per assigned user. None of four adjusted interaction tests supports a targeting claim. Test a capped discount prospectively with margin, service and refund criteria.
+
 The source leaves goods recovery after refunds unspecified. Primary accounting deducts refunds before applying goods margin. Deducting full cash after margin increases the night loss from ₹714,893.05 to ₹1,010,511.71. Eight weeks, shared stores and a mixed-policy experiment limit long-run conclusions. Buyer associations cannot establish habit formation. The forecast assumes unchanged policy and capacity.
 
 ## Explore
 
 - **Overview** selects city, store, hour band, week or inclusive dates and assignment. Inspect up to 100 purchases, download results and reset. The summary defaults to 28 September – 22 November, with 173,726 purchases.
-- **Experiment** keeps the full intent-to-treat population and shows baseline balance, uncertainty, novelty and daytime spillover. **Forecast** compares three models and displays city and combined ranges.
+- **Experiment** keeps the full intent-to-treat population and shows baseline balance, uncertainty, novelty and daytime spillover. **Forecast** compares five models over three retrospective horizons and displays city and combined ranges.
 - **Scenarios** changes demand, incremental fee, rider expense and store costs under either accounting convention. **Report & decision** serves the verified PDFs.
 - **Ask the data** routes aggregate questions and shows evidence. **Data Quality** explains the cleaning waterfall and city corrections. **Questions & SQL** keeps all twelve official populations fixed and replays the queries.
 
@@ -81,6 +85,6 @@ Google lists [standard free-tier input and output](https://aistudio.google.com/d
 
 ## Evidence and handoff
 
-[Verification record](docs/VERIFICATION.md) · [Milestone 14 CI](https://github.com/GauravSRC/Zippto-Night-Owl/actions/runs/51304341387) · [Current workflow runs](https://github.com/GauravSRC/Zippto-Night-Owl/actions/workflows/verify.yml) · [AI judgment log](docs/AI_USAGE.md) · [20-minute walkthrough](docs/WALKTHROUGH.md) · [Deployment](docs/DEPLOYMENT.md) · [Checklist](docs/CHECKLIST.md) · [Submission links](docs/SUBMISSION.md) · [Commit ledger](docs/ROADMAP.md)
+[Verification record](docs/VERIFICATION.md) · [Current workflow runs](https://github.com/GauravSRC/Zippto-Night-Owl/actions/workflows/verify.yml) · [AI judgment log](docs/AI_USAGE.md) · [20-minute walkthrough](docs/WALKTHROUGH.md) · [Deployment](docs/DEPLOYMENT.md) · [Checklist](docs/CHECKLIST.md) · [Submission links](docs/SUBMISSION.md) · [Commit ledger](docs/ROADMAP.md)
 
 Clean CI does not have the original v1.1 inputs or local Phase 2 archive. The two corresponding integration checks run after the private build. The remaining public checks validate the deployment bundle, reports, SQL, statistical fixtures and UI without an API key.

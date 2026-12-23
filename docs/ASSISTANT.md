@@ -28,3 +28,7 @@ Run `python -m pytest tests/test_assistant.py` for mock routing, refusal paths, 
 On 23 December 2026 from 09:42:12 to 09:42:18 UTC the configured local gemini-3.5-flash-lite accepted three requests. The returned requests resolved to Q6, Mumbai night purchases since launch (8,973) and the published forecast (14,322.7). Results came from the local snapshot. The initial exact-object comparison flagged explicit launch dates on Mumbai. Replaying the received responses with defaults normalized confirmed the same scope and numerical evidence. These examples establish local connectivity only. They do not measure general routing accuracy or confirm a hosted credential.
 
 A separate live check through the public dashboard at 10:03:06 UTC on 23 December returned the configured Gemini route and local Q6 evidence for both time bands. See [the deployment record](DEPLOYMENT.md). No private settings were retrieved from the hosted service.
+
+## Release 21
+
+See the [extended methods and results](ROUTING_STUDY.md) and [evaluation card](EVALUATION.md).

@@ -1,3 +1,19 @@
+# Release 21 walkthrough
+
+The brief gives the walkthrough half the weight. Open the public dashboard and the memo before recording. Keep private settings and visitor questions off camera.
+
+| Minutes | Demonstration | Point to make |
+|---|---|---|
+| 0–2 | Report & decision, then Night in Overview | The fee offer and store economics are separate decisions. |
+| 2–5 | Data Quality, Q6 and the SQL replay | Trace UTC conversion, duplicates, refund parents and the zero-order calendar. Explain recovery uncertainty. |
+| 5–9 | Experiment and baseline groups | Include nonbuyers. Explain the frequency gain, negative variable effect, adjustment and four corrected tests. |
+| 9–12 | Forecast checks | Compare five methods, then switch to combined totals. Show the single 28-day origin and imperfect coverage. |
+| 12–15 | Four-week contribution | Trace 448 store-nights and both refund assumptions. Explain city gaps and why path totals precede quantiles. |
+| 15–18 | Ask the data | Run Q6 locally and open evidence. Contrast hypothetical dropped scope with actual Gemini failures. Show the first score and corrected date regression. |
+| 18–20 | CFO memo | Test capped discounts with a contribution hurdle and service guardrails. Separate avoidable store cost tests. |
+
+## Detailed original demo notes
+
 # Zippto Night Owl · 20-minute walkthrough
 
 Keep the [dashboard](https://zippto-night-owl-india-ai.streamlit.app/), [memo](../reports/Zippto_Night_Owl_CFO_Memo.pdf) and [executed answers](../reports/generated/answers.md) open. Source paths below start at [src/zippto_night_owl](../src/zippto_night_owl).

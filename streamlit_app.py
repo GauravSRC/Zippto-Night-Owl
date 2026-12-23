@@ -18,7 +18,6 @@ if sys.path[0] != str(Path(__file__).resolve().parent / "src"):
 
 from zippto_night_owl.answers import display
 from zippto_night_owl.ask_view import ask_page
-from zippto_night_owl.bundle import validate
 from zippto_night_owl.config import END, LAUNCH, START
 from zippto_night_owl.metrics import PERIODS, Filters, details
 from zippto_night_owl.review import (
@@ -30,6 +29,7 @@ from zippto_night_owl.review import (
     weekly_chart,
 )
 from zippto_night_owl.scenario_view import scenario_page
+from zippto_night_owl.snapshot import validate
 from zippto_night_owl.storage import checksum
 from zippto_night_owl.views import experiment_page, forecast_page
 
@@ -453,28 +453,39 @@ elif section == "Experiment":
     from zippto_night_owl.robustness_view import robustness_panel
 
     experiment_page(REPORTS)
-    robustness_panel(HERE / "reports/generated")
+    robustness_panel(REPORTS)
 elif section == "Forecast":
     from zippto_night_owl.benchmark_view import model_panel
     from zippto_night_owl.outlook_view import outlook_panel
 
     forecast_page(REPORTS)
-    outlook_panel(HERE / "reports/generated", "forecast")
-    model_panel(HERE / "reports/generated")
+    outlook_panel(REPORTS, "forecast")
+    model_panel(REPORTS)
 elif section == "Report & decision":
     from zippto_night_owl.documents import report_page
 
+    if (REPORTS / "outlook.json").is_file() and (REPORTS / "robustness.json").is_file():
+        projection = read_json(REPORTS / "outlook.json")["primary"]
+        adjusted = read_json(REPORTS / "robustness.json")["adjustments"][0]["adjusted"]
+        lift = read_json(REPORTS / "effects.json")[0]["lift_pct"]
+        st.markdown("### Keep paid delivery as the reference")
+        st.write(
+            f"The fee waiver raised night orders per user by {lift:.2f}%. Across all hours, the adjusted variable contribution effect was INR {adjusted['difference']:.2f} per assigned user. At unchanged city margins, projected four-week operating contribution is INR {projection['contribution']:,.0f} after store expenses."
+        )
+        st.caption(
+            "Test a capped discount only with a contribution hurdle and service and refund guardrails. Evaluate schedule changes separately. See Forecast for the break-even grid."
+        )
     report_page(HERE)
 elif section == "Scenarios":
     from zippto_night_owl.outlook_view import outlook_panel
 
     scenario_page(ROOT, identity)
-    outlook_panel(HERE / "reports/generated", "scenario")
+    outlook_panel(REPORTS, "scenario")
 elif section == "Ask the data":
     from zippto_night_owl.study_view import study_panel
 
     ask_page(ROOT, identity)
-    study_panel(HERE / "reports/generated")
+    study_panel(REPORTS)
 elif section == "Data Quality":
     quality(audit, cleaning, waterfall)
 else:

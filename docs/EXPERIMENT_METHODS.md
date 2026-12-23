@@ -35,3 +35,7 @@ The night order effect fell by 0.01756 purchases per user per week between the t
 See the [assignment checks](../reports/generated/assignment_checks.json), [balance diagnostics](../reports/generated/balance.csv), [full contrasts](../reports/generated/effects.csv) and [separate association table](../reports/generated/association.csv). The largest absolute standardized difference was 0.031. The 42,000-user analysis includes 4,420 customers without post-launch purchases. The balanced panel contains 336,000 records, including 211,383 zero-order weeks.
 
 The Phase 2 ZIP preserves one row per customer in key order and omits original identifiers. For a standalone replay of the four contrasts, assign sequential row numbers to customer_id without reordering rows. Weekly arm estimates and paired-change statistics are included as reports. Reconstructing the full panel requires the original inputs and the shared pipeline.
+
+## Release 21
+
+See the [extended methods and results](ROBUSTNESS.md) and [evaluation card](EVALUATION.md).

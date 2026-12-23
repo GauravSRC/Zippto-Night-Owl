@@ -13,6 +13,11 @@ from zippto_night_owl.storage import atomic, checksum, manifest
 
 GUIDES = (
     "AI_USAGE",
+    "EVALUATION",
+    "ROUTING_STUDY",
+    "ROBUSTNESS",
+    "FORECAST_EXTENSION",
+    "OUTLOOK",
     "ASSISTANT",
     "DEPLOYMENT",
     "EXPERIMENT_METHODS",
@@ -42,6 +47,16 @@ def build():
         raise ValueError("Publication and snapshot provenance differ")
     paths = [
         root / "README.md",
+        root / "evaluation/cases.v1.jsonl",
+        *(
+            root / "evaluation/results" / file
+            for file in (
+                "development_mock.json",
+                "evaluation_mock.json",
+                "evaluation_live.json",
+                "references.json",
+            )
+        ),
         metadata,
         root / "pyproject.toml",
         root / "requirements.txt",

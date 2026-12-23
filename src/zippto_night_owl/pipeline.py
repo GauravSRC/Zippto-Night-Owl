@@ -24,13 +24,25 @@ def run(data_dir=None, output_dir="artifacts", *, extended=False):
         economics(db, output, reports, summary["costs"])
         answer_table(db, root, reports)
         if extended:
+            from .benchmarks import benchmark
             from .experiment import experiment
             from .forecast import forecast
             from .longitudinal import longitudinal
+            from .metrics import Filters
+            from .outlook import outlook
+            from .robustness import robustness
+            from .scenarios import by_store
 
             users = experiment(db, reports)
             longitudinal(db, output, reports, users)
             forecast(db, output, reports)
+            benchmark(reports)
+            outlook(by_store(db, Filters(band="Night")), reports)
+            robustness(users, reports)
+            # Recorded external measurement. Never call a model during analysis.
+            (reports / "assistant_evaluation.json").write_bytes(
+                Path(__file__).with_name("assistant_evaluation.json").read_bytes()
+            )
     if inputs(root) != files:
         raise ValueError("Input checksums changed during the run")
     dump(marker, {**manifest(files), "analysis": "phase2" if extended else "foundation"})

@@ -1,3 +1,9 @@
+# Release 21 deployment
+
+Keep the existing app on main with `streamlit_app.py` and `requirements.txt`. The dashboard uses schema 3. Its [allowlist](../src/zippto_night_owl/snapshot.py) contains the same seven Parquet projections plus the original reports and eight new files. The new evidence contains aggregate estimates, a future store-date calendar, the simulated array digest and recorded synthetic evaluation scores. No new customer rows are deployed. The entrypoint reads release metadata directly and uses the same schema contract as the builder. Existing module-refresh tests remain in place.
+
+Check the release number and snapshot prefix printed in Overview against [release metadata](../src/zippto_night_owl/release.json). Open all eight sections and verify the SQL replay, evidence controls, future calendar download and both PDF digests after a deployment. The production checks after publishing are recorded in the handoff, separate from earlier evidence below.
+
 # Existing Streamlit Community Cloud application
 
 [Open Zippto Night Owl](https://zippto-night-owl-india-ai.streamlit.app/) · [Release record](../src/zippto_night_owl/release.json) · [Verification](VERIFICATION.md)

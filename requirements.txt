@@ -1,1 +1,2 @@
 -e .[dashboard,ai]
+numpy>=1.26,<2.6

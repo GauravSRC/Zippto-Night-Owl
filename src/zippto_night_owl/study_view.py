@@ -57,7 +57,7 @@ def study_panel(reports):
                         f"{label.title()} · {d['attempts']} fresh attempts · {d['cached']} cached · {len(d['unrun'])} unrun · {ratio(d['availability'])} usable responses among recorded calls · median / p95 {timing} ms (n = {d['latency_n']})"
                     )
         st.caption(
-            "Mocks probe validator mistakes. Live results include local screening. Neither study predicts accuracy on visitor questions. Check the scope and evidence before acting."
+            "First-run scores include one lost original write and two candidate provider errors. A subsequent mock regression checked the restored ‘since launch’ phrase. Mocks probe validator mistakes. Live results include local screening. Neither study predicts accuracy on visitor questions. Check the scope and evidence before acting."
         )
         st.download_button(
             "Download routing scores", file.read_bytes(), file.name, "application/json"

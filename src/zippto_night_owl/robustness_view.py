@@ -50,6 +50,9 @@ def robustness_panel(reports):
         tests = pd.DataFrame(info["interactions"])
         tests["metric"] = tests.metric.map(labels)
         st.dataframe(tests.round(5), hide_index=True)
+        st.write(
+            f"Smallest Holm p = {tests.holm_p.min():.3f}. No convincing targeting case emerged from these groups."
+        )
         st.caption(
             "Holm correction over four joint interaction tests. Differences in within-group significance alone cannot support targeting. A future policy needs prospective contribution and service tests."
         )

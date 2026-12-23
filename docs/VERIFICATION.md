@@ -1,4 +1,35 @@
-# Verification record · 23 December 2026
+# Release verification · 24 December 2026 IST
+
+## Scope of the evidence
+
+The reviewed starting point is [12eb24c](https://github.com/GauravSRC/Zippto-Night-Owl/commit/12eb24cec995ae72b8268e808ad8486ff43a3781). Its [CI run](https://github.com/GauravSRC/Zippto-Night-Owl/actions/runs/51306031445) passed 40 tests and skipped the two private integrations. The supplied completion record reports 42 local passes. The supplied Kaggle execution covers that revision only. The pre-enhancement host showed Python 3.14.11 and Streamlit 1.59.2.
+
+| Revision | Verified Actions run | Passed | Expected skips | Signed-out view |
+|---|---|---:|---:|---|
+| e8577a1 | [Routing](https://github.com/GauravSRC/Zippto-Night-Owl/actions/runs/51425711645) | 46 | 2 | Ask the data |
+| 7051890 | [Forecast](https://github.com/GauravSRC/Zippto-Night-Owl/actions/runs/51425985197) | 49 | 2 | Forecast |
+| 6ceaa30 | [Outlook](https://github.com/GauravSRC/Zippto-Night-Owl/actions/runs/51426429109) | 51 | 2 | Scenarios |
+| 58b2f54 | [Robustness](https://github.com/GauravSRC/Zippto-Night-Owl/actions/runs/51426993335) | 53 | 2 | Experiment |
+
+Use the [workflow](https://github.com/GauravSRC/Zippto-Night-Owl/actions/workflows/verify.yml) filtered to the final SHA for post-push status. The final handoff records the exact run and deployed snapshot after publication. The two clean-run skips are intentional. They require the original inputs and local Phase 2 export. Both run after a private build.
+
+## Release 21
+
+- The [evaluation card](EVALUATION.md) separates internal numerical checks, retrospective forecasts, actual and hypothetical routes, the conditional business projection and exploratory inference.
+- The [trial ledger](ROUTING_STUDY.md) keeps the original failure on R41, an interrupted Windows write, provider errors, pre-screened inputs, timestamps where available and paired numerators. The release fixes the “since launch” regression without retrospectively revising the first scores.
+- Both the 3.12 and 3.14 checks include leakage tests, independent accounting, the interaction family, all download registrations, and entrypoint refresh with stale module interfaces. Precomputed summaries keep statistical fitting out of serving.
+- Use the [notebook guide](KAGGLE.md) for the new detached CPU run. Verify the imported paths printed by the notebook. No authenticated run of release 21 on Kaggle is claimed.
+
+### Local release checks
+
+- The local 3.12 suite passed 57 tests including both private integrations. Ruff and dependency checks passed. Both templates ran with fresh local kernels. Notebook 01 ran ten cells, notebook 02 ran nine. Both replayed 12 answers. The new Phase 2 ZIP was rebuilt once more after the release metadata update.
+- All nine original file digests matched 12eb24c. The rebuilt answers, bridge, audit, effects, spillover and novelty JSONs matched that publication. The regenerated snapshot `69ca3c70315d` uses schema 3. This release retains seven Parquet projections and adds eight evidence files.
+- The report contains 19 pages. Extraction recovered all twelve statements. The standalone memo matches page one pixel for pixel. Rendered checks covered the memo, the four new evaluation pages and the final SQL page. The [publication index](../reports/publication.json) has both document hashes.
+- Two separate Python 3.14.11 environments passed dependency checks. The browser environment imported the clean checkout with Streamlit 1.59.2 and DuckDB 1.5.6 and no statsmodels. The clean 3.14 suite passed 55 tests with both expected private skips. A signed-out local Chrome session exercised all eight sections, the SQL replay, custom dates, store and assignment filters, keyboard changes to fees and the deterministic assistant. A test script mistakenly expected 50.21 orders per store-night. Correcting the check to the independently verified 50.14 restored the scenario check without changing the model. All eight new evidence downloads and both PDFs worked. The 390-pixel and desktop checks showed zero horizontal overflow in the decision view. Dark and light themes were checked with reduced motion.
+
+## Earlier verification notes
+
+## Verification record · 23 December 2026
 
 ## Private source and local build
 

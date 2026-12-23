@@ -402,6 +402,7 @@ section = st.pills(
         "Experiment",
         "Forecast",
         "Scenarios",
+        "Report & decision",
         "Ask the data",
         "Data Quality",
         "Questions & SQL",
@@ -437,6 +438,10 @@ elif section == "Experiment":
     experiment_page(REPORTS)
 elif section == "Forecast":
     forecast_page(REPORTS)
+elif section == "Report & decision":
+    from zippto_night_owl.documents import report_page
+
+    report_page(HERE)
 elif section == "Scenarios":
     scenario_page(ROOT, identity)
 elif section == "Ask the data":

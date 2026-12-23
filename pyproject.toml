@@ -10,6 +10,7 @@ requires-python = ">=3.11"
 dependencies = ["pandas==2.3.3", "duckdb==1.5.6", "pyarrow==23.0.1", "tzdata==2026.6"]
 
 [project.optional-dependencies]
+report = ["reportlab==4.4.7","pymupdf==1.26.7","font-roboto==0.0.1"]
 ai = ["google-genai==3.12.0"]
 analysis = ["numpy>=1.26,<3"]
 notebook = ["plotly==6.9.0"]

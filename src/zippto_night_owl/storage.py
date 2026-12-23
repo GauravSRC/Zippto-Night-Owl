@@ -54,12 +54,19 @@ def installed(name):
         return None
 
 
+# Include computation and data contracts. UI, distribution and release text evolve separately.
+ANALYTICS = frozenset(
+    "answers audit clean config economics experiment forecast inference longitudinal metrics pipeline scenarios storage".split()
+)
+
+
 def manifest(files):
     package = Path(__file__).parent
     sources = {
         path.relative_to(package).as_posix(): checksum(path)
         for ext in ("py", "sql")
         for path in sorted(package.rglob(f"*.{ext}"))
+        if ext == "sql" or path.stem in ANALYTICS
     }
     return {
         "source": "Zippto Night Owl v1.1",
@@ -72,6 +79,7 @@ def manifest(files):
             "night_hours": [0, 1, 2, 3],
         },
         "version": __version__,
+        "analytical_sources": sorted(sources),
         "code_sha256": hashlib.sha256(json.dumps(sources, sort_keys=True).encode()).hexdigest(),
         "python": platform.python_version(),
         "packages": {

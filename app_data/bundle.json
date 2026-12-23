@@ -1,7 +1,7 @@
 {
   "schema": 2,
   "source": "Zippto Night Owl v1.1",
-  "source_digest": "1db27ba33ac75352a7ce0ef627b7d9659246a476c7423f0a70fccddc19b130de",
+  "source_digest": "020bc6c87cac9a0a750fcdaaaf4e4d3b5b1fb5345e562dde764828870343331c",
   "files": {
     "bridge.parquet": {
       "bytes": 1118,
@@ -84,12 +84,12 @@
       "sha256": "d27a3ef3fbb5780a73bafdb7d5b1cf94c7fbde8d9dd0750b9a23a8718adf66df"
     },
     "reports/forecast.json": {
-      "bytes": 1126,
-      "sha256": "50798b6266f0c5410f56ea0c6e5bd2ccbd4c10c028f6a7f6e3d698cdc2f2af51"
+      "bytes": 1124,
+      "sha256": "f30448ab10057c04680df3533941c6da23acd7683d81d56ce98ec4f7a88564b8"
     },
     "reports/forecast.md": {
       "bytes": 1222,
-      "sha256": "44dfdcc88ad95facdf6f707015b5f974d256f4bb36fbc91d2e0ed673c6d3dc1c"
+      "sha256": "871ad7c567d2be98bbd852c659fe0c36ed10147a5d584b1d77658aa8e363ebbb"
     },
     "reports/forecast_backtest.csv": {
       "bytes": 9050,
@@ -100,8 +100,8 @@
       "sha256": "7846a40df7a208ef78d1bd587838447a39416faa5c22c90fae2ac4824ad98bad"
     },
     "reports/forecast_metrics.csv": {
-      "bytes": 4515,
-      "sha256": "93c7b050ab3d88ac85079ff151bae3ed7c400f559622c17351be052ee2266a8a"
+      "bytes": 4509,
+      "sha256": "b539a79d86e9fa9e84ee492534cfd10035efa65adc3eed03c78cfe46eaddd879"
     },
     "reports/forecast_total.csv": {
       "bytes": 392,
@@ -116,8 +116,8 @@
       "sha256": "e7cf9864785d7b23f19ae729223a43fc455c542b4305d9ef466dc497a098239a"
     },
     "reports/manifest.json": {
-      "bytes": 1840,
-      "sha256": "7d51453b67f4e2a96ee1ff5dfc76edc5e9399c78a5352974d3bd4d66a07dc02f"
+      "bytes": 2647,
+      "sha256": "0acb992ccaea710ed670087cf9420fa9a35a7815bd173371f3223e5ff1388ab2"
     },
     "reports/novelty.csv": {
       "bytes": 962,
@@ -164,5 +164,5 @@
       "sha256": "5230a408644a602b3ca0ba953e0f40c870a9a727d9b7e4f2eb658c7713d78d1a"
     }
   },
-  "payload_bytes": 8062808
+  "payload_bytes": 8063607
 }

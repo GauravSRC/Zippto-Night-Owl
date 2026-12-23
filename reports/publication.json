@@ -1,0 +1,18 @@
+{
+  "snapshot": "260dedb40435f93d09fc242c9bfa5ab51c6d317ae23fbd2a4ee5f0d376151faf",
+  "analysis": "020bc6c87cac9a0a750fcdaaaf4e4d3b5b1fb5345e562dde764828870343331c",
+  "generator": {
+    "report.py": "666083662c36f8ca649cf6ffc6a0a13e04594f10c1062023f4985d52657343b3",
+    "layout.py": "94f7a893090370c09fbc2d4c48844b36e346450e046404895ba13e0f05a2332d"
+  },
+  "pdfs": {
+    "Zippto_Night_Owl_CFO_Memo.pdf": {
+      "bytes": 31196,
+      "sha256": "19940480a063d3e537bfe7da7746a87685cccf98ba47b701b48dc450e46ec928"
+    },
+    "Zippto_Night_Owl_Report.pdf": {
+      "bytes": 81308,
+      "sha256": "9c7f93fe97dcfd750d7e6b2e4b5142fbfd064ec4f5a56c873ae78fbf85fb66dd"
+    }
+  }
+}

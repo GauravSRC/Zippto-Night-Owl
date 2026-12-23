@@ -8,9 +8,9 @@ All models trained 28 September–25 October. Metrics pool city-days. Runtime co
 
 | Model | MAE (orders) | WAPE | Runtime (ms) |
 |---|---:|---:|---:|
-| seasonal_naive | 12.054 | 9.45% | 0.014 |
-| weekday_mean | 10.649 | 8.35% | 0.017 |
-| damped_trend | 11.941 | 9.37% | 0.129 |
+| seasonal_naive | 12.054 | 9.45% | 0.019 |
+| weekday_mean | 10.649 | 8.35% | 0.019 |
+| damped_trend | 11.941 | 9.37% | 0.107 |
 
 Empirical coverage was 78.57% at 80% and 91.07% at 95%. Two development error weeks and one correlated holdout provide limited calibration evidence.
 

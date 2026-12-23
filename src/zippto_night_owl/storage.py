@@ -114,4 +114,8 @@ def prepared(output_dir="artifacts", names=None):
         for path in paths:
             if path.stem.isidentifier():
                 db.read_parquet(str(path)).create_view(path.stem)
+        if names is None and (root / "bundle.json").is_file():
+            db.execute(
+                "create view delivered as select order_id,customer_id,band,post_launch from order_economics"
+            )
         yield db

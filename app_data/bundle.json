@@ -1,0 +1,132 @@
+{
+  "schema": 1,
+  "source": "Zippto Night Owl v1.1",
+  "source_digest": "25cf320d90423f9badc8fad7d684fbb2744b3683b821afad8a240db393b125bf",
+  "files": {
+    "bridge.parquet": {
+      "bytes": 1118,
+      "sha256": "6ed4006ab60814104659f3bd4beeba5505817f1d8fbedd60058baf5b22dd888c"
+    },
+    "city_band.parquet": {
+      "bytes": 1543,
+      "sha256": "5fa2960a1b9651887c3cb0d665db78a4a12e463011ecc3519772f1995f3c4956"
+    },
+    "issues.parquet": {
+      "bytes": 683,
+      "sha256": "51373e4135b82c81156738435aa73d8f923c07382438aca302391159c65cad79"
+    },
+    "order_economics.parquet": {
+      "bytes": 7878461,
+      "sha256": "86a76e8a47e071101bab616948c7f79ca94a49807959612052cc28d61d71fda9"
+    },
+    "reports/answers.csv": {
+      "bytes": 8015,
+      "sha256": "903b427142668effd2ac2e2842420c5c7f424405f2bdcc7aa76ac8e4660f4eb6"
+    },
+    "reports/answers.json": {
+      "bytes": 10407,
+      "sha256": "aaeabaaeaa857c78b71a362c14a90e7780062d7ffb656f821dfa0d8da11dfa2d"
+    },
+    "reports/answers.md": {
+      "bytes": 8400,
+      "sha256": "011cf7636d78026e2f4bf6a91582286599341b06828d39beab2c1ddbb9e23b71"
+    },
+    "reports/assignment_checks.json": {
+      "bytes": 906,
+      "sha256": "874b2c460c2208baf9e7202684041dc736ca1ded075df68d5b488d02ba528766"
+    },
+    "reports/association.csv": {
+      "bytes": 248,
+      "sha256": "dcd667048edbf68555f504a97853243fc4edd181adb823bf35a81349c489f3cd"
+    },
+    "reports/audit.json": {
+      "bytes": 6096,
+      "sha256": "cefa95d9389152aba6409d2a3d6df546cb3b29cb75edf221a2414320240d81f2"
+    },
+    "reports/audit.md": {
+      "bytes": 3066,
+      "sha256": "74ffdddde19c767d8c0906f931419939361987262caafd285a15839414e1fd1c"
+    },
+    "reports/balance.csv": {
+      "bytes": 645,
+      "sha256": "a53c4313986b2783f23a2d22b463477601debb8a6b06db4a1e6bf68fc9fa1c88"
+    },
+    "reports/bridge.json": {
+      "bytes": 1307,
+      "sha256": "d48609ccc9bb3c64afc4437ecb762f36f81ae1d778f5c36b116ffa95d01af71a"
+    },
+    "reports/bridge.md": {
+      "bytes": 1306,
+      "sha256": "22639d577a0fc76397eb7f10de7f4a0d320cbbb2c60538d9f66201cfe87c9ce9"
+    },
+    "reports/city_mapping.csv": {
+      "bytes": 421,
+      "sha256": "93a079c14f77257f99a0c1c26a2a456d0feef4fa9fb8fa99c89a162ffc7286c3"
+    },
+    "reports/cleaning.json": {
+      "bytes": 532,
+      "sha256": "b05eb2409ccf14a12fc1e8566641d4e9e972a6b60d68d912671ab31b73a31d0b"
+    },
+    "reports/effects.csv": {
+      "bytes": 1643,
+      "sha256": "f72e1c0bb690ba317aeebe1fcf637e6722ce6abfda07e1c8805e045e65ee7414"
+    },
+    "reports/effects.json": {
+      "bytes": 3230,
+      "sha256": "fb0e60eb78980bac0b99ffef2c5fca301eb3a979972e184153584cb2659b8997"
+    },
+    "reports/experiment.md": {
+      "bytes": 1625,
+      "sha256": "d27a3ef3fbb5780a73bafdb7d5b1cf94c7fbde8d9dd0750b9a23a8718adf66df"
+    },
+    "reports/issues.csv": {
+      "bytes": 388,
+      "sha256": "e7cf9864785d7b23f19ae729223a43fc455c542b4305d9ef466dc497a098239a"
+    },
+    "reports/manifest.json": {
+      "bytes": 1832,
+      "sha256": "6f667ef2ad6925de8b15e6333374092863438727eb63a75a1b88e06ae4ae1007"
+    },
+    "reports/novelty.csv": {
+      "bytes": 962,
+      "sha256": "9dbc5f22a5bad017e2dc02408440e213892f6877b344b7c219ccb75732d1a0cb"
+    },
+    "reports/novelty.json": {
+      "bytes": 1711,
+      "sha256": "8eda1be6ef5cf1ffd8c2df3b42347e25fb0db783bc6246092e8623918a3c5055"
+    },
+    "reports/spillover.json": {
+      "bytes": 3258,
+      "sha256": "7837976e47fd5d79281a52d1883ea549d6c27ad78eef0129fdf53251d2c072d1"
+    },
+    "reports/spillover.md": {
+      "bytes": 1953,
+      "sha256": "d2e0eb580e07cb22b8ebd3389ccb369c3d62d6f981a56c81f24eb87c870967e7"
+    },
+    "reports/waterfall.csv": {
+      "bytes": 172,
+      "sha256": "092d3efbdf811eb834e51a70eb51a97eaead86c9fae5efecef4d682044383bcc"
+    },
+    "reports/weekly.csv": {
+      "bytes": 25442,
+      "sha256": "d6f7953dc0888b4bdb696b9f75c40be8b9afc5053b6bf9f2671f53a60434d018"
+    },
+    "reports/weekly.json": {
+      "bytes": 60811,
+      "sha256": "f75fa8cdf6f40460b66c97586b911b9a94bf2d4fd391f28e88df9081b9851a3d"
+    },
+    "store_nights.parquet": {
+      "bytes": 1670,
+      "sha256": "78f31a17be1f631c42e74f093585f8b878be3a6e467e5afbaffaca301b6423c6"
+    },
+    "stores.parquet": {
+      "bytes": 571,
+      "sha256": "19436f6ebdf59fdf2796ba482da900f73824cb5274ac28f3c353701c931b0c80"
+    },
+    "user_outcomes.parquet": {
+      "bytes": 1161,
+      "sha256": "5230a408644a602b3ca0ba953e0f40c870a9a727d9b7e4f2eb658c7713d78d1a"
+    }
+  },
+  "payload_bytes": 8029583
+}

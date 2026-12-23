@@ -43,7 +43,9 @@ def read_json(path):
 
 def complete(root):
     return all((root / "reports" / f).is_file() for f in REPORT_FILES) and all(
-        (root / f"{name}.parquet").is_file() for name in REQUIRED_VIEWS
+        (root / f"{name}.parquet").is_file()
+        or (name == "delivered" and (root / "bundle.json").is_file())
+        for name in REQUIRED_VIEWS
     )
 
 

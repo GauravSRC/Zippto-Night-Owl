@@ -1,0 +1,50 @@
+[
+  {
+    "metric": "night_orders",
+    "method": "Unequal-variance means, normal approximation",
+    "free_delivery_n": 21098,
+    "free_delivery_numerator": -310.33333333333337,
+    "free_delivery_denominator": 21098,
+    "free_delivery_estimate": -0.014709135147091353,
+    "control_n": 20902,
+    "control_numerator": 59.499999999999915,
+    "control_denominator": 20902,
+    "control_estimate": 0.0028466175485599423,
+    "difference": -0.017555752695651294,
+    "low": -0.022274854225429845,
+    "high": -0.012836651165872745,
+    "p": 3.068537663111127e-13
+  },
+  {
+    "metric": "night_variable_contribution",
+    "method": "Unequal-variance means, normal approximation",
+    "free_delivery_n": 21098,
+    "free_delivery_numerator": -10788.425133333332,
+    "free_delivery_denominator": 21098,
+    "free_delivery_estimate": -0.5113482383796252,
+    "control_n": 20902,
+    "control_numerator": 4398.834333333333,
+    "control_denominator": 20902,
+    "control_estimate": 0.21045040347016233,
+    "difference": -0.7217986418497875,
+    "low": -1.0503098944727658,
+    "high": -0.3932873892268092,
+    "p": 1.659363505907966e-05
+  },
+  {
+    "metric": "night_sensitivity_variable",
+    "method": "Unequal-variance means, normal approximation",
+    "free_delivery_n": 21098,
+    "free_delivery_numerator": -6624.1312333333335,
+    "free_delivery_denominator": 21098,
+    "free_delivery_estimate": -0.3139696290327677,
+    "control_n": 20902,
+    "control_numerator": 3967.719233333334,
+    "control_denominator": 20902,
+    "control_estimate": 0.18982486045992414,
+    "difference": -0.5037944894926918,
+    "low": -0.9433016217699681,
+    "high": -0.06428735721541545,
+    "p": 0.024662352192616862
+  }
+]

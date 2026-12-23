@@ -8,7 +8,7 @@ from zippto_night_owl.clean import model
 from zippto_night_owl.metrics import Filters, calculate, details, overview
 from zippto_night_owl.storage import prepared
 
-OUT = Path(__file__).parents[1] / "artifacts"
+OUT = Path(__file__).parents[1] / "app_data"
 
 
 def test_blank_night_retains_expense(build, rows):

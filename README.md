@@ -29,7 +29,12 @@ Experiment displays the full randomized population and [weekly](reports/generate
 
 Use the [foundation notebook](notebooks/01_foundation.ipynb) with the local .venv kernel or follow the [Kaggle guide](docs/KAGGLE.md). Its final cell exports the review bundle and charts. No API key or cloud services are required for local analysis.
 
-The source of truth is the shared [Python package](src/zippto_night_owl) and its [SQL models](src/zippto_night_owl/sql/models). The CLI and notebook call the same pipeline. Only compact review files live in Git. Public dashboard hosting, experimental inference and the full report are later milestones.
+The source of truth is the shared [Python package](src/zippto_night_owl) and its [SQL models](src/zippto_night_owl/sql/models). The CLI and notebook call the same pipeline. A clean checkout can run the dashboard from the checked-in [deployment snapshot](docs/DEPLOYMENT.md) without access to the original inputs.
+
+```powershell
+python -m pip install -r requirements.txt
+python -m streamlit run streamlit_app.py
+```
 
 ## Rebuild and inspect
 

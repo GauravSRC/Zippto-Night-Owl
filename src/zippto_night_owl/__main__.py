@@ -17,8 +17,16 @@ def main():
     commands.add_parser(
         "phase2", parents=[build], add_help=False, help="Rebuild and run extended offline analysis"
     )
+    publish = commands.add_parser("bundle", help="Build and validate the public dashboard data")
+    publish.add_argument("--artifact-dir", type=Path, default=Path("artifacts"))
+    publish.add_argument("--output-dir", type=Path, default=Path("app_data"))
     args = parser.parse_args()
     try:
+        if args.command == "bundle":
+            from .bundle import bundle
+
+            print("Validated deployment data", bundle(args.artifact_dir, args.output_dir))
+            return
         root = data_path(args.data_dir)
         if args.command in ("run", "phase2"):
             from .pipeline import run

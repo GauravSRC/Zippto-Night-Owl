@@ -5,6 +5,13 @@
 /artifacts/
 /zippto_outputs/
 *.parquet
+!/app_data/order_economics.parquet
+!/app_data/stores.parquet
+!/app_data/store_nights.parquet
+!/app_data/user_outcomes.parquet
+!/app_data/issues.parquet
+!/app_data/bridge.parquet
+!/app_data/city_band.parquet
 *.duckdb*
 *.zip
 *.bundle

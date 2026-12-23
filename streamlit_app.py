@@ -10,6 +10,7 @@ import pandas as pd
 import streamlit as st
 
 from zippto_night_owl.answers import display
+from zippto_night_owl.bundle import validate
 from zippto_night_owl.config import END, LAUNCH, START
 from zippto_night_owl.metrics import PERIODS, Filters, details
 from zippto_night_owl.review import (
@@ -24,8 +25,19 @@ from zippto_night_owl.storage import checksum
 from zippto_night_owl.views import experiment_page
 
 st.set_page_config(page_title="Zippto Night Owl", page_icon="🌙", layout="wide")
-ROOT = Path(os.environ.get("ZIPPTO_ARTIFACTS", "artifacts")).resolve()
+HERE = Path(__file__).resolve().parent
+DEFAULT = (
+    HERE / "artifacts"
+    if (HERE / "artifacts/reports/manifest.json").is_file()
+    else HERE / "app_data"
+)
+ROOT = Path(os.environ.get("ZIPPTO_ARTIFACTS", DEFAULT)).resolve()
 REPORTS = ROOT / "reports"
+
+
+@st.cache_data(show_spinner=False)
+def checked_bundle(root, identity):
+    return validate(root)["schema"]
 
 
 @st.cache_data(show_spinner=False)
@@ -386,11 +398,24 @@ section = st.pills(
     label_visibility="collapsed",
     key="section",
 )
-if not complete(ROOT):
+if not complete(ROOT) or (ROOT == HERE / "app_data" and not (ROOT / "bundle.json").is_file()):
     st.error("Prepared files are missing. Rebuild from the repository root and refresh.")
-    st.code(f'python -m zippto_night_owl run --output-dir "{ROOT}"', language="powershell")
+    st.code(
+        "python -m zippto_night_owl phase2 --output-dir artifacts\npython -m zippto_night_owl bundle --artifact-dir artifacts --output-dir app_data",
+        language="powershell",
+    )
     st.stop()
-identity = checksum(REPORTS / "manifest.json")
+public = (ROOT / "bundle.json").is_file()
+identity = checksum(ROOT / "bundle.json" if public else REPORTS / "manifest.json")
+if public:
+    try:
+        version = checked_bundle(ROOT, identity)
+    except (OSError, ValueError, KeyError) as exc:
+        st.error(
+            f"Dashboard data validation failed. Restore the complete app_data directory. {exc}"
+        )
+        st.stop()
+    st.caption(f"Zippto v1.1  ·  Dashboard schema {version}  ·  Snapshot {identity[:12]}")
 with st.skeleton(height=80):
     audit, cleaning, answers, waterfall, stores = summaries(ROOT, identity)
 if section == "Overview":

@@ -6,7 +6,7 @@ from streamlit.testing.v1 import AppTest
 from zippto_night_owl.review import complete, overview, read_json, verify_answers
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT / "artifacts"
+OUT = ROOT / "artifacts" if complete(ROOT / "artifacts") else ROOT / "app_data"
 prepared_data = pytest.mark.skipif(not complete(OUT), reason="Build the local artifacts first")
 
 
@@ -18,7 +18,7 @@ def test_missing_artifacts(monkeypatch, tmp_path):
     monkeypatch.setenv("ZIPPTO_ARTIFACTS", str(tmp_path))
     page = app()
     assert not page.exception and page.error
-    assert "python -m zippto_night_owl run" in page.code[0].value
+    assert "python -m zippto_night_owl phase2" in page.code[0].value
     assert not page.dataframe
 
 

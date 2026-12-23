@@ -1,0 +1,24 @@
+{
+  "first_original": "2026-08-03",
+  "last_original": "2026-11-22",
+  "unique_events": 336547,
+  "delivered": 316981,
+  "refunds": 10005,
+  "post_window_refunds": 36,
+  "test_rows_without_customer": 917,
+  "enabled_stores": 16,
+  "operating_dates": 56,
+  "store_nights": 896,
+  "assignments": {
+    "control": 20902,
+    "free_delivery": 21098
+  },
+  "inactive_assigned_users": 4420,
+  "user_weeks": 336000,
+  "delivered_by_city": {
+    "Bengaluru": 107135,
+    "Gurugram": 56772,
+    "Hyderabad": 56044,
+    "Mumbai": 97030
+  }
+}

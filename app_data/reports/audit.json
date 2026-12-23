@@ -1,0 +1,320 @@
+{
+  "issues": {
+    "raw_rows": 340249,
+    "utc_stamped": 102224,
+    "exact_extras": 1133,
+    "order_id_extras": 3702,
+    "variant_extras": 2569,
+    "source_time_mismatch": 0,
+    "missing_order_id": 0,
+    "invalid_test_flag": 0,
+    "test_rows": 917,
+    "unknown_status": 0,
+    "refund_id_status_mismatch": 0,
+    "unexpected_gmv_sign": 0,
+    "no_promo": 280899,
+    "missing_duration_structural": 18921,
+    "missing_duration_delivered": 0,
+    "gmv_above_3000_review": 15,
+    "duration_above_25_review": 4
+  },
+  "example_source_rows": {
+    "raw_rows": [
+      1,
+      2,
+      3
+    ],
+    "utc_stamped": [
+      1,
+      15,
+      17
+    ],
+    "exact_extras": [
+      2621,
+      11748,
+      13319
+    ],
+    "order_id_extras": [
+      1221,
+      2621,
+      3816
+    ],
+    "variant_extras": [
+      1221,
+      3816,
+      7745
+    ],
+    "test_rows": [
+      734,
+      896,
+      1195
+    ],
+    "no_promo": [
+      1,
+      2,
+      3
+    ],
+    "missing_duration_structural": [
+      11,
+      58,
+      71
+    ],
+    "gmv_above_3000_review": [
+      4357,
+      10745,
+      29679
+    ],
+    "duration_above_25_review": [
+      96330,
+      143539,
+      185364
+    ]
+  },
+  "variant_keys": {
+    "created_at": 1547,
+    "city": 1794,
+    "source_system": 1547
+  },
+  "cities": {
+    "BLR": 11501,
+    "Bangalore": 11578,
+    "Bengaluru": 80300,
+    "Bombay": 15687,
+    "Gurgaon": 9228,
+    "Gurugram": 42640,
+    "Hyd": 9035,
+    "Hyderabad": 42111,
+    "Mumbai": 72839,
+    "bengaluru ": 11624,
+    "gurugram": 9088,
+    "hyderabad ": 9041,
+    "mumbai": 15577
+  },
+  "sources": {
+    "app": 238025,
+    "legacy_pos": 102224
+  },
+  "status_test": [
+    {
+      "status": "CANCELLED",
+      "is_test": "False",
+      "rows": 8762
+    },
+    {
+      "status": "CANCELLED",
+      "is_test": "True",
+      "rows": 31
+    },
+    {
+      "status": "DELIVERED",
+      "is_test": "False",
+      "rows": 320442
+    },
+    {
+      "status": "DELIVERED",
+      "is_test": "True",
+      "rows": 886
+    },
+    {
+      "status": "REFUNDED",
+      "is_test": "False",
+      "rows": 10128
+    }
+  ],
+  "tables": {
+    "orders": {
+      "rows": 340249,
+      "columns": [
+        "order_id",
+        "customer_id",
+        "store_id",
+        "rider_id",
+        "city",
+        "created_at",
+        "source_system",
+        "status",
+        "gmv",
+        "discount",
+        "delivery_fee",
+        "promo_code",
+        "promised_minutes",
+        "delivered_minutes",
+        "is_test"
+      ],
+      "blank": {
+        "order_id": 0,
+        "customer_id": 0,
+        "store_id": 0,
+        "rider_id": 0,
+        "city": 0,
+        "created_at": 0,
+        "source_system": 0,
+        "status": 0,
+        "gmv": 0,
+        "discount": 0,
+        "delivery_fee": 0,
+        "promo_code": 280899,
+        "promised_minutes": 0,
+        "delivered_minutes": 18921,
+        "is_test": 0
+      }
+    },
+    "customers": {
+      "rows": 42000,
+      "columns": [
+        "customer_id",
+        "city",
+        "signup_date"
+      ],
+      "blank": {
+        "customer_id": 0,
+        "city": 0,
+        "signup_date": 0
+      },
+      "key": "customer_id",
+      "duplicate_keys": 0
+    },
+    "stores": {
+      "rows": 28,
+      "columns": [
+        "store_id",
+        "city",
+        "night_enabled"
+      ],
+      "blank": {
+        "store_id": 0,
+        "city": 0,
+        "night_enabled": 0
+      },
+      "key": "store_id",
+      "duplicate_keys": 0
+    },
+    "riders": {
+      "rows": 240,
+      "columns": [
+        "rider_id",
+        "city"
+      ],
+      "blank": {
+        "rider_id": 0,
+        "city": 0
+      },
+      "key": "rider_id",
+      "duplicate_keys": 0
+    },
+    "experiment_assignment": {
+      "rows": 42000,
+      "columns": [
+        "customer_id",
+        "experiment_group",
+        "assigned_at"
+      ],
+      "blank": {
+        "customer_id": 0,
+        "experiment_group": 0,
+        "assigned_at": 0
+      },
+      "key": "customer_id",
+      "duplicate_keys": 0
+    },
+    "cost_rider_by_hour": {
+      "rows": 24,
+      "columns": [
+        "hour",
+        "rider_cost_per_order"
+      ],
+      "blank": {
+        "hour": 0,
+        "rider_cost_per_order": 0
+      },
+      "key": "hour",
+      "duplicate_keys": 0
+    }
+  },
+  "costs": {
+    "gross_margin_on_goods": "0.22",
+    "packaging_cost_per_order": "7.0",
+    "night_store_cost_per_store_per_night_inr": "2300.0"
+  },
+  "city_mapping": [
+    {
+      "raw_city": "BLR",
+      "city": "Bengaluru",
+      "raw_rows": 11501,
+      "corrected_rows": 11501.0
+    },
+    {
+      "raw_city": "Bangalore",
+      "city": "Bengaluru",
+      "raw_rows": 11578,
+      "corrected_rows": 11578.0
+    },
+    {
+      "raw_city": "Bengaluru",
+      "city": "Bengaluru",
+      "raw_rows": 80300,
+      "corrected_rows": 0.0
+    },
+    {
+      "raw_city": "bengaluru ",
+      "city": "Bengaluru",
+      "raw_rows": 11624,
+      "corrected_rows": 11624.0
+    },
+    {
+      "raw_city": "Gurgaon",
+      "city": "Gurugram",
+      "raw_rows": 9228,
+      "corrected_rows": 9228.0
+    },
+    {
+      "raw_city": "Gurugram",
+      "city": "Gurugram",
+      "raw_rows": 42640,
+      "corrected_rows": 0.0
+    },
+    {
+      "raw_city": "gurugram",
+      "city": "Gurugram",
+      "raw_rows": 9088,
+      "corrected_rows": 9088.0
+    },
+    {
+      "raw_city": "Hyd",
+      "city": "Hyderabad",
+      "raw_rows": 9035,
+      "corrected_rows": 9035.0
+    },
+    {
+      "raw_city": "Hyderabad",
+      "city": "Hyderabad",
+      "raw_rows": 42111,
+      "corrected_rows": 0.0
+    },
+    {
+      "raw_city": "hyderabad ",
+      "city": "Hyderabad",
+      "raw_rows": 9041,
+      "corrected_rows": 9041.0
+    },
+    {
+      "raw_city": "Bombay",
+      "city": "Mumbai",
+      "raw_rows": 15687,
+      "corrected_rows": 15687.0
+    },
+    {
+      "raw_city": "Mumbai",
+      "city": "Mumbai",
+      "raw_rows": 72839,
+      "corrected_rows": 0.0
+    },
+    {
+      "raw_city": "mumbai",
+      "city": "Mumbai",
+      "raw_rows": 15577,
+      "corrected_rows": 15577.0
+    }
+  ],
+  "city_corrections": 102359
+}

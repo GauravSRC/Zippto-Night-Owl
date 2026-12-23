@@ -1,0 +1,245 @@
+[
+  {
+    "id": "Q1",
+    "question": "How many delivered orders are there after cleaning (all 16 weeks)?",
+    "population": "Delivered purchases, all 16 weeks",
+    "unit": "orders",
+    "assumptions": "Unique non-test parents only.",
+    "sql_file": "sql/answers/q01.sql",
+    "sql": "select count(*) as delivered_orders from delivered;",
+    "results": [
+      {
+        "delivered_orders": 316981
+      }
+    ]
+  },
+  {
+    "id": "Q2",
+    "question": "What is the net GMV (GMV minus refunds) by city since launch? Rank the cities.",
+    "population": "Delivered since launch by original placement (28 Sep–22 Nov 2026 IST)",
+    "unit": "INR",
+    "assumptions": "Net GMV subtracts linked refunds. Rank descending.",
+    "sql_file": "sql/answers/q02.sql",
+    "sql": "select rank() over(order by sum(net_gmv) desc) as city_rank,\n       city, sum(gross_gmv) as gross_gmv, sum(refunded_gmv) as refunded_gmv,\n       sum(net_gmv) as net_gmv\nfrom city_band group by city order by city_rank, city;",
+    "results": [
+      {
+        "city_rank": 1,
+        "city": "Bengaluru",
+        "gross_gmv": "32768928.70",
+        "refunded_gmv": "645156.96",
+        "net_gmv": "32123771.74"
+      },
+      {
+        "city_rank": 2,
+        "city": "Mumbai",
+        "gross_gmv": "29750190.00",
+        "refunded_gmv": "586162.51",
+        "net_gmv": "29164027.49"
+      },
+      {
+        "city_rank": 3,
+        "city": "Gurugram",
+        "gross_gmv": "17351666.92",
+        "refunded_gmv": "334294.26",
+        "net_gmv": "17017372.66"
+      },
+      {
+        "city_rank": 4,
+        "city": "Hyderabad",
+        "gross_gmv": "17133019.82",
+        "refunded_gmv": "317167.30",
+        "net_gmv": "16815852.52"
+      }
+    ]
+  },
+  {
+    "id": "Q3",
+    "question": "What share of orders since launch are night orders (%)?",
+    "population": "Delivered since launch by original placement (28 Sep–22 Nov 2026 IST)",
+    "unit": "% of orders",
+    "assumptions": "Midnight inclusive to 04:00 exclusive.",
+    "sql_file": "sql/answers/q03.sql",
+    "sql": "select coalesce(countif(band = 'Night'),0) as night_orders, count(*) as all_orders,\n       100.0 * night_orders / nullif(all_orders,0) as night_pct\nfrom delivered where post_launch;",
+    "results": [
+      {
+        "night_orders": 29343,
+        "all_orders": 173726,
+        "night_pct": 16.890390615106547
+      }
+    ]
+  },
+  {
+    "id": "Q4",
+    "question": "What is the average order value (GMV) of night orders and of day orders since launch?",
+    "population": "Delivered since launch by original placement (28 Sep–22 Nov 2026 IST)",
+    "unit": "INR/order",
+    "assumptions": "Use gross GMV before discounts and refunds.",
+    "sql_file": "sql/answers/q04.sql",
+    "sql": "select band, gross_gmv, orders, gross_gmv / nullif(orders,0) as aov\nfrom bridge order by band;",
+    "results": [
+      {
+        "band": "Day",
+        "gross_gmv": "83063651.18",
+        "orders": 144383,
+        "aov": 575.3007707278558
+      },
+      {
+        "band": "Night",
+        "gross_gmv": "13940154.26",
+        "orders": 29343,
+        "aov": 475.07597246361996
+      }
+    ]
+  },
+  {
+    "id": "Q5",
+    "question": "What is the on-time % (delivered within the promised minutes) for night and for day orders since launch?",
+    "population": "Delivered since launch by original placement (28 Sep–22 Nov 2026 IST)",
+    "unit": "% of orders",
+    "assumptions": "Delivered minutes at or below each order's promise.",
+    "sql_file": "sql/answers/q05.sql",
+    "sql": "select band, on_time_orders, orders, 100.0 * on_time_orders / nullif(orders,0) as on_time_pct\nfrom bridge order by band;",
+    "results": [
+      {
+        "band": "Day",
+        "on_time_orders": 96136,
+        "orders": 144383,
+        "on_time_pct": 66.58401612378188
+      },
+      {
+        "band": "Night",
+        "on_time_orders": 23566,
+        "orders": 29343,
+        "on_time_pct": 80.31216985311659
+      }
+    ]
+  },
+  {
+    "id": "Q6",
+    "question": "What is the contribution margin per order for night and for day orders since launch (net revenue after discounts, minus rider cost, packaging and night store cost, including store-nights with no orders)?",
+    "population": "Delivered since launch by original placement (28 Sep–22 Nov 2026 IST)",
+    "unit": "INR/order",
+    "assumptions": "Refunds reduce the goods margin base. Night includes every enabled store-night.",
+    "sql_file": "sql/answers/q06.sql",
+    "sql": "select band, contribution, orders, contribution / nullif(orders,0) as contribution_per_order\nfrom bridge order by band;",
+    "results": [
+      {
+        "band": "Day",
+        "contribution": "13699481.554200",
+        "orders": 144383,
+        "contribution_per_order": 94.88292634312903
+      },
+      {
+        "band": "Night",
+        "contribution": "-714893.051200",
+        "orders": 29343,
+        "contribution_per_order": -24.363325195106157
+      }
+    ]
+  },
+  {
+    "id": "Q7",
+    "question": "Which city has the most negative contribution margin per night order?",
+    "population": "Delivered since launch by original placement (28 Sep–22 Nov 2026 IST)",
+    "unit": "INR/night order",
+    "assumptions": "Use the primary contribution rule and full city night costs. Exclude undefined ratios when ranking.",
+    "sql_file": "sql/answers/q07.sql",
+    "sql": "with compared as (\n    select city, contribution, orders, contribution / nullif(orders,0) as contribution_per_order\n    from city_band where band='Night'\n)\nselect *, case when contribution_per_order is null then 'No night orders'\n               when contribution_per_order >= 0 then 'No city with negative contribution per night order'\n               else 'Lowest night contribution per order' end as finding\nfrom compared order by contribution_per_order nulls last, city limit 1;",
+    "results": [
+      {
+        "city": "Hyderabad",
+        "contribution": "-276700.416400",
+        "orders": 5061,
+        "contribution_per_order": -54.673071803991306,
+        "finding": "Lowest night contribution per order"
+      }
+    ]
+  },
+  {
+    "id": "Q8",
+    "question": "What is the night repeat rate: of customers with at least one night order since launch, what % placed 2 or more?",
+    "population": "Delivered since launch by original placement (28 Sep–22 Nov 2026 IST)",
+    "unit": "% of night buyers",
+    "assumptions": "Two or more distinct night purchases among customers with at least one.",
+    "sql_file": "sql/answers/q08.sql",
+    "sql": "with customers as (\n    select customer_id, count(distinct order_id) as purchases\n    from delivered where post_launch and band='Night' group by customer_id\n)\nselect coalesce(countif(purchases >= 2),0) as repeat_buyers, count(*) as night_buyers,\n       100.0 * repeat_buyers / nullif(night_buyers,0) as repeat_pct\nfrom customers;",
+    "results": [
+      {
+        "repeat_buyers": 7687,
+        "night_buyers": 8968,
+        "repeat_pct": 85.71587867975022
+      }
+    ]
+  },
+  {
+    "id": "Q9",
+    "question": "What is the refund rate (refunded GMV as % of GMV) for night and for day orders since launch?",
+    "population": "Delivered since launch by original placement (28 Sep–22 Nov 2026 IST)",
+    "unit": "% of gross GMV",
+    "assumptions": "Positive magnitude of all linked refunds, including later events.",
+    "sql_file": "sql/answers/q09.sql",
+    "sql": "select band, refunded_gmv, gross_gmv, 100.0 * refunded_gmv / nullif(gross_gmv,0) as refund_pct\nfrom bridge order by band;",
+    "results": [
+      {
+        "band": "Day",
+        "refunded_gmv": "1503782.75",
+        "gross_gmv": "83063651.18",
+        "refund_pct": 1.8103980846462953
+      },
+      {
+        "band": "Night",
+        "refunded_gmv": "378998.28",
+        "gross_gmv": "13940154.26",
+        "refund_pct": 2.718752410706824
+      }
+    ]
+  },
+  {
+    "id": "Q10",
+    "question": "How many duplicate order rows did you remove?",
+    "population": "All raw orders.csv records before exclusions",
+    "unit": "extra rows",
+    "assumptions": "Repeated business IDs after checking canonical equivalence.",
+    "sql_file": "sql/answers/q10.sql",
+    "sql": "select affected_rows as duplicate_extras from issues where issue='order_id_extras';",
+    "results": [
+      {
+        "duplicate_extras": 3702
+      }
+    ]
+  },
+  {
+    "id": "Q11",
+    "question": "How many raw rows have timestamps stamped in UTC?",
+    "population": "All raw orders.csv records before exclusions",
+    "unit": "rows",
+    "assumptions": "Count the raw Z suffix before deduplication.",
+    "sql_file": "sql/answers/q11.sql",
+    "sql": "select affected_rows as utc_rows from issues where issue='utc_stamped';",
+    "results": [
+      {
+        "utc_rows": 102224
+      }
+    ]
+  },
+  {
+    "id": "Q12",
+    "question": "Experiment: how many night orders per assigned user did the free-delivery group and the control group place since launch, and what is the % lift?",
+    "population": "All assigned users, night purchases since launch",
+    "unit": "orders/user and % lift",
+    "assumptions": "Free delivery vs control, including zero-order users. Point estimate only. A zero control mean yields null lift.",
+    "sql_file": "sql/answers/q12.sql",
+    "sql": "with arms as (\n    select experiment_group, sum(night_orders) as orders, count(*) as users,\n           sum(night_orders) / nullif(count(*),0) as mean_orders\n    from user_outcomes group by experiment_group\n), comparison as (\n    select max(orders) filter (experiment_group='free_delivery') as treatment_orders,\n           max(users) filter (experiment_group='free_delivery') as treatment_users,\n           max(mean_orders) filter (experiment_group='free_delivery') as treatment_mean,\n           max(orders) filter (experiment_group='control') as control_orders,\n           max(users) filter (experiment_group='control') as control_users,\n           max(mean_orders) filter (experiment_group='control') as control_mean\n    from arms\n)\nselect *, 100.0 * (treatment_mean / nullif(control_mean,0) - 1) as lift_pct\nfrom comparison;",
+    "results": [
+      {
+        "treatment_orders": 15754,
+        "treatment_users": 21098,
+        "treatment_mean": 0.74670584889563,
+        "control_orders": 13589,
+        "control_users": 20902,
+        "control_mean": 0.6501291742416994,
+        "lift_pct": 14.854997818945147
+      }
+    ]
+  }
+]

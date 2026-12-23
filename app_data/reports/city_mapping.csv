@@ -1,0 +1,14 @@
+raw_city,city,raw_rows,corrected_rows
+BLR,Bengaluru,11501,11501.0
+Bangalore,Bengaluru,11578,11578.0
+Bengaluru,Bengaluru,80300,0.0
+bengaluru ,Bengaluru,11624,11624.0
+Gurgaon,Gurugram,9228,9228.0
+Gurugram,Gurugram,42640,0.0
+gurugram,Gurugram,9088,9088.0
+Hyd,Hyderabad,9035,9035.0
+Hyderabad,Hyderabad,42111,0.0
+hyderabad ,Hyderabad,9041,9041.0
+Bombay,Mumbai,15687,15687.0
+Mumbai,Mumbai,72839,0.0
+mumbai,Mumbai,15577,15577.0

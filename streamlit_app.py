@@ -1,6 +1,7 @@
 """Local Streamlit reader. Only the CLI and notebook build artifacts."""
 
 import os
+import sys
 from dataclasses import asdict
 from decimal import Decimal
 from pathlib import Path
@@ -8,6 +9,11 @@ from pathlib import Path
 import duckdb
 import pandas as pd
 import streamlit as st
+
+# Community Cloud may retain an installed wheel across source-only updates.
+# Keep all local imports aligned with the checked-out entrypoint.
+if sys.path[0] != str(Path(__file__).resolve().parent / "src"):
+    sys.path.insert(0, str(Path(__file__).resolve().parent / "src"))
 
 from zippto_night_owl.answers import display
 from zippto_night_owl.ask_view import ask_page

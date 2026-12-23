@@ -1,1 +1,1 @@
-.[dashboard,ai]
+-e .[dashboard,ai]

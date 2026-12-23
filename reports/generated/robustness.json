@@ -1,0 +1,77 @@
+{
+  "assigned": 42000,
+  "nonbuyers": 4420,
+  "correlations": {
+    "total_variable_contribution": 0.5701352653711391,
+    "night_orders": 0.008213766206434268,
+    "night_variable_contribution": 0.008068361109528403
+  },
+  "adjustments": [
+    {
+      "metric": "total_variable_contribution",
+      "raw": {
+        "difference": -7.752712304179056,
+        "se": 3.153784368417429,
+        "low": -13.934016081282618,
+        "high": -1.5714085270754934
+      },
+      "adjusted": {
+        "difference": -7.3691407732139815,
+        "se": 2.591313552145976,
+        "low": -12.44802200807065,
+        "high": -2.290259538357313
+      },
+      "se_reduction_pct": 17.834789908407757
+    },
+    {
+      "metric": "night_orders",
+      "raw": {
+        "difference": 0.0965766746539306,
+        "se": 0.015110377531123757,
+        "low": 0.06696087890012478,
+        "high": 0.12619247040773643
+      },
+      "adjusted": {
+        "difference": 0.0965142634928416,
+        "se": 0.015115112617219264,
+        "low": 0.0668891871408249,
+        "high": 0.1261393398448583
+      },
+      "se_reduction_pct": -0.031336649833879626
+    }
+  ],
+  "interactions": [
+    {
+      "partition": "city",
+      "metric": "total_variable_contribution",
+      "df": 3,
+      "chi2": 7.571356136887052,
+      "p": 0.055753077165035685,
+      "holm_p": 0.15061298643727034
+    },
+    {
+      "partition": "city",
+      "metric": "night_orders",
+      "df": 3,
+      "chi2": 3.4982552536900133,
+      "p": 0.32098847906245725,
+      "holm_p": 0.32098847906245725
+    },
+    {
+      "partition": "pre_orders",
+      "metric": "total_variable_contribution",
+      "df": 2,
+      "chi2": 6.187664069484585,
+      "p": 0.04532792299466893,
+      "holm_p": 0.15061298643727034
+    },
+    {
+      "partition": "pre_orders",
+      "metric": "night_orders",
+      "df": 2,
+      "chi2": 6.558672194261531,
+      "p": 0.037653246609317584,
+      "holm_p": 0.15061298643727034
+    }
+  ]
+}

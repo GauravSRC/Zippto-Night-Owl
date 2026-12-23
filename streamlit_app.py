@@ -450,7 +450,10 @@ with st.skeleton(height=80):
 if section == "Overview":
     overview_page(identity, stores)
 elif section == "Experiment":
+    from zippto_night_owl.robustness_view import robustness_panel
+
     experiment_page(REPORTS)
+    robustness_panel(HERE / "reports/generated")
 elif section == "Forecast":
     from zippto_night_owl.benchmark_view import model_panel
     from zippto_night_owl.outlook_view import outlook_panel

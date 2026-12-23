@@ -88,6 +88,8 @@ def test_packaged_experiment_and_forecast_downloads(monkeypatch):
             "novelty.csv",
             "spillover.md",
             "spillover.csv",
+            "Download baseline groups",
+            "Download robust estimates",
         },
         "Forecast": {
             "forecast.md",

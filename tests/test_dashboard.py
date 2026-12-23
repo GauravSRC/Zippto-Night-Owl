@@ -74,3 +74,36 @@ def test_dashboard_reconciles_with_saved_answers():
             assert totals["repeat_pct"] == pytest.approx(official[7]["results"][0]["repeat_pct"])
     empty = overview(OUT, "unknown city")[0]
     assert not empty["orders"] and empty["aov"] is None
+
+
+def test_packaged_experiment_and_forecast_downloads(monkeypatch):
+    monkeypatch.setenv("ZIPPTO_ARTIFACTS", str(ROOT / "app_data"))
+    page = app()
+    for section, expected in {
+        "Experiment": {
+            "experiment.md",
+            "effects.csv",
+            "balance.csv",
+            "weekly.csv",
+            "novelty.csv",
+            "spillover.md",
+            "spillover.csv",
+        },
+        "Forecast": {
+            "forecast.md",
+            "forecast_daily.csv",
+            "forecast_weekly.csv",
+            "forecast_total.csv",
+            "forecast_metrics.csv",
+            "forecast_backtest.csv",
+            "daily_demand.csv",
+        },
+    }.items():
+        page.button_group(key="section").set_value(section).run()
+        assert not page.exception and not page.error
+        assert {b.proto.label for b in page.get("download_button")} == expected
+    assert page.metric[0].value == "14,322.7"
+    page.selectbox(key="forecast_city").select("Mumbai").run()
+    page.radio[0].set_value("Daily").run()
+    assert not page.exception and len(page.dataframe[0].value) == 28
+    assert set(page.dataframe[0].value.city) == {"Mumbai"}

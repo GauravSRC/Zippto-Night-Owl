@@ -29,11 +29,10 @@ def main():
             return
         root = data_path(args.data_dir)
         if args.command in ("run", "phase2"):
-            from .pipeline import run
+            from .pipeline import phase2, run
 
-            print(
-                "Reports written to", run(root, args.output_dir, extended=args.command == "phase2")
-            )
+            execute = phase2 if args.command == "phase2" else run
+            print("Reports written to", execute(root, args.output_dir))
             return
     except (OSError, ValueError) as exc:
         parser.error(str(exc))

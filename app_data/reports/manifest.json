@@ -51,7 +51,7 @@
     ]
   },
   "version": "0.1.0",
-  "code_sha256": "25cf320d90423f9badc8fad7d684fbb2744b3683b821afad8a240db393b125bf",
+  "code_sha256": "1db27ba33ac75352a7ce0ef627b7d9659246a476c7423f0a70fccddc19b130de",
   "python": "3.12.3",
   "packages": {
     "duckdb": "1.5.6",
@@ -59,8 +59,8 @@
     "pyarrow": "23.0.1",
     "numpy": "2.5.5",
     "plotly": "6.9.0",
-    "streamlit": null,
-    "starlette": null,
+    "streamlit": "1.59.2",
+    "starlette": "0.52.1",
     "tzdata": "2026.6"
   },
   "analysis": "phase2"

@@ -29,3 +29,9 @@ Compare day and total counts and both contribution conventions by assignment ove
 The offer increased night frequency but reduced night variable contribution. Neither conversion nor AOV shows a clear change after adjustment. Night fee revenue was zero across all treatment purchases versus INR 25 per control purchase. Both arms paid INR 15 during the day. Prelaunch active shares differed by about one percentage point, though standardized differences were small.
 
 The night order effect fell by 0.01756 purchases per user per week between the two windows. This is consistent with a fading effect. Eight weeks cannot establish its mechanism or permanence. The day-order interval spans both small decreases and increases. The observed positive daytime contribution difference does not fully offset lost night contribution. The estimated total difference is −INR 7.75 per assigned customer (95% interval −13.93 to −1.57), an exploratory estimate. Both the primary and full-cash conventions give a negative total contrast.
+
+## Reproducing the comparison
+
+See the [assignment checks](../reports/generated/assignment_checks.json), [balance diagnostics](../reports/generated/balance.csv), [full contrasts](../reports/generated/effects.csv) and [separate association table](../reports/generated/association.csv). The largest absolute standardized difference was 0.031. The 42,000-user analysis includes 4,420 customers without post-launch purchases. The balanced panel contains 336,000 records, including 211,383 zero-order weeks.
+
+The Phase 2 ZIP preserves one row per customer in key order and omits original identifiers. For a standalone replay of the four contrasts, assign sequential row numbers to customer_id without reordering rows. Weekly arm estimates and paired-change statistics are included as reports. Reconstructing the full panel requires the original inputs and the shared pipeline.

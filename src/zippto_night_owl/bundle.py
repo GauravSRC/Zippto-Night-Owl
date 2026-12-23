@@ -5,7 +5,7 @@ from pathlib import Path
 from .review import REPORT_FILES, read_json, verify_answers
 from .storage import atomic, checksum, dump, prepared, write
 
-SCHEMA = 1
+SCHEMA = 2
 REPORTS = (
     *REPORT_FILES,
     "assignment_checks.json",
@@ -17,6 +17,15 @@ REPORTS = (
     "novelty.json",
     "novelty.csv",
     "spillover.json",
+    "spillover.csv",
+    "forecast.json",
+    "forecast_daily.csv",
+    "forecast_weekly.csv",
+    "forecast_total.csv",
+    "forecast_metrics.csv",
+    "forecast_backtest.csv",
+    "forecast.md",
+    "daily_demand.csv",
     "spillover.md",
     "association.csv",
     "experiment.md",

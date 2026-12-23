@@ -1,7 +1,7 @@
 {
-  "schema": 1,
+  "schema": 2,
   "source": "Zippto Night Owl v1.1",
-  "source_digest": "25cf320d90423f9badc8fad7d684fbb2744b3683b821afad8a240db393b125bf",
+  "source_digest": "1db27ba33ac75352a7ce0ef627b7d9659246a476c7423f0a70fccddc19b130de",
   "files": {
     "bridge.parquet": {
       "bytes": 1118,
@@ -67,6 +67,10 @@
       "bytes": 532,
       "sha256": "b05eb2409ccf14a12fc1e8566641d4e9e972a6b60d68d912671ab31b73a31d0b"
     },
+    "reports/daily_demand.csv": {
+      "bytes": 5307,
+      "sha256": "5f9441bffedf6ab903277608be0aa741ba83f148a9c7a13803daccd6961efaf6"
+    },
     "reports/effects.csv": {
       "bytes": 1643,
       "sha256": "f72e1c0bb690ba317aeebe1fcf637e6722ce6abfda07e1c8805e045e65ee7414"
@@ -79,13 +83,41 @@
       "bytes": 1625,
       "sha256": "d27a3ef3fbb5780a73bafdb7d5b1cf94c7fbde8d9dd0750b9a23a8718adf66df"
     },
+    "reports/forecast.json": {
+      "bytes": 1126,
+      "sha256": "50798b6266f0c5410f56ea0c6e5bd2ccbd4c10c028f6a7f6e3d698cdc2f2af51"
+    },
+    "reports/forecast.md": {
+      "bytes": 1222,
+      "sha256": "44dfdcc88ad95facdf6f707015b5f974d256f4bb36fbc91d2e0ed673c6d3dc1c"
+    },
+    "reports/forecast_backtest.csv": {
+      "bytes": 9050,
+      "sha256": "baf6498a75829619ea5fdb6150e4f6d2aa4f92e8534de941326f70082022190d"
+    },
+    "reports/forecast_daily.csv": {
+      "bytes": 8666,
+      "sha256": "7846a40df7a208ef78d1bd587838447a39416faa5c22c90fae2ac4824ad98bad"
+    },
+    "reports/forecast_metrics.csv": {
+      "bytes": 4515,
+      "sha256": "93c7b050ab3d88ac85079ff151bae3ed7c400f559622c17351be052ee2266a8a"
+    },
+    "reports/forecast_total.csv": {
+      "bytes": 392,
+      "sha256": "6707ea3a94d231af6b8c5307abc1bda25f45913d9571e38e3c28caa05b8a9232"
+    },
+    "reports/forecast_weekly.csv": {
+      "bytes": 1366,
+      "sha256": "6150233a6a7da2e7853185cfe2b53f6963a3a942d50e9e2e5d639184e6f680ae"
+    },
     "reports/issues.csv": {
       "bytes": 388,
       "sha256": "e7cf9864785d7b23f19ae729223a43fc455c542b4305d9ef466dc497a098239a"
     },
     "reports/manifest.json": {
-      "bytes": 1832,
-      "sha256": "6f667ef2ad6925de8b15e6333374092863438727eb63a75a1b88e06ae4ae1007"
+      "bytes": 1840,
+      "sha256": "7d51453b67f4e2a96ee1ff5dfc76edc5e9399c78a5352974d3bd4d66a07dc02f"
     },
     "reports/novelty.csv": {
       "bytes": 962,
@@ -94,6 +126,10 @@
     "reports/novelty.json": {
       "bytes": 1711,
       "sha256": "8eda1be6ef5cf1ffd8c2df3b42347e25fb0db783bc6246092e8623918a3c5055"
+    },
+    "reports/spillover.csv": {
+      "bytes": 1573,
+      "sha256": "becfa96a0b7dd579bebd44b49040e03f853da9dcba2182e993b61c0fae3e4a46"
     },
     "reports/spillover.json": {
       "bytes": 3258,
@@ -128,5 +164,5 @@
       "sha256": "5230a408644a602b3ca0ba953e0f40c870a9a727d9b7e4f2eb658c7713d78d1a"
     }
   },
-  "payload_bytes": 8029583
+  "payload_bytes": 8062808
 }

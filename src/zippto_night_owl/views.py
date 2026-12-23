@@ -100,3 +100,73 @@ def experiment_page(reports):
             "spillover.csv",
         ):
             st.download_button(name, (reports / name).read_bytes(), name, on_click="ignore")
+
+
+def forecast_page(reports):
+    from .delivery import forecast_figure
+
+    st.subheader("Forecast as of 22 November 2026")
+    st.caption(
+        "Delivered night orders · 23 Nov – 20 Dec 2026 · Assumes the observed policy mix and enabled stores continue"
+    )
+    if read_json(reports / "manifest.json")["analysis"] != "phase2":
+        st.info("Run python -m zippto_night_owl phase2 to build the forecasts.")
+        return
+    meta = read_json(reports / "forecast.json")
+    total = pd.read_csv(reports / "forecast_total.csv").set_index("city")
+    city = st.selectbox(
+        "Forecast area",
+        ["All cities", *sorted(total.index.drop("All cities"))],
+        key="forecast_city",
+    )
+    row = total.loc[city]
+    a, b, c = st.columns(3)
+    a.metric("Expected orders · 28 days", f"{row.expected:,.1f}", border=True)
+    for col, level in ((b, 80), (c, 95)):
+        col.metric(
+            f"{level}% prediction interval",
+            f"{row[f'low{level}']:,.0f} – {row[f'high{level}']:,.0f}",
+            border=True,
+        )
+    st.plotly_chart(forecast_figure(reports, city), config={"displayModeBar": False})
+    st.caption(
+        "Expected counts retain fractions. Each range comes from summing simulated counts within each path before taking quantiles."
+    )
+    period = st.radio("View forecast", ["Weekly", "Daily"], horizontal=True)
+    data = pd.read_csv(reports / f"forecast_{period.lower()}.csv")
+    st.dataframe(data.loc[data.city == city].round({"expected": 1}), hide_index=True)
+    st.markdown("#### Four-week validation")
+    st.write(
+        f"Selected **{meta['winner'].replace('_', ' ')}** on two seven-day checks through 25 October, using the lowest mean absolute error across city-days. Refit on 56 days for delivery."
+    )
+    st.caption(
+        "Train 28 Sep – 25 Oct · Test 26 Oct – 22 Nov · One 28-day forecast per model. All cities pools city-days. WAPE divides absolute error by actual orders. Runtime covers point estimation."
+    )
+    metrics = pd.read_csv(reports / "forecast_metrics.csv")
+    scope = "Pooled city-days" if city == "All cities" else city
+    table = metrics.loc[(metrics.stage == "holdout") & (metrics.scope == scope)]
+    st.dataframe(
+        table[["model", "mae", "wape", "runtime_ms"]].rename(
+            columns={"mae": "MAE · orders", "wape": "WAPE %", "runtime_ms": "Time · ms"}
+        ),
+        hide_index=True,
+        height="content",
+    )
+    selected = table.loc[table.model == meta["winner"]].iloc[0]
+    st.warning(
+        f"Observed coverage across {selected.observations} city-days was {selected.coverage_80:.1%} for the 80% interval and {selected.coverage_95:.1%} for the 95% interval. Only two weeks of development errors and one correlated holdout inform this check."
+    )
+    st.caption(
+        f"{meta['draws']:,} simulated paths · {meta['interval_method']}. The forecast excludes changes in policy and capacity. Holiday demand could differ."
+    )
+    with st.container(horizontal=True):
+        for name in (
+            "forecast.md",
+            "forecast_daily.csv",
+            "forecast_weekly.csv",
+            "forecast_total.csv",
+            "forecast_metrics.csv",
+            "forecast_backtest.csv",
+            "daily_demand.csv",
+        ):
+            st.download_button(name, (reports / name).read_bytes(), name, on_click="ignore")

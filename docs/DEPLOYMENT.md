@@ -31,3 +31,9 @@ Use the [Community Cloud workspace](https://share.streamlit.io/) and [deployment
 | Secrets | None |
 
 Select Deploy on the free service. Record the actual URL and revision. Open a new signed-out browser, confirm no login, inspect cold-start logs and compare the snapshot prefix against the SHA-256 of app_data/bundle.json. Check 173,726 default purchases, 29,343 at night and −₹24.36 per night purchase. Check a city, store, week, group, detail download and SQL replay. Recheck after subsequent pushes. Do not schedule wake-up requests.
+
+## Phase 2 publication status
+
+**Deployment-ready, manual publication pending.** After the ninth push, the Community Cloud workspace required sign-in. No authenticated publishing session or existing public URL was available. The repository had no listed deployment. Sign in, choose **Create app** and **Yup, I have an app**, use the settings above and select **Deploy**. Verify the final main revision before sharing its actual URL. No remote cold start, anonymous session or server log review has been completed.
+
+The ninth revision's CI run caught a missing Experiment download. Schema 2 includes spillover.csv and the precomputed forecast. Check for dashboard schema 2 and snapshot **96325b661a71** on this revision. Open Experiment and download spillover.csv, then Forecast and download forecast_weekly.csv. Confirm the four-city estimate of 14,322.7 orders and the 22 November cutoff. Rebuilding the analysis measures fresh execution times and changes the snapshot digest. For a new build use the prefix of its own bundle.json checksum.

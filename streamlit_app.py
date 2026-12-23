@@ -22,7 +22,7 @@ from zippto_night_owl.review import (
     weekly_chart,
 )
 from zippto_night_owl.storage import checksum
-from zippto_night_owl.views import experiment_page
+from zippto_night_owl.views import experiment_page, forecast_page
 
 st.set_page_config(page_title="Zippto Night Owl", page_icon="🌙", layout="wide")
 HERE = Path(__file__).resolve().parent
@@ -392,7 +392,7 @@ def questions(answers):
 st.html(Path(__file__).with_name("dashboard.html"))
 section = st.pills(
     "Workspace",
-    ["Overview", "Experiment", "Data Quality", "Questions & SQL"],
+    ["Overview", "Experiment", "Forecast", "Data Quality", "Questions & SQL"],
     default="Overview",
     required=True,
     label_visibility="collapsed",
@@ -422,6 +422,8 @@ if section == "Overview":
     overview_page(identity, stores)
 elif section == "Experiment":
     experiment_page(REPORTS)
+elif section == "Forecast":
+    forecast_page(REPORTS)
 elif section == "Data Quality":
     quality(audit, cleaning, waterfall)
 else:

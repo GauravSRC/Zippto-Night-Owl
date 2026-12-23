@@ -25,10 +25,12 @@ def run(data_dir=None, output_dir="artifacts", *, extended=False):
         answer_table(db, root, reports)
         if extended:
             from .experiment import experiment
+            from .forecast import forecast
             from .longitudinal import longitudinal
 
             users = experiment(db, reports)
             longitudinal(db, output, reports, users)
+            forecast(db, output, reports)
     if inputs(root) != files:
         raise ValueError("Input checksums changed during the run")
     dump(marker, {**manifest(files), "analysis": "phase2" if extended else "foundation"})
@@ -36,4 +38,8 @@ def run(data_dir=None, output_dir="artifacts", *, extended=False):
 
 
 def phase2(data_dir=None, output_dir="artifacts"):
-    return run(data_dir, output_dir, extended=True)
+    from .delivery import export_phase2
+
+    reports = run(data_dir, output_dir, extended=True)
+    export_phase2(reports.parent)
+    return reports

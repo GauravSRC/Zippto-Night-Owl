@@ -48,3 +48,34 @@ def test_supplied_v11_regressions():
         effect = report("effects.json")[0]
         assert effect["lift_pct"] == pytest.approx(q["lift_pct"])
         assert effect["free_delivery_n"] + effect["control_n"] == 42000
+
+
+@pytest.mark.skipif(
+    not (OUT / "zippto_phase2_review.zip").exists(), reason="Needs local Phase 2 archive"
+)
+def test_review_archive():
+    from hashlib import sha256
+    from io import BytesIO
+    from zipfile import ZipFile
+
+    import pandas as pd
+
+    with ZipFile(OUT / "zippto_phase2_review.zip") as z:
+        assert z.testzip() is None
+        inventory = json.loads(z.read("inventory.json"))
+        assert set(z.namelist()) == {"inventory.json", *inventory["files"]}
+        assert "order_economics.parquet" in inventory["omitted_parquet"]
+        assert len([p for p in z.namelist() if p.endswith(".html")]) == 5
+        assert {p for p in z.namelist() if p.endswith(".parquet")} == {
+            "review_data/user_outcomes.parquet",
+            "review_data/daily_demand.parquet",
+        }
+        for name, row in inventory["files"].items():
+            payload = z.read(name)
+            assert row == {"bytes": len(payload), "sha256": sha256(payload).hexdigest()}
+        users = pd.read_parquet(BytesIO(z.read("review_data/user_outcomes.parquet")))
+        assert len(users) == 42000 and "customer_id" not in users
+        assert users.night_orders.sum() == 29343
+        daily = pd.read_parquet(BytesIO(z.read("review_data/daily_demand.parquet")))
+        assert len(daily) == 224 and daily.orders.sum() == users.night_orders.sum()
+        assert "reports/forecast_predictions.csv" in z.namelist()

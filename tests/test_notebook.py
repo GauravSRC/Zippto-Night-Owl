@@ -9,13 +9,18 @@ import pytest
 from zippto_night_owl.config import REQUIRED, data_path
 
 
-def test_discovery_and_ref(tmp_path):
-    nb = nbformat.read(Path(__file__).parents[1] / "notebooks/01_foundation.ipynb", as_version=4)
+@pytest.mark.parametrize("filename", ["01_foundation.ipynb", "02_experiment_forecast.ipynb"])
+def test_discovery_and_ref(tmp_path, filename):
+    nb = nbformat.read(Path(__file__).parents[1] / "notebooks" / filename, as_version=4)
     nbformat.validate(nb)
     ns = {"REQUIRED": REQUIRED, "data_path": data_path, "Path": Path}
     for cell in nb.cells:
         if cell.cell_type == "code":
             code = ast.parse(cell.source)
+            assert not any(
+                isinstance(n, ast.Call) and isinstance(n.func, ast.Name) and n.func.id == "input"
+                for n in ast.walk(code)
+            )
             for node in code.body:
                 if isinstance(node, ast.FunctionDef) and node.name in {"discover", "checkout"}:
                     exec(compile(ast.Module([node], type_ignores=[]), "notebook", "exec"), ns)

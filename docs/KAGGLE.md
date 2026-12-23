@@ -1,34 +1,36 @@
-# Run the foundation notebook
+# Run the two notebooks
+
+Use [01 Foundation](../notebooks/01_foundation.ipynb) for cleaning, the operating bridge, twelve SQL answers and its small chart export. [02 Experiment and forecast](../notebooks/02_experiment_forecast.ipynb) independently rebuilds those inputs and adds the complete Phase 2 analysis. Both execute the shared package on CPU. No API keys are required.
 
 ## Local
 
-Install `requirements-dev.txt` as in the [README](../README.md). Open [01_foundation.ipynb](../notebooks/01_foundation.ipynb) in VS Code using the checkout's .venv kernel. Start from the checkout or its notebooks folder. Keep CODE_REF blank. Leave DATA_DIR unset for local discovery or provide an absolute directory. Restart the kernel and Run All. The shared run function rebuilds artifacts. The final cell writes `artifacts/zippto_review.zip`.
+Install `requirements-dev.txt` as in the [README](../README.md). In VS Code choose the checkout's .venv kernel from the project or notebooks directory. Keep CODE_REF blank and optionally set DATA_DIR to the extracted folder. Restart and Run All. Both use `artifacts/`, so run 02 last to leave the complete dashboard available. Local exports are `artifacts/zippto_review.zip` and `artifacts/zippto_phase2_review.zip`.
 
 ## Kaggle with Internet
 
-1. Import the notebook into Kaggle. Attach all nine original files together under `/kaggle/input`. Input is read-only. Select a CPU session with Python 3.11 or 3.12 and enable Internet for Git and pip. A GPU session also runs this CPU workload.
-2. Paste the full 40-character fifth commit SHA from the Phase 1 handoff response into CODE_REF in the first code cell. The notebook cannot embed its own containing commit ID. Never use a moving branch. To recover that SHA from this repository's linear history, use `git log --format="%H %s" --reverse main` and find the notebook and dashboard foundation commit.
-3. Restart the kernel and Run All. The notebook fetches that revision into `/kaggle/working/zippto_source`, checks out detached HEAD, verifies and prints the SHA, and installs the declared package dependencies with the kernel's Python interpreter.
-4. Input discovery searches recursively for orders.csv with every required sibling. If it lists several complete candidates, set DATA_DIR to one exact path and rerun. If none qualify, attach the full extracted dataset including README.md and questions.md.
-5. Confirm the verification cell reports unchanged inputs and 12 reproduced answers. Download `/kaggle/working/zippto_outputs/zippto_review.zip`. It contains 11 review files and two self-contained HTML charts. Keep the rest of the working directory private because it contains record-level tables.
+1. Import the new 02 template for Phase 2. Attach all nine supplied v1.1 files together, including README.md and questions.md. Keep the notebook and its working files private. Use a CPU session with Python 3.11 or 3.12 and enable Internet for Git and pip.
+2. Set CODE_REF in the first code cell to the full 40-character commit 10 SHA from the handoff response. To recover it, run `git log --format="%H %s" --reverse main` and locate **feat: add four-week forecast and phase two review bundle**. Leave the other settings empty unless choosing between several datasets or working offline.
+3. Start a fresh kernel and use Save & Run All. Check the printed detached SHA. There is no branch fallback. Dependencies install under `/kaggle/working/zippto_packages` using only the analysis and notebook extras. This avoids changing the host's Starlette installation. The package is read from the verified checkout in `/kaggle/working/zippto_source`.
+4. Discovery searches recursively under `/kaggle/input` for orders.csv with all required siblings. If multiple complete directories are listed, set DATA_DIR to the full path of one and restart. Never write into an input directory.
+5. Confirm the 12-answer replay and review the input hashes, effects, holdout dates and ZIP listing. Download `/kaggle/working/zippto_outputs/zippto_phase2_review.zip`. Extract it together so the HTML files find the shared Plotly script. Inspect inventory.json for file hashes, omissions and hosting status. The two review tables contain identifier-free assigned-user outcomes and daily city demand. Share only the intended review materials.
+
+The downloaded Phase 1 run included a final interactive `input("Enter folder path:")` cell. Remove that cell if reusing the saved copy. The templates list prepared tables and reports through OUTPUT and REPORTS without a prompt. The earlier downloaded ZIP contained eleven reports and two charts. The 24 listed Parquets were separate working files. Build the dashboard snapshot with the CLI from a complete Phase 2 run.
 
 ## Offline source and wheels
 
-On a machine with the verified final commit reachable from main, create an uploadable Git bundle. This includes the tracked history and omits the extracted dataset and other untracked files.
+Prepare a Git bundle from a checkout where main contains the selected revision.
 
 ```powershell
 git bundle create zippto-source.bundle main
 git bundle verify zippto-source.bundle
 ```
 
-Attach this file as a private Kaggle input. Set SOURCE_BUNDLE to its full file path under `/kaggle/input`. Keep the same immutable CODE_REF. The notebook fetches the bundled main reference, then explicitly checks out and verifies the requested commit.
-
-With compatible pinned dependencies and setuptools already installed, leave WHEELS empty for offline installation without build isolation. Otherwise prepare the wheel directory on an Internet-connected Linux environment matching Kaggle's Python, architecture and platform. From the checkout run
+On a connected Linux machine matching the Kaggle platform and Python version, check out the same SHA and collect compatible dependencies and build tools.
 
 ```text
-python -m pip download --only-binary=:all: --dest wheels -r requirements.txt "setuptools>=69" wheel
+python -m pip wheel --wheel-dir wheels ".[analysis,notebook]" "setuptools>=69" wheel
 ```
 
-Attach the wheel directory as another input and set WHEELS to its path. The notebook supplies pip with `--no-index --find-links`. Windows binary wheels are incompatible with Kaggle's Linux kernel. If a library was already loaded at a conflicting version, restart a clean session with compatible versions.
+Attach both as private inputs. Set SOURCE_BUNDLE and WHEELS to the full paths of the bundle file and wheels folder. Keep CODE_REF pinned. Git fetches the bundled main reference and verifies the requested detached revision. Pip uses the local wheel directory with index access disabled. Use a clean kernel to avoid conflicts with previously loaded binary libraries.
 
-Local checks exercised notebook syntax, fresh-kernel execution, nested discovery, multiple-source rejection and Git checkout over HTTPS and a bundle. Authenticated Kaggle UI execution remains a manual check.
+Local validation covers fresh-kernel execution and input selection. Authenticated Kaggle execution of these templates remains a manual check.

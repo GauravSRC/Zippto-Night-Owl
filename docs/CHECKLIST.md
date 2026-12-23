@@ -8,8 +8,10 @@
 - [ ] Confirm Run All inside an authenticated Kaggle notebook with the final SHA.
 - [x] Experimental inference and spillover checks (6–7).
 - [x] Interactive dashboard with bounded drill-down (8).
-- [ ] Public no-login verification (9).
-- [ ] Forecast, grounded assistant and scenarios (10–12).
+- [x] Packaged real dashboard data, fresh checkout and CI workflow (9).
+- [ ] Sign in to Streamlit, publish the latest main and confirm public no-login access.
+- [x] Four-week holdout, forecast, review archive and second notebook (10).
+- [ ] Grounded assistant and scenarios (11–12).
 - [ ] Report, CFO memo, verified AI evidence, walkthrough and public links (13–15).
 
-The [AI log](AI_USAGE.md) records work as it happens. M4–M7 and the final submission require later verification.
+The [AI log](AI_USAGE.md) records work as it happens. See the [Phase 2 handoff](PHASE_2_HANDOFF.md) for M4 and local M5 checks. Live M5 verification and remaining submission work are open.

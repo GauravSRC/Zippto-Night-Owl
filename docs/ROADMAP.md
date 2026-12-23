@@ -12,8 +12,8 @@ The public repository started empty. The budget is 16 reachable commits includin
 | 6 | Randomisation checks, user inference, confidence intervals and significance | 6010093 |
 | 7 | Weekly novelty and daytime spillover | 2145743 |
 | 8 | Complete filters, interactions and drill-down | 6a2a7f7 |
-| 9 | Streamlit packaging and publication check | This milestone |
-| 10 | Four-week demand forecast and chronological evaluation | Deferred |
+| 9 | Streamlit packaging and publication check | afabd0b · sign-in pending |
+| 10 | Four-week demand forecast and chronological evaluation | This milestone · [handoff](PHASE_2_HANDOFF.md) |
 | 11 | Grounded Gemini questions | Deferred |
 | 12 | Break-even scenarios and UI refinements | Deferred |
 | 13 | Public report and one-page CFO memo | Deferred |
@@ -21,4 +21,4 @@ The public repository started empty. The budget is 16 reachable commits includin
 | 15 | Release documentation and submission-link checks | Deferred |
 | 16 | Necessary correction only | Reserved |
 
-Submission target is 27 December 2026 at 11:59 PM IST. Phase 1 ends at slot 5.
+Submission target is 27 December 2026 at 11:59 PM IST. Phase 2 ends at slot 10. Five planned milestones and one necessary-correction slot remain.

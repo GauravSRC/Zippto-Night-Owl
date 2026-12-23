@@ -12,7 +12,7 @@ dependencies = ["pandas==2.3.3", "duckdb==1.5.6", "pyarrow==23.0.1", "tzdata==20
 [project.optional-dependencies]
 report = ["reportlab==4.4.7","pymupdf==1.26.7","font-roboto==0.0.1"]
 ai = ["google-genai==3.12.0"]
-analysis = ["numpy>=1.26,<3"]
+analysis = ["numpy>=1.26,<2.6", "statsmodels==0.14.6", "scipy>=1.16,<1.18"]
 notebook = ["plotly==6.9.0"]
 dashboard = ["plotly==6.9.0", "streamlit==1.59.2", "starlette==0.52.1"]
 dev = ["pytest==9.2.0", "ruff==0.17.8", "nbformat==5.11.1", "nbclient==0.11.0", "ipykernel==7.4.0"]

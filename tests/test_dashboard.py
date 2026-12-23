@@ -96,6 +96,8 @@ def test_packaged_experiment_and_forecast_downloads(monkeypatch):
             "forecast_total.csv",
             "forecast_metrics.csv",
             "forecast_backtest.csv",
+            "Download forecast comparison",
+            "Download interval checks",
             "daily_demand.csv",
         },
     }.items():

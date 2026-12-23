@@ -452,7 +452,10 @@ if section == "Overview":
 elif section == "Experiment":
     experiment_page(REPORTS)
 elif section == "Forecast":
+    from zippto_night_owl.benchmark_view import model_panel
+
     forecast_page(REPORTS)
+    model_panel(HERE / "reports/generated")
 elif section == "Report & decision":
     from zippto_night_owl.documents import report_page
 

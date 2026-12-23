@@ -10,6 +10,7 @@ import pandas as pd
 import streamlit as st
 
 from zippto_night_owl.answers import display
+from zippto_night_owl.ask_view import ask_page
 from zippto_night_owl.bundle import validate
 from zippto_night_owl.config import END, LAUNCH, START
 from zippto_night_owl.metrics import PERIODS, Filters, details
@@ -392,7 +393,7 @@ def questions(answers):
 st.html(Path(__file__).with_name("dashboard.html"))
 section = st.pills(
     "Workspace",
-    ["Overview", "Experiment", "Forecast", "Data Quality", "Questions & SQL"],
+    ["Overview", "Experiment", "Forecast", "Ask the data", "Data Quality", "Questions & SQL"],
     default="Overview",
     required=True,
     label_visibility="collapsed",
@@ -424,6 +425,8 @@ elif section == "Experiment":
     experiment_page(REPORTS)
 elif section == "Forecast":
     forecast_page(REPORTS)
+elif section == "Ask the data":
+    ask_page(ROOT, identity)
 elif section == "Data Quality":
     quality(audit, cleaning, waterfall)
 else:

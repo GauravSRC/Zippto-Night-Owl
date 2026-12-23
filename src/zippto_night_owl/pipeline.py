@@ -8,7 +8,7 @@ from .economics import economics
 from .storage import connect, dump, inputs, manifest
 
 
-def run(data_dir=None, output_dir="artifacts"):
+def run(data_dir=None, output_dir="artifacts", *, extended=False):
     root = data_path(data_dir)
     output = Path(output_dir).resolve()
     if output.is_relative_to(root):
@@ -23,7 +23,15 @@ def run(data_dir=None, output_dir="artifacts"):
         clean(db, output, reports, summary)
         economics(db, output, reports, summary["costs"])
         answer_table(db, root, reports)
+        if extended:
+            from .experiment import experiment
+
+            experiment(db, reports)
     if inputs(root) != files:
         raise ValueError("Input checksums changed during the run")
-    dump(marker, manifest(files))
+    dump(marker, {**manifest(files), "analysis": "phase2" if extended else "foundation"})
     return reports
+
+
+def phase2(data_dir=None, output_dir="artifacts"):
+    return run(data_dir, output_dir, extended=True)

@@ -134,7 +134,37 @@ def reconcile(db, summary, reports):
         "inactive_assigned_users": row("select count(*) from user_outcomes where orders=0"),
         "user_weeks": row("select count(*) from user_weeks"),
     }
+    mapping = db.sql("""select raw_city, city, count(*) as raw_rows,
+                        countif(raw_city <> city) as corrected_rows
+                        from normalized group by all order by city, raw_city""").df()
+    totals = dict(
+        db.sql("select city,count(*) from delivered group by city order by city").fetchall()
+    )
+    result["delivered_by_city"] = totals
     dump(reports / "cleaning.json", result)
+    if (reports / "audit.md").exists():
+        summary["city_mapping"] = mapping.to_dict("records")
+        summary["city_corrections"] = int(mapping.corrected_rows.sum())
+        dump(reports / "audit.json", summary)
+        write(reports / "city_mapping.csv", mapping.to_csv(index=False, lineterminator="\n"))
+        lines = [
+            "## City spellings",
+            "",
+            f"{summary['city_corrections']:,} raw rows changed spelling. Counts include duplicates and tests. These corrections remove no records.",
+            "",
+            "| Raw spelling | City | Raw rows | Changed |",
+            "|---|---|---:|---:|",
+        ]
+        for r in mapping.itertuples():
+            lines.append(f"| `{r.raw_city!r}` | {r.city} | {r.raw_rows:,} | {r.corrected_rows:,} |")
+        lines += [
+            "",
+            "### Clean delivered purchases",
+            "",
+            *[f"- {city} — {n:,}" for city, n in totals.items()],
+        ]
+        path = reports / "audit.md"
+        write(path, path.read_text(encoding="utf-8") + "\n" + "\n".join(lines) + "\n")
 
 
 def clean(db, output, reports, summary, start=START, launch=LAUNCH, end=END):

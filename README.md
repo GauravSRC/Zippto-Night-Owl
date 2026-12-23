@@ -2,7 +2,7 @@
 
 Can midnight to 4 AM grocery orders cover their costs? How much does night ordering differ between users assigned free delivery and control? This India AI Open Data Analyst (Build) project starts with the supplied v1.1 files. See the [analysis contract](docs/METRIC_DEFINITIONS.md), [checklist](docs/CHECKLIST.md) and [commit ledger](docs/ROADMAP.md).
 
-**Phase 1 results** · Night contribution was −₹24.36 per order after all enabled store costs, versus ₹94.88 by day. Free-delivery users averaged 0.746706 night orders per assigned user and control averaged 0.650129. The 14.85% lift awaits statistical checks. Read the [handoff and results](docs/PHASE_1_HANDOFF.md) and [AI assistance log](docs/AI_USAGE.md).
+Night contribution was −₹24.36 per order after all enabled store costs, versus ₹94.88 by day. Free-delivery users averaged 0.746706 night orders per assigned user and control averaged 0.650129. See the [experiment analysis](reports/generated/experiment.md), [methods](docs/EXPERIMENT_METHODS.md) and [AI assistance log](docs/AI_USAGE.md).
 
 ## Local setup
 
@@ -13,13 +13,13 @@ py -3.12 -m venv .venv
 $py = ".\.venv\Scripts\python.exe"
 & $py -m pip install -r requirements-dev.txt
 & $py -m zippto_night_owl doctor --data-dir ".\1797833337810-zippto_night_owl_v1.1"
-& $py -m zippto_night_owl run --output-dir artifacts
+& $py -m zippto_night_owl phase2 --output-dir artifacts
 & $py -m pytest -q
 & $py -m ruff check .
 & $py -m streamlit run streamlit_app.py --server.address 127.0.0.1
 ```
 
-On Linux use `python3.12 -m venv .venv` and substitute `.venv/bin/python` for `& $py`. For runtime only, install with `python -m pip install .`.
+On Linux use `python3.12 -m venv .venv` and substitute `.venv/bin/python` for `& $py`. For core only, install with `python -m pip install .` and use the `run` command. The offline analysis uses `python -m pip install ".[analysis,notebook]"`. Only the dashboard extra needs Streamlit and Starlette.
 
 ## Local dashboard and notebook
 
@@ -42,7 +42,7 @@ The manifest records input hashes, package code digest, calendar and environment
 
 ## Review the economics
 
-Read the [12 answers and executed queries](reports/generated/answers.md), [financial bridge](reports/generated/bridge.md) and [refund assumptions](docs/METRIC_DEFINITIONS.md). The free-delivery comparison is a descriptive estimate pending inference.
+Read the [12 answers and executed queries](reports/generated/answers.md), [financial bridge](reports/generated/bridge.md) and [refund assumptions](docs/METRIC_DEFINITIONS.md). Q12 preserves the original point estimate.
 
 To reproduce any answer from Parquet, use the installed SQL resources in an in-memory DuckDB connection.
 

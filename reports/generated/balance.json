@@ -1,0 +1,58 @@
+[
+  {
+    "covariate": "signup_age",
+    "free_delivery": 253.61716750402883,
+    "control": 256.56879724428285,
+    "smd": -0.02554993072266113,
+    "flagged": false
+  },
+  {
+    "covariate": "pre_orders",
+    "free_delivery": 3.40757417764717,
+    "control": 3.4141230504257964,
+    "smd": -0.002149467801319628,
+    "flagged": false
+  },
+  {
+    "covariate": "pre_gmv",
+    "free_delivery": 1961.7794449710875,
+    "control": 1972.910631996938,
+    "smd": -0.006073728251828266,
+    "flagged": false
+  },
+  {
+    "covariate": "pre_active",
+    "free_delivery": 0.8681865579675798,
+    "control": 0.8576691225720027,
+    "smd": 0.03058358672423253,
+    "flagged": false
+  },
+  {
+    "covariate": "Bengaluru",
+    "free_delivery": 0.34387145701014316,
+    "control": 0.340589417280643,
+    "smd": 0.0069173521954252705,
+    "flagged": false
+  },
+  {
+    "covariate": "Gurugram",
+    "free_delivery": 0.1767466110531804,
+    "control": 0.18170509999043155,
+    "smd": -0.012928136122981724,
+    "flagged": false
+  },
+  {
+    "covariate": "Hyderabad",
+    "free_delivery": 0.17665181533794672,
+    "control": 0.17849966510381782,
+    "smd": -0.004835237538637969,
+    "flagged": false
+  },
+  {
+    "covariate": "Mumbai",
+    "free_delivery": 0.3027301165987297,
+    "control": 0.2992058176251077,
+    "smd": 0.007683461713254734,
+    "flagged": false
+  }
+]

@@ -235,5 +235,86 @@
     "gross_margin_on_goods": "0.22",
     "packaging_cost_per_order": "7.0",
     "night_store_cost_per_store_per_night_inr": "2300.0"
-  }
+  },
+  "city_mapping": [
+    {
+      "raw_city": "BLR",
+      "city": "Bengaluru",
+      "raw_rows": 11501,
+      "corrected_rows": 11501.0
+    },
+    {
+      "raw_city": "Bangalore",
+      "city": "Bengaluru",
+      "raw_rows": 11578,
+      "corrected_rows": 11578.0
+    },
+    {
+      "raw_city": "Bengaluru",
+      "city": "Bengaluru",
+      "raw_rows": 80300,
+      "corrected_rows": 0.0
+    },
+    {
+      "raw_city": "bengaluru ",
+      "city": "Bengaluru",
+      "raw_rows": 11624,
+      "corrected_rows": 11624.0
+    },
+    {
+      "raw_city": "Gurgaon",
+      "city": "Gurugram",
+      "raw_rows": 9228,
+      "corrected_rows": 9228.0
+    },
+    {
+      "raw_city": "Gurugram",
+      "city": "Gurugram",
+      "raw_rows": 42640,
+      "corrected_rows": 0.0
+    },
+    {
+      "raw_city": "gurugram",
+      "city": "Gurugram",
+      "raw_rows": 9088,
+      "corrected_rows": 9088.0
+    },
+    {
+      "raw_city": "Hyd",
+      "city": "Hyderabad",
+      "raw_rows": 9035,
+      "corrected_rows": 9035.0
+    },
+    {
+      "raw_city": "Hyderabad",
+      "city": "Hyderabad",
+      "raw_rows": 42111,
+      "corrected_rows": 0.0
+    },
+    {
+      "raw_city": "hyderabad ",
+      "city": "Hyderabad",
+      "raw_rows": 9041,
+      "corrected_rows": 9041.0
+    },
+    {
+      "raw_city": "Bombay",
+      "city": "Mumbai",
+      "raw_rows": 15687,
+      "corrected_rows": 15687.0
+    },
+    {
+      "raw_city": "Mumbai",
+      "city": "Mumbai",
+      "raw_rows": 72839,
+      "corrected_rows": 0.0
+    },
+    {
+      "raw_city": "mumbai",
+      "city": "Mumbai",
+      "raw_rows": 15577,
+      "corrected_rows": 15577.0
+    }
+  ],
+  "city_corrections": 102359
 }

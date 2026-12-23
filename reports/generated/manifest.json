@@ -51,15 +51,17 @@
     ]
   },
   "version": "0.1.0",
-  "code_sha256": "0501594024a8474c91a9bd86fef3d8e176bcb13f55c42ea8f9db0a6c4cf5f5df",
+  "code_sha256": "639eebd31d961f5adf1225bc6a7707899889e9605aaaf2d69e9c879d372f43e9",
   "python": "3.12.3",
   "packages": {
     "duckdb": "1.5.6",
     "pandas": "2.3.3",
     "pyarrow": "23.0.1",
+    "numpy": "2.5.5",
     "plotly": "6.9.0",
-    "streamlit": "1.59.2",
-    "starlette": "0.52.1",
+    "streamlit": null,
+    "starlette": null,
     "tzdata": "2026.6"
-  }
+  },
+  "analysis": "phase2"
 }

@@ -4,7 +4,7 @@ import hashlib
 import json
 import platform
 from contextlib import contextmanager
-from importlib.metadata import version
+from importlib.metadata import PackageNotFoundError, version
 from pathlib import Path
 from tempfile import NamedTemporaryFile
 
@@ -47,6 +47,13 @@ def inputs(root):
     }
 
 
+def installed(name):
+    try:
+        return version(name)
+    except PackageNotFoundError:
+        return None
+
+
 def manifest(files):
     package = Path(__file__).parent
     sources = {
@@ -68,8 +75,17 @@ def manifest(files):
         "code_sha256": hashlib.sha256(json.dumps(sources, sort_keys=True).encode()).hexdigest(),
         "python": platform.python_version(),
         "packages": {
-            p: version(p)
-            for p in ("duckdb", "pandas", "pyarrow", "plotly", "streamlit", "starlette", "tzdata")
+            p: installed(p)
+            for p in (
+                "duckdb",
+                "pandas",
+                "pyarrow",
+                "numpy",
+                "plotly",
+                "streamlit",
+                "starlette",
+                "tzdata",
+            )
         },
     }
 

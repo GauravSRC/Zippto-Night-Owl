@@ -4,8 +4,6 @@ import json
 from pathlib import Path
 from zipfile import ZIP_DEFLATED, ZipFile
 
-import plotly.graph_objects as go
-
 from .answers import query
 from .economics import records
 from .storage import atomic, prepared
@@ -16,6 +14,7 @@ REPORT_FILES = (
     "answers.md",
     "audit.json",
     "audit.md",
+    "city_mapping.csv",
     "issues.csv",
     "cleaning.json",
     "waterfall.csv",
@@ -94,6 +93,8 @@ def overview(root, city="All cities", band="All"):
 
 
 def weekly_chart(weekly):
+    import plotly.graph_objects as go
+
     fig = go.Figure()
     for band, frame in weekly.groupby("band"):
         fig.add_scatter(
@@ -110,6 +111,8 @@ def weekly_chart(weekly):
 
 
 def city_chart(cities):
+    import plotly.graph_objects as go
+
     frame = cities.sort_values("contribution_per_order")
     values = frame.contribution_per_order
     fig = go.Figure(

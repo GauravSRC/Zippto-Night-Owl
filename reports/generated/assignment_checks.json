@@ -1,0 +1,43 @@
+{
+  "assigned": 42000,
+  "observed": {
+    "free_delivery": 21098,
+    "control": 20902
+  },
+  "expected_each": 21000.0,
+  "chi_square": 0.9146666666666666,
+  "srm_p": 0.3388792392074907,
+  "srm_threshold": 0.01,
+  "srm_flag": false,
+  "assigned_at": "2026-09-28",
+  "fee_distribution": [
+    {
+      "experiment_group": "control",
+      "band": "Day",
+      "delivery_fee": "15.00",
+      "orders": 71512
+    },
+    {
+      "experiment_group": "control",
+      "band": "Night",
+      "delivery_fee": "25.00",
+      "orders": 13589
+    },
+    {
+      "experiment_group": "free_delivery",
+      "band": "Day",
+      "delivery_fee": "15.00",
+      "orders": 72871
+    },
+    {
+      "experiment_group": "free_delivery",
+      "band": "Night",
+      "delivery_fee": "0.00",
+      "orders": 15754
+    }
+  ],
+  "night_fee_exceptions": 0,
+  "bootstrap_draws": 2000,
+  "seed": 20261223,
+  "balance_warnings": 0
+}

@@ -171,6 +171,14 @@ def overview_page(identity, cities):
 
 def quality(audit, cleaning, waterfall):
     st.subheader("Data quality")
+    with st.expander(f"City spelling corrections · {audit['city_corrections']:,} raw rows"):
+        st.caption(
+            "Spelling changes overlap test and duplicate records. No purchases were removed for spelling."
+        )
+        mapping = pd.DataFrame(audit["city_mapping"])
+        mapping["raw_city"] = mapping.raw_city.map(repr)
+        st.dataframe(mapping, hide_index=True)
+        st.write("Delivered purchases by canonical city", cleaning["delivered_by_city"])
     st.caption(
         f"Original orders from {cleaning['first_original']} to {cleaning['last_original']} · {cleaning['operating_dates']} operating dates · {cleaning['enabled_stores']} enabled stores"
     )

@@ -51,3 +51,30 @@ Exact duplicates compare every source field. Variant extras share an ID but diff
 Legacy timestamps must end in Z and app timestamps must be naive IST. UTC count uses the raw suffix.
 Blank promo means no promo. Undelivered events can lack duration. Large amounts and long deliveries are review flags only.
 Rider prices cover all 24 local hours exactly once. See manifest.json for checksums.
+
+## City spellings
+
+102,359 raw rows changed spelling. Counts include duplicates and tests. These corrections remove no records.
+
+| Raw spelling | City | Raw rows | Changed |
+|---|---|---:|---:|
+| `'BLR'` | Bengaluru | 11,501 | 11,501.0 |
+| `'Bangalore'` | Bengaluru | 11,578 | 11,578.0 |
+| `'Bengaluru'` | Bengaluru | 80,300 | 0.0 |
+| `'bengaluru '` | Bengaluru | 11,624 | 11,624.0 |
+| `'Gurgaon'` | Gurugram | 9,228 | 9,228.0 |
+| `'Gurugram'` | Gurugram | 42,640 | 0.0 |
+| `'gurugram'` | Gurugram | 9,088 | 9,088.0 |
+| `'Hyd'` | Hyderabad | 9,035 | 9,035.0 |
+| `'Hyderabad'` | Hyderabad | 42,111 | 0.0 |
+| `'hyderabad '` | Hyderabad | 9,041 | 9,041.0 |
+| `'Bombay'` | Mumbai | 15,687 | 15,687.0 |
+| `'Mumbai'` | Mumbai | 72,839 | 0.0 |
+| `'mumbai'` | Mumbai | 15,577 | 15,577.0 |
+
+### Clean delivered purchases
+
+- Bengaluru — 107,135
+- Gurugram — 56,772
+- Hyderabad — 56,044
+- Mumbai — 97,030

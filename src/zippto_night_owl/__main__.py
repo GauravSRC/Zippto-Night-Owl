@@ -14,13 +14,18 @@ def main():
     build = commands.add_parser("run", help="Rebuild local analysis from the immutable inputs")
     build.add_argument("--data-dir", type=Path)
     build.add_argument("--output-dir", type=Path, default=Path("artifacts"))
+    commands.add_parser(
+        "phase2", parents=[build], add_help=False, help="Rebuild and run extended offline analysis"
+    )
     args = parser.parse_args()
     try:
         root = data_path(args.data_dir)
-        if args.command == "run":
+        if args.command in ("run", "phase2"):
             from .pipeline import run
 
-            print("Reports written to", run(root, args.output_dir))
+            print(
+                "Reports written to", run(root, args.output_dir, extended=args.command == "phase2")
+            )
             return
     except (OSError, ValueError) as exc:
         parser.error(str(exc))

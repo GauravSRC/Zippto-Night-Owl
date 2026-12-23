@@ -108,6 +108,8 @@ def verify(db, costs):
 def economics(db, output, reports, costs):
     price(db, costs)
     bridge = verify(db, costs)
+    model(db, "users")
+    save_table(db, output, "user_outcomes")
     for name in FACTS:
         save_table(db, output, name)
     dump(reports / "bridge.json", bridge)

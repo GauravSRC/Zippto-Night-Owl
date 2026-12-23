@@ -51,7 +51,7 @@
     ]
   },
   "version": "0.1.0",
-  "code_sha256": "639eebd31d961f5adf1225bc6a7707899889e9605aaaf2d69e9c879d372f43e9",
+  "code_sha256": "16afefee126b69e482567e712db9e64379496228e30b2fa1ec425df485d76a2d",
   "python": "3.12.3",
   "packages": {
     "duckdb": "1.5.6",

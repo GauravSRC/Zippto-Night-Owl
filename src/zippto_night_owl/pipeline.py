@@ -25,8 +25,10 @@ def run(data_dir=None, output_dir="artifacts", *, extended=False):
         answer_table(db, root, reports)
         if extended:
             from .experiment import experiment
+            from .longitudinal import longitudinal
 
-            experiment(db, reports)
+            users = experiment(db, reports)
+            longitudinal(db, output, reports, users)
     if inputs(root) != files:
         raise ValueError("Input checksums changed during the run")
     dump(marker, {**manifest(files), "analysis": "phase2" if extended else "foundation"})

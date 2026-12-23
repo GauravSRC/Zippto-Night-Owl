@@ -15,3 +15,17 @@ Primary outcomes are night purchases and night variable contribution in INR per 
 All tests are two-sided. With over 20,000 independent assignment units per arm, use the large-sample normal approximation with unequal-variance standard error sqrt(s²T/nT + s²C/nC) for means. For conversion use an unpooled interval and pooled null two-proportion z test. For AOV use the same independent-arm calculation on customer influence values (GMV minus arm AOV times purchases) divided by mean purchases. Report marginal 95% intervals. Apply Holm step-down adjustment across the four specified outcomes, controlling family-wise error at 5%. Treat other analyses as exploratory.
 
 For relative effects on nonmonetary frequency, conversion and AOV, draw 2,000 bootstrap samples per arm with replacement, seed 20261223, 16 draws per batch. Reuse each sampled customer's paired totals. Report percentile intervals on 100 × (treatment/control − 1). Omit undefined draws and disclose valid counts. If the observed denominator is zero, return unavailable. Use INR differences for contribution. P-values come from null-based analytical tests. Customer independence may be imperfect when stores or riders are shared.
+
+## Persistence and substitution
+
+The panel includes each person in each post-launch week, with zero outcomes when inactive. Reconcile every person's weekly amounts against the full period. Weekly pointwise intervals and the following secondary contrasts are exploratory and outside the four-outcome Holm family.
+
+For each person compute the sum in weeks 3–8 divided by six less the sum in weeks 1–2 divided by two. Compare these paired changes between arms with the same unequal-variance method. This preserves dependence within a customer. A decline in both arms alone cannot establish novelty. See [weekly estimates](../reports/generated/weekly.md) and [paired and daytime comparisons](../reports/generated/spillover.md). Charts are generated under artifacts/charts.
+
+Compare day and total counts and both contribution conventions by assignment over all eight weeks. Separately describe day purchases by observed night buyer status alongside prelaunch activity. That split selects on subsequent purchasing. Only the assignment contrasts address a randomized offer. A half-treated market with common capacity may differ from a universal rollout. Long-run value remains unknown.
+
+## Reading the v1.1 evidence
+
+The offer increased night frequency but reduced night variable contribution. Neither conversion nor AOV shows a clear change after adjustment. Night fee revenue was zero across all treatment purchases versus INR 25 per control purchase. Both arms paid INR 15 during the day. Prelaunch active shares differed by about one percentage point, though standardized differences were small.
+
+The night order effect fell by 0.01756 purchases per user per week between the two windows. This is consistent with a fading effect. Eight weeks cannot establish its mechanism or permanence. The day-order interval spans both small decreases and increases. The observed positive daytime contribution difference does not fully offset lost night contribution. The estimated total difference is −INR 7.75 per assigned customer (95% interval −13.93 to −1.57), an exploratory estimate. Both the primary and full-cash conventions give a negative total contrast.

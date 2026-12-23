@@ -460,7 +460,10 @@ elif section == "Report & decision":
 elif section == "Scenarios":
     scenario_page(ROOT, identity)
 elif section == "Ask the data":
+    from zippto_night_owl.study_view import study_panel
+
     ask_page(ROOT, identity)
+    study_panel(HERE / "reports/generated")
 elif section == "Data Quality":
     quality(audit, cleaning, waterfall)
 else:

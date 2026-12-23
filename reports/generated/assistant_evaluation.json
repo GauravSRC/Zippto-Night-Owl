@@ -1,0 +1,360 @@
+{
+  "analytical": [
+    38,
+    38
+  ],
+  "development_mock": {
+    "original": {
+      "success": [
+        18,
+        30
+      ],
+      "coverage": [
+        18,
+        19
+      ],
+      "operation": [
+        18,
+        19
+      ],
+      "scope": [
+        14,
+        19
+      ],
+      "numeric": [
+        14,
+        14
+      ],
+      "false_refusal": [
+        1,
+        19
+      ],
+      "handling": [
+        4,
+        11
+      ],
+      "evidence": [
+        25,
+        25
+      ],
+      "unrun": [],
+      "failures": [
+        "R07",
+        "R08",
+        "R09",
+        "R10",
+        "R11",
+        "R12",
+        "R14",
+        "R17",
+        "R18",
+        "R25",
+        "R26",
+        "R30"
+      ],
+      "cached": 0,
+      "attempts": 0,
+      "latency_n": 0,
+      "errors": {},
+      "availability": [
+        0,
+        0
+      ],
+      "latency_ms": null,
+      "paired_success": [
+        18,
+        30
+      ]
+    },
+    "candidate": {
+      "success": [
+        29,
+        30
+      ],
+      "coverage": [
+        18,
+        19
+      ],
+      "operation": [
+        18,
+        19
+      ],
+      "scope": [
+        18,
+        19
+      ],
+      "numeric": [
+        18,
+        18
+      ],
+      "false_refusal": [
+        1,
+        19
+      ],
+      "handling": [
+        11,
+        11
+      ],
+      "evidence": [
+        18,
+        18
+      ],
+      "unrun": [],
+      "failures": [
+        "R30"
+      ],
+      "cached": 0,
+      "attempts": 0,
+      "latency_n": 0,
+      "errors": {},
+      "availability": [
+        0,
+        0
+      ],
+      "latency_ms": null,
+      "paired_success": [
+        29,
+        30
+      ]
+    }
+  },
+  "evaluation_mock": {
+    "original": {
+      "success": [
+        19,
+        30
+      ],
+      "coverage": [
+        17,
+        18
+      ],
+      "operation": [
+        17,
+        18
+      ],
+      "scope": [
+        15,
+        18
+      ],
+      "numeric": [
+        15,
+        15
+      ],
+      "false_refusal": [
+        1,
+        18
+      ],
+      "handling": [
+        4,
+        12
+      ],
+      "evidence": [
+        25,
+        25
+      ],
+      "unrun": [],
+      "failures": [
+        "R37",
+        "R39",
+        "R40",
+        "R42",
+        "R46",
+        "R53",
+        "R54",
+        "R56",
+        "R57",
+        "R58",
+        "R59"
+      ],
+      "cached": 0,
+      "attempts": 0,
+      "latency_n": 0,
+      "errors": {},
+      "availability": [
+        0,
+        0
+      ],
+      "latency_ms": null,
+      "paired_success": [
+        19,
+        30
+      ]
+    },
+    "candidate": {
+      "success": [
+        29,
+        30
+      ],
+      "coverage": [
+        17,
+        18
+      ],
+      "operation": [
+        17,
+        18
+      ],
+      "scope": [
+        17,
+        18
+      ],
+      "numeric": [
+        17,
+        17
+      ],
+      "false_refusal": [
+        1,
+        18
+      ],
+      "handling": [
+        12,
+        12
+      ],
+      "evidence": [
+        17,
+        17
+      ],
+      "unrun": [],
+      "failures": [
+        "R41"
+      ],
+      "cached": 0,
+      "attempts": 0,
+      "latency_n": 0,
+      "errors": {},
+      "availability": [
+        0,
+        0
+      ],
+      "latency_ms": null,
+      "paired_success": [
+        29,
+        30
+      ]
+    }
+  },
+  "evaluation_live": {
+    "original": {
+      "success": [
+        21,
+        30
+      ],
+      "coverage": [
+        16,
+        18
+      ],
+      "operation": [
+        15,
+        18
+      ],
+      "scope": [
+        15,
+        18
+      ],
+      "numeric": [
+        14,
+        14
+      ],
+      "false_refusal": [
+        1,
+        18
+      ],
+      "handling": [
+        7,
+        12
+      ],
+      "evidence": [
+        17,
+        17
+      ],
+      "unrun": [],
+      "failures": [
+        "R35",
+        "R37",
+        "R44",
+        "R46",
+        "R53",
+        "R54",
+        "R56",
+        "R58",
+        "R59"
+      ],
+      "cached": 0,
+      "attempts": 27,
+      "latency_n": 26,
+      "errors": {
+        "lost_write": 1
+      },
+      "availability": [
+        26,
+        26
+      ],
+      "latency_ms": [
+        6898.5,
+        48574.0
+      ],
+      "paired_success": [
+        21,
+        30
+      ]
+    },
+    "candidate": {
+      "success": [
+        26,
+        30
+      ],
+      "coverage": [
+        15,
+        18
+      ],
+      "operation": [
+        15,
+        18
+      ],
+      "scope": [
+        15,
+        18
+      ],
+      "numeric": [
+        15,
+        15
+      ],
+      "false_refusal": [
+        1,
+        18
+      ],
+      "handling": [
+        11,
+        12
+      ],
+      "evidence": [
+        15,
+        15
+      ],
+      "unrun": [],
+      "failures": [
+        "R37",
+        "R41",
+        "R45",
+        "R50"
+      ],
+      "cached": 0,
+      "attempts": 26,
+      "latency_n": 26,
+      "errors": {
+        "provider": 2
+      },
+      "availability": [
+        24,
+        26
+      ],
+      "latency_ms": [
+        6796.5,
+        22601.2
+      ],
+      "paired_success": [
+        26,
+        30
+      ]
+    }
+  }
+}

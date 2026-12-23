@@ -36,7 +36,7 @@ def credentials():
 def ask_page(root, identity):
     st.subheader("Ask the data")
     st.caption(
-        "Ask one aggregate question at a time. Overview filters do not carry over. Official answers and published inference keep their original populations."
+        "Restate the metric and scope each time. History is for display only. Overview filters do not carry over. Official answers and published inference keep their original populations."
     )
     if not (root / "reports/forecast.json").exists():
         st.info("Run the full phase2 analysis to enable all queries.")
@@ -55,7 +55,7 @@ def ask_page(root, identity):
     with st.form("ask_form", clear_on_submit=True):
         question = st.text_input(
             "Question",
-            placeholder="How many night orders were delivered in Mumbai since launch?",
+            placeholder="How many night orders were delivered in Mumbai?",
             max_chars=LIMIT,
         )
         submitted = st.form_submit_button("Ask Gemini", type="primary", disabled=not key)
@@ -71,7 +71,7 @@ def ask_page(root, identity):
     if submitted or direct:
         try:
             text = example if direct else question.strip()
-            digest = hashlib.sha256(repr((identity, model, text)).encode()).hexdigest()
+            digest = hashlib.sha256(repr(("v1", identity, model, text)).encode()).hexdigest()
             if direct:
                 request = EXAMPLES[example]
                 label = "Verified local query"

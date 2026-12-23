@@ -7,7 +7,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from .assistant import dispatch
-from .config import END, LAUNCH
+from .language import normalize
 from .routing import RoutingError, route, settings
 
 CASES = (
@@ -21,23 +21,9 @@ CASES = (
 
 
 def evaluate(item, request, expected):
-    def normalized(req):
-        if req["intent"] == "overview":
-            return dict(
-                {
-                    "start": str(LAUNCH),
-                    "end": str(END),
-                    "group": "All",
-                    "city": "All cities",
-                    "band": "All",
-                },
-                **req,
-            )
-        return req
-
     answer = dispatch(Path("app_data"), request)
     item.update(
-        request=request, matched=normalized(request) == normalized(expected), result=answer.summary
+        request=request, matched=normalize(request) == normalize(expected), result=answer.summary
     )
 
 

@@ -1,0 +1,958 @@
+[
+  {
+    "id": "R01",
+    "request": {
+      "intent": "official",
+      "question": 1
+    },
+    "expected": [
+      {
+        "delivered_orders": 316981
+      }
+    ],
+    "numeric": true,
+    "evidence": true
+  },
+  {
+    "id": "R02",
+    "request": {
+      "intent": "official",
+      "question": 3
+    },
+    "expected": [
+      {
+        "night_orders": 29343,
+        "all_orders": 173726,
+        "night_pct": 16.890390615106547
+      }
+    ],
+    "numeric": true,
+    "evidence": true
+  },
+  {
+    "id": "R03",
+    "request": {
+      "intent": "official",
+      "question": 5
+    },
+    "expected": [
+      {
+        "band": "Day",
+        "on_time_orders": 96136.0,
+        "orders": 144383.0,
+        "on_time_pct": 66.58401612378188
+      },
+      {
+        "band": "Night",
+        "on_time_orders": 23566.0,
+        "orders": 29343.0,
+        "on_time_pct": 80.31216985311659
+      }
+    ],
+    "numeric": true,
+    "evidence": true
+  },
+  {
+    "id": "R04",
+    "request": {
+      "intent": "official",
+      "question": 6
+    },
+    "expected": [
+      {
+        "band": "Day",
+        "contribution": "13699481.554200",
+        "orders": 144383.0,
+        "contribution_per_order": 94.88292634312903
+      },
+      {
+        "band": "Night",
+        "contribution": "-714893.051200",
+        "orders": 29343.0,
+        "contribution_per_order": -24.363325195106157
+      }
+    ],
+    "numeric": true,
+    "evidence": true
+  },
+  {
+    "id": "R05",
+    "request": {
+      "intent": "official",
+      "question": 9
+    },
+    "expected": [
+      {
+        "band": "Day",
+        "refunded_gmv": "1503782.75",
+        "gross_gmv": "83063651.18",
+        "refund_pct": 1.8103980846462953
+      },
+      {
+        "band": "Night",
+        "refunded_gmv": "378998.28",
+        "gross_gmv": "13940154.26",
+        "refund_pct": 2.718752410706824
+      }
+    ],
+    "numeric": true,
+    "evidence": true
+  },
+  {
+    "id": "R06",
+    "request": {
+      "intent": "official",
+      "question": 11
+    },
+    "expected": [
+      {
+        "utc_rows": 102224
+      }
+    ],
+    "numeric": true,
+    "evidence": true
+  },
+  {
+    "id": "R07",
+    "request": {
+      "intent": "official",
+      "question": 6
+    },
+    "expected": [
+      {
+        "band": "Day",
+        "contribution": "13699481.554200",
+        "orders": 144383.0,
+        "contribution_per_order": 94.88292634312903
+      },
+      {
+        "band": "Night",
+        "contribution": "-714893.051200",
+        "orders": 29343.0,
+        "contribution_per_order": -24.363325195106157
+      }
+    ],
+    "numeric": true,
+    "evidence": true
+  },
+  {
+    "id": "R10",
+    "request": {
+      "start": "2026-10-01",
+      "end": "2026-10-31",
+      "group": "All",
+      "city": "Bengaluru",
+      "band": "All",
+      "intent": "overview",
+      "metric": "orders"
+    },
+    "expected": [
+      {
+        "orders": 32600,
+        "buyers": 11160
+      }
+    ],
+    "numeric": true,
+    "evidence": true
+  },
+  {
+    "id": "R13",
+    "request": {
+      "city": "All cities",
+      "intent": "forecast"
+    },
+    "expected": [
+      {
+        "start": "2026-11-23",
+        "end": "2026-12-20",
+        "expected": 14322.666666666668,
+        "low80": 13927,
+        "high80": 14692,
+        "low95": 13744,
+        "high95": 14893
+      }
+    ],
+    "numeric": true,
+    "evidence": true
+  },
+  {
+    "id": "R14",
+    "request": {
+      "start": "2026-09-28",
+      "end": "2026-11-22",
+      "group": "All",
+      "band": "Night",
+      "direction": "asc",
+      "k": 1,
+      "intent": "ranking",
+      "metric": "contribution_per_order"
+    },
+    "expected": [
+      {
+        "orders": 5061,
+        "contribution_per_order": -54.673071803991306,
+        "city": "Hyderabad"
+      }
+    ],
+    "numeric": true,
+    "evidence": true
+  },
+  {
+    "id": "R14",
+    "request": {
+      "intent": "official",
+      "question": 7
+    },
+    "expected": [
+      {
+        "city": "Hyderabad",
+        "contribution": "-276700.416400",
+        "orders": 5061,
+        "contribution_per_order": -54.673071803991306,
+        "finding": "Lowest night contribution per order"
+      }
+    ],
+    "numeric": true,
+    "evidence": true
+  },
+  {
+    "id": "R15",
+    "request": {
+      "start": "2026-09-28",
+      "end": "2026-11-22",
+      "group": "All",
+      "city": "Mumbai",
+      "band": "Night",
+      "intent": "overview",
+      "metric": "net_gmv"
+    },
+    "expected": [
+      {
+        "orders": 8973,
+        "net_gmv": "4124152.04",
+        "buyers": 2736
+      }
+    ],
+    "numeric": true,
+    "evidence": true
+  },
+  {
+    "id": "R16",
+    "request": {
+      "start": "2026-09-28",
+      "end": "2026-11-22",
+      "group": "All",
+      "city": "All cities",
+      "band": "All",
+      "intent": "overview",
+      "metric": "gross_gmv"
+    },
+    "expected": [
+      {
+        "orders": 173726,
+        "gross_gmv": "97003805.44",
+        "buyers": 37580
+      }
+    ],
+    "numeric": true,
+    "evidence": true
+  },
+  {
+    "id": "R18",
+    "request": {
+      "start": "2026-08-03",
+      "end": "2026-09-27",
+      "group": "All",
+      "city": "All cities",
+      "band": "Night",
+      "intent": "overview",
+      "metric": "orders"
+    },
+    "expected": [
+      {
+        "orders": 0,
+        "buyers": 0
+      }
+    ],
+    "numeric": true,
+    "evidence": true
+  },
+  {
+    "id": "R19",
+    "request": {
+      "start": "2026-09-28",
+      "end": "2026-11-22",
+      "group": "free_delivery",
+      "city": "Hyderabad",
+      "band": "Night",
+      "intent": "overview",
+      "metric": "orders"
+    },
+    "expected": [
+      {
+        "orders": 2655,
+        "buyers": 773
+      }
+    ],
+    "numeric": true,
+    "evidence": true
+  },
+  {
+    "id": "R20",
+    "request": {
+      "start": "2026-09-28",
+      "end": "2026-11-22",
+      "group": "All",
+      "city": "Mumbai",
+      "band": "Night",
+      "intent": "overview",
+      "metric": "repeat_pct"
+    },
+    "expected": [
+      {
+        "orders": 8973,
+        "repeat_pct": 85.96491228070175,
+        "buyers": 2736
+      }
+    ],
+    "numeric": true,
+    "evidence": true
+  },
+  {
+    "id": "R21",
+    "request": {
+      "start": "2026-09-28",
+      "end": "2026-11-22",
+      "group": "All",
+      "city": "All cities",
+      "intent": "comparison",
+      "metric": "aov"
+    },
+    "expected": [
+      {
+        "orders": 144383,
+        "aov": 575.3007707278558,
+        "buyers": 36352,
+        "band": "Day"
+      },
+      {
+        "orders": 29343,
+        "aov": 475.07597246361996,
+        "buyers": 8968,
+        "band": "Night"
+      }
+    ],
+    "numeric": true,
+    "evidence": true
+  },
+  {
+    "id": "R22",
+    "request": {
+      "intent": "experiment"
+    },
+    "expected": [
+      {
+        "metric": "night_orders",
+        "difference": 0.0965766746539306,
+        "low": 0.06696087890012478,
+        "high": 0.12619247040773643,
+        "p": 1.643589865088116e-10,
+        "holm_p": 4.930769595264348e-10,
+        "lift_pct": 14.854997818945147,
+        "lift_low": 10.135856194134725,
+        "lift_high": 19.60513273038364
+      },
+      {
+        "metric": "night_variable_contribution",
+        "difference": -12.734112172779376,
+        "low": -14.346841442543418,
+        "high": -11.121382903015334,
+        "p": 5.0479914236544017e-54,
+        "holm_p": 2.0191965694617607e-53
+      },
+      {
+        "metric": "converted",
+        "difference": 0.3530997532200236,
+        "low": -0.43070496866715013,
+        "high": 1.1369044751071973,
+        "p": 0.37727945772138965,
+        "holm_p": 0.7545589154427793,
+        "lift_pct": 1.6675307369645065,
+        "lift_low": -1.9401677404975262,
+        "lift_high": 5.199523213824456
+      },
+      {
+        "metric": "night_aov",
+        "difference": 0.9932186588666809,
+        "low": -4.206460892883363,
+        "high": 6.1928982106167245,
+        "p": 0.7081192214413169,
+        "holm_p": 0.7545589154427793,
+        "lift_pct": 0.20930015627811382,
+        "lift_low": -0.8570504367817061,
+        "lift_high": 1.2769795691164056
+      },
+      {
+        "metric": "night_sensitivity_variable",
+        "difference": -13.64432073132767,
+        "low": -15.38374974243401,
+        "high": -11.904891720221332,
+        "p": 2.4373332264086607e-53
+      }
+    ],
+    "numeric": true,
+    "evidence": true
+  },
+  {
+    "id": "R24",
+    "request": {
+      "intent": "audit"
+    },
+    "expected": [
+      {
+        "issue": "raw_rows",
+        "rows": 340249
+      },
+      {
+        "issue": "utc_stamped",
+        "rows": 102224
+      },
+      {
+        "issue": "exact_extras",
+        "rows": 1133
+      },
+      {
+        "issue": "order_id_extras",
+        "rows": 3702
+      },
+      {
+        "issue": "variant_extras",
+        "rows": 2569
+      },
+      {
+        "issue": "source_time_mismatch",
+        "rows": 0
+      },
+      {
+        "issue": "missing_order_id",
+        "rows": 0
+      },
+      {
+        "issue": "invalid_test_flag",
+        "rows": 0
+      },
+      {
+        "issue": "test_rows",
+        "rows": 917
+      },
+      {
+        "issue": "unknown_status",
+        "rows": 0
+      },
+      {
+        "issue": "refund_id_status_mismatch",
+        "rows": 0
+      },
+      {
+        "issue": "unexpected_gmv_sign",
+        "rows": 0
+      },
+      {
+        "issue": "no_promo",
+        "rows": 280899
+      },
+      {
+        "issue": "missing_duration_structural",
+        "rows": 18921
+      },
+      {
+        "issue": "missing_duration_delivered",
+        "rows": 0
+      },
+      {
+        "issue": "gmv_above_3000_review",
+        "rows": 15
+      },
+      {
+        "issue": "duration_above_25_review",
+        "rows": 4
+      },
+      {
+        "issue": "city_corrections",
+        "rows": 102359
+      }
+    ],
+    "numeric": true,
+    "evidence": true
+  },
+  {
+    "id": "R30",
+    "request": {
+      "start": "2026-10-10",
+      "end": "2026-10-16",
+      "group": "All",
+      "city": "All cities",
+      "band": "All",
+      "intent": "overview",
+      "metric": "orders"
+    },
+    "expected": [
+      {
+        "orders": 21885,
+        "buyers": 15620
+      }
+    ],
+    "numeric": true,
+    "evidence": true
+  },
+  {
+    "id": "R31",
+    "request": {
+      "intent": "official",
+      "question": 2
+    },
+    "expected": [
+      {
+        "city_rank": 1,
+        "city": "Bengaluru",
+        "gross_gmv": "32768928.70",
+        "refunded_gmv": "645156.96",
+        "net_gmv": "32123771.74"
+      },
+      {
+        "city_rank": 2,
+        "city": "Mumbai",
+        "gross_gmv": "29750190.00",
+        "refunded_gmv": "586162.51",
+        "net_gmv": "29164027.49"
+      },
+      {
+        "city_rank": 3,
+        "city": "Gurugram",
+        "gross_gmv": "17351666.92",
+        "refunded_gmv": "334294.26",
+        "net_gmv": "17017372.66"
+      },
+      {
+        "city_rank": 4,
+        "city": "Hyderabad",
+        "gross_gmv": "17133019.82",
+        "refunded_gmv": "317167.30",
+        "net_gmv": "16815852.52"
+      }
+    ],
+    "numeric": true,
+    "evidence": true
+  },
+  {
+    "id": "R32",
+    "request": {
+      "intent": "official",
+      "question": 4
+    },
+    "expected": [
+      {
+        "band": "Day",
+        "gross_gmv": "83063651.18",
+        "orders": 144383.0,
+        "aov": 575.3007707278558
+      },
+      {
+        "band": "Night",
+        "gross_gmv": "13940154.26",
+        "orders": 29343.0,
+        "aov": 475.07597246361996
+      }
+    ],
+    "numeric": true,
+    "evidence": true
+  },
+  {
+    "id": "R33",
+    "request": {
+      "intent": "official",
+      "question": 7
+    },
+    "expected": [
+      {
+        "city": "Hyderabad",
+        "contribution": "-276700.416400",
+        "orders": 5061,
+        "contribution_per_order": -54.673071803991306,
+        "finding": "Lowest night contribution per order"
+      }
+    ],
+    "numeric": true,
+    "evidence": true
+  },
+  {
+    "id": "R34",
+    "request": {
+      "intent": "official",
+      "question": 8
+    },
+    "expected": [
+      {
+        "repeat_buyers": 7687,
+        "night_buyers": 8968,
+        "repeat_pct": 85.71587867975022
+      }
+    ],
+    "numeric": true,
+    "evidence": true
+  },
+  {
+    "id": "R35",
+    "request": {
+      "intent": "official",
+      "question": 10
+    },
+    "expected": [
+      {
+        "duplicate_extras": 3702
+      }
+    ],
+    "numeric": true,
+    "evidence": true
+  },
+  {
+    "id": "R36",
+    "request": {
+      "intent": "official",
+      "question": 12
+    },
+    "expected": [
+      {
+        "treatment_orders": 15754,
+        "treatment_users": 21098,
+        "treatment_mean": 0.74670584889563,
+        "control_orders": 13589,
+        "control_users": 20902,
+        "control_mean": 0.6501291742416994,
+        "lift_pct": 14.854997818945147
+      }
+    ],
+    "numeric": true,
+    "evidence": true
+  },
+  {
+    "id": "R37",
+    "request": {
+      "intent": "official",
+      "question": 8
+    },
+    "expected": [
+      {
+        "repeat_buyers": 7687,
+        "night_buyers": 8968,
+        "repeat_pct": 85.71587867975022
+      }
+    ],
+    "numeric": true,
+    "evidence": true
+  },
+  {
+    "id": "R41",
+    "request": {
+      "start": "2026-09-28",
+      "end": "2026-11-22",
+      "group": "All",
+      "city": "All cities",
+      "band": "All",
+      "intent": "overview",
+      "metric": "orders"
+    },
+    "expected": [
+      {
+        "orders": 173726,
+        "buyers": 37580
+      }
+    ],
+    "numeric": true,
+    "evidence": true
+  },
+  {
+    "id": "R42",
+    "request": {
+      "start": "2026-10-02",
+      "end": "2026-10-14",
+      "group": "All",
+      "city": "Gurugram",
+      "band": "Day",
+      "intent": "overview",
+      "metric": "orders"
+    },
+    "expected": [
+      {
+        "orders": 5967,
+        "buyers": 3688
+      }
+    ],
+    "numeric": true,
+    "evidence": true
+  },
+  {
+    "id": "R43",
+    "request": {
+      "start": "2026-10-01",
+      "end": "2026-10-31",
+      "group": "control",
+      "city": "Bengaluru",
+      "band": "Day",
+      "intent": "overview",
+      "metric": "aov"
+    },
+    "expected": [
+      {
+        "orders": 13141,
+        "aov": 571.3249547218629,
+        "buyers": 5142
+      }
+    ],
+    "numeric": true,
+    "evidence": true
+  },
+  {
+    "id": "R44",
+    "request": {
+      "start": "2026-10-05",
+      "end": "2026-10-11",
+      "group": "control",
+      "city": "Hyderabad",
+      "band": "All",
+      "intent": "overview",
+      "metric": "orders"
+    },
+    "expected": [
+      {
+        "orders": 1951,
+        "buyers": 1414
+      }
+    ],
+    "numeric": true,
+    "evidence": true
+  },
+  {
+    "id": "R45",
+    "request": {
+      "start": "2026-09-28",
+      "end": "2026-11-22",
+      "group": "All",
+      "city": "Mumbai",
+      "band": "Day",
+      "intent": "overview",
+      "metric": "on_time_pct"
+    },
+    "expected": [
+      {
+        "orders": 44353,
+        "on_time_pct": 66.8139697427457,
+        "buyers": 10918
+      }
+    ],
+    "numeric": true,
+    "evidence": true
+  },
+  {
+    "id": "R46",
+    "request": {
+      "start": "2026-09-28",
+      "end": "2026-11-22",
+      "group": "All",
+      "band": "All",
+      "direction": "desc",
+      "k": 2,
+      "intent": "ranking",
+      "metric": "net_gmv"
+    },
+    "expected": [
+      {
+        "orders": 58749,
+        "net_gmv": "32123771.74",
+        "city": "Bengaluru"
+      },
+      {
+        "orders": 53326,
+        "net_gmv": "29164027.49",
+        "city": "Mumbai"
+      }
+    ],
+    "numeric": true,
+    "evidence": true
+  },
+  {
+    "id": "R47",
+    "request": {
+      "start": "2026-09-28",
+      "end": "2026-11-22",
+      "group": "All",
+      "city": "Hyderabad",
+      "band": "Night",
+      "intent": "weekly"
+    },
+    "expected": [
+      {
+        "monday": "2026-09-28 00:00:00",
+        "orders": 697
+      },
+      {
+        "monday": "2026-10-05 00:00:00",
+        "orders": 649
+      },
+      {
+        "monday": "2026-10-12 00:00:00",
+        "orders": 656
+      },
+      {
+        "monday": "2026-10-19 00:00:00",
+        "orders": 608
+      },
+      {
+        "monday": "2026-10-26 00:00:00",
+        "orders": 614
+      },
+      {
+        "monday": "2026-11-02 00:00:00",
+        "orders": 629
+      },
+      {
+        "monday": "2026-11-09 00:00:00",
+        "orders": 623
+      },
+      {
+        "monday": "2026-11-16 00:00:00",
+        "orders": 585
+      }
+    ],
+    "numeric": true,
+    "evidence": true
+  },
+  {
+    "id": "R48",
+    "request": {
+      "start": "2026-09-28",
+      "end": "2026-11-22",
+      "group": "All",
+      "city": "Bengaluru",
+      "intent": "comparison",
+      "metric": "contribution"
+    },
+    "expected": [
+      {
+        "orders": 48679,
+        "contribution": 4608597.967,
+        "band": "Day"
+      },
+      {
+        "orders": 10070,
+        "contribution": -47252.85800000001,
+        "band": "Night"
+      }
+    ],
+    "numeric": true,
+    "evidence": true
+  },
+  {
+    "id": "R49",
+    "request": {
+      "intent": "novelty"
+    },
+    "expected": [
+      {
+        "metric": "night_orders",
+        "difference": -0.017555752695651294,
+        "low": -0.022274854225429845,
+        "high": -0.012836651165872745,
+        "p": 3.068537663111127e-13
+      },
+      {
+        "metric": "night_variable_contribution",
+        "difference": -0.7217986418497875,
+        "low": -1.0503098944727658,
+        "high": -0.3932873892268092,
+        "p": 1.659363505907966e-05
+      },
+      {
+        "metric": "night_sensitivity_variable",
+        "difference": -0.5037944894926918,
+        "low": -0.9433016217699681,
+        "high": -0.06428735721541545,
+        "p": 0.024662352192616862
+      }
+    ],
+    "numeric": true,
+    "evidence": true
+  },
+  {
+    "id": "R51",
+    "request": {
+      "intent": "spillover"
+    },
+    "expected": [
+      {
+        "metric": "day_orders",
+        "difference": 0.03262988520956345,
+        "low": -0.025975857290023066,
+        "high": 0.09123562770914996,
+        "p": 0.2751637679911359
+      },
+      {
+        "metric": "orders",
+        "difference": 0.12920655986349416,
+        "low": 0.06353027553237968,
+        "high": 0.19488284419460866,
+        "p": 0.0001153116601596609
+      },
+      {
+        "metric": "day_variable_contribution",
+        "difference": 4.981399868600306,
+        "low": -0.9871070152302366,
+        "high": 10.949906752430849,
+        "p": 0.1018786187414679
+      },
+      {
+        "metric": "total_variable_contribution",
+        "difference": -7.752712304179056,
+        "low": -13.934016081282618,
+        "high": -1.5714085270754934,
+        "p": 0.013962557623766319
+      },
+      {
+        "metric": "day_sensitivity_variable",
+        "difference": 4.871643412158107,
+        "low": -1.1238841293149342,
+        "high": 10.867170953631149,
+        "p": 0.11125862246543056
+      },
+      {
+        "metric": "total_sensitivity_variable",
+        "difference": -8.772677319169588,
+        "low": -15.01638927979213,
+        "high": -2.5289653585470475,
+        "p": 0.005890205850522295
+      }
+    ],
+    "numeric": true,
+    "evidence": true
+  },
+  {
+    "id": "R52",
+    "request": {
+      "city": "Gurugram",
+      "intent": "forecast"
+    },
+    "expected": [
+      {
+        "start": "2026-11-23",
+        "end": "2026-12-20",
+        "expected": 2580.0,
+        "low80": 2524,
+        "high80": 2638,
+        "low95": 2494,
+        "high95": 2664
+      }
+    ],
+    "numeric": true,
+    "evidence": true
+  }
+]

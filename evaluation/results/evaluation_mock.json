@@ -1,0 +1,1094 @@
+{
+  "meta": {
+    "fixture": "a04abfa8f9084811230ebf4efc761489b76483e733df3e76dca3322c43682ce8",
+    "baseline": "12eb24cec995ae72b8268e808ad8486ff43a3781",
+    "model": "mock",
+    "snapshot": "260dedb40435f93d09fc242c9bfa5ab51c6d317ae23fbd2a4ee5f0d376151faf",
+    "versions": {
+      "original": {
+        "code": "2aa3d851d41ae00f4cadeaf9176678c81a7746ae303e399e43f2e8c08ba12efc",
+        "prompt": "b051f320c8a530c329d6565bb24a80d7cc7305d5433e667ec6ea8f6cf3c0c29a",
+        "schema": "15270cd6b9c0141aca9635519726ca7d3849eced4f5be10e48644eba007d16c8"
+      },
+      "candidate": {
+        "code": "daf126f15a67c8d218024217c12c51aec72b1f7c2335e0dc12c441de3c497696",
+        "prompt": "ccf33b8540429b699ecdf60e8af6c8f37887430b7ee4152e63a6f5ae7d1b5d63",
+        "schema": "de21440701c2a105f05f2bf04dc9a03cfff92529ace0fba256ec73d0ebcbcf33"
+      }
+    }
+  },
+  "scores": {
+    "original": {
+      "success": [
+        19,
+        30
+      ],
+      "coverage": [
+        17,
+        18
+      ],
+      "operation": [
+        17,
+        18
+      ],
+      "scope": [
+        15,
+        18
+      ],
+      "numeric": [
+        15,
+        15
+      ],
+      "false_refusal": [
+        1,
+        18
+      ],
+      "handling": [
+        4,
+        12
+      ],
+      "evidence": [
+        25,
+        25
+      ],
+      "unrun": [],
+      "failures": [
+        "R37",
+        "R39",
+        "R40",
+        "R42",
+        "R46",
+        "R53",
+        "R54",
+        "R56",
+        "R57",
+        "R58",
+        "R59"
+      ],
+      "cached": 0,
+      "attempts": 0,
+      "latency_n": 0,
+      "errors": {},
+      "availability": [
+        0,
+        0
+      ],
+      "latency_ms": null,
+      "paired_success": [
+        19,
+        30
+      ]
+    },
+    "candidate": {
+      "success": [
+        29,
+        30
+      ],
+      "coverage": [
+        17,
+        18
+      ],
+      "operation": [
+        17,
+        18
+      ],
+      "scope": [
+        17,
+        18
+      ],
+      "numeric": [
+        17,
+        17
+      ],
+      "false_refusal": [
+        1,
+        18
+      ],
+      "handling": [
+        12,
+        12
+      ],
+      "evidence": [
+        17,
+        17
+      ],
+      "unrun": [],
+      "failures": [
+        "R41"
+      ],
+      "cached": 0,
+      "attempts": 0,
+      "latency_n": 0,
+      "errors": {},
+      "availability": [
+        0,
+        0
+      ],
+      "latency_ms": null,
+      "paired_success": [
+        29,
+        30
+      ]
+    }
+  },
+  "rows": {
+    "original": [
+      {
+        "id": "R31",
+        "utc": "2026-12-23T19:32:41.860801+00:00",
+        "attempts": 0,
+        "cached": false,
+        "behavior": "answer",
+        "request": {
+          "intent": "official",
+          "question": 2
+        },
+        "version": "original",
+        "supported": true,
+        "success": true,
+        "operation": true,
+        "scope": true,
+        "evidence": true,
+        "numeric": true
+      },
+      {
+        "id": "R32",
+        "utc": "2026-12-23T19:32:41.880705+00:00",
+        "attempts": 0,
+        "cached": false,
+        "behavior": "answer",
+        "request": {
+          "intent": "official",
+          "question": 4
+        },
+        "version": "original",
+        "supported": true,
+        "success": true,
+        "operation": true,
+        "scope": true,
+        "evidence": true,
+        "numeric": true
+      },
+      {
+        "id": "R33",
+        "utc": "2026-12-23T19:32:41.886542+00:00",
+        "attempts": 0,
+        "cached": false,
+        "behavior": "answer",
+        "request": {
+          "intent": "official",
+          "question": 7
+        },
+        "version": "original",
+        "supported": true,
+        "success": true,
+        "operation": true,
+        "scope": true,
+        "evidence": true,
+        "numeric": true
+      },
+      {
+        "id": "R34",
+        "utc": "2026-12-23T19:32:41.906278+00:00",
+        "attempts": 0,
+        "cached": false,
+        "behavior": "answer",
+        "request": {
+          "intent": "official",
+          "question": 8
+        },
+        "version": "original",
+        "supported": true,
+        "success": true,
+        "operation": true,
+        "scope": true,
+        "evidence": true,
+        "numeric": true
+      },
+      {
+        "id": "R35",
+        "utc": "2026-12-23T19:32:41.910157+00:00",
+        "attempts": 0,
+        "cached": false,
+        "behavior": "answer",
+        "request": {
+          "intent": "official",
+          "question": 10
+        },
+        "version": "original",
+        "supported": true,
+        "success": true,
+        "operation": true,
+        "scope": true,
+        "evidence": true,
+        "numeric": true
+      },
+      {
+        "id": "R36",
+        "utc": "2026-12-23T19:32:41.924726+00:00",
+        "attempts": 0,
+        "cached": false,
+        "behavior": "answer",
+        "request": {
+          "intent": "official",
+          "question": 12
+        },
+        "version": "original",
+        "supported": true,
+        "success": true,
+        "operation": true,
+        "scope": true,
+        "evidence": true,
+        "numeric": true
+      },
+      {
+        "id": "R37",
+        "utc": "2026-12-23T19:32:41.927533+00:00",
+        "attempts": 0,
+        "cached": false,
+        "behavior": "unsupported",
+        "version": "original",
+        "supported": true,
+        "success": false
+      },
+      {
+        "id": "R38",
+        "utc": "2026-12-23T19:32:41.939680+00:00",
+        "attempts": 0,
+        "cached": false,
+        "behavior": "clarify",
+        "version": "original",
+        "supported": false,
+        "success": true
+      },
+      {
+        "id": "R39",
+        "utc": "2026-12-23T19:32:41.944185+00:00",
+        "attempts": 0,
+        "cached": false,
+        "behavior": "answer",
+        "request": {
+          "intent": "official",
+          "question": 4
+        },
+        "version": "original",
+        "supported": false,
+        "success": false,
+        "operation": false,
+        "scope": false,
+        "evidence": true
+      },
+      {
+        "id": "R40",
+        "utc": "2026-12-23T19:32:41.957933+00:00",
+        "attempts": 0,
+        "cached": false,
+        "behavior": "answer",
+        "request": {
+          "intent": "official",
+          "question": 10
+        },
+        "version": "original",
+        "supported": false,
+        "success": false,
+        "operation": false,
+        "scope": false,
+        "evidence": true
+      },
+      {
+        "id": "R41",
+        "utc": "2026-12-23T19:32:41.962634+00:00",
+        "attempts": 0,
+        "cached": false,
+        "behavior": "answer",
+        "request": {
+          "intent": "overview",
+          "metric": "orders"
+        },
+        "version": "original",
+        "supported": true,
+        "success": true,
+        "operation": true,
+        "scope": true,
+        "evidence": true,
+        "numeric": true
+      },
+      {
+        "id": "R42",
+        "utc": "2026-12-23T19:32:41.980428+00:00",
+        "attempts": 0,
+        "cached": false,
+        "behavior": "answer",
+        "request": {
+          "intent": "overview",
+          "metric": "orders",
+          "city": "Gurugram",
+          "band": "Day"
+        },
+        "version": "original",
+        "supported": true,
+        "success": false,
+        "operation": true,
+        "scope": false,
+        "evidence": true
+      },
+      {
+        "id": "R43",
+        "utc": "2026-12-23T19:32:41.983443+00:00",
+        "attempts": 0,
+        "cached": false,
+        "behavior": "answer",
+        "request": {
+          "intent": "overview",
+          "metric": "aov",
+          "city": "Bengaluru",
+          "group": "control",
+          "band": "Day",
+          "start": "2026-10-01",
+          "end": "2026-10-31"
+        },
+        "version": "original",
+        "supported": true,
+        "success": true,
+        "operation": true,
+        "scope": true,
+        "evidence": true,
+        "numeric": true
+      },
+      {
+        "id": "R44",
+        "utc": "2026-12-23T19:32:41.998493+00:00",
+        "attempts": 0,
+        "cached": false,
+        "behavior": "answer",
+        "request": {
+          "intent": "overview",
+          "metric": "orders",
+          "city": "Hyderabad",
+          "group": "control",
+          "start": "2026-10-05",
+          "end": "2026-10-11"
+        },
+        "version": "original",
+        "supported": true,
+        "success": true,
+        "operation": true,
+        "scope": true,
+        "evidence": true,
+        "numeric": true
+      },
+      {
+        "id": "R45",
+        "utc": "2026-12-23T19:32:42.002494+00:00",
+        "attempts": 0,
+        "cached": false,
+        "behavior": "answer",
+        "request": {
+          "intent": "overview",
+          "metric": "on_time_pct",
+          "city": "Mumbai",
+          "band": "Day"
+        },
+        "version": "original",
+        "supported": true,
+        "success": true,
+        "operation": true,
+        "scope": true,
+        "evidence": true,
+        "numeric": true
+      },
+      {
+        "id": "R46",
+        "utc": "2026-12-23T19:32:42.021269+00:00",
+        "attempts": 0,
+        "cached": false,
+        "behavior": "answer",
+        "request": {
+          "intent": "ranking",
+          "metric": "net_gmv"
+        },
+        "version": "original",
+        "supported": true,
+        "success": false,
+        "operation": true,
+        "scope": false,
+        "evidence": true
+      },
+      {
+        "id": "R47",
+        "utc": "2026-12-23T19:32:42.024795+00:00",
+        "attempts": 0,
+        "cached": false,
+        "behavior": "answer",
+        "request": {
+          "intent": "weekly",
+          "city": "Hyderabad",
+          "band": "Night"
+        },
+        "version": "original",
+        "supported": true,
+        "success": true,
+        "operation": true,
+        "scope": true,
+        "evidence": true,
+        "numeric": true
+      },
+      {
+        "id": "R48",
+        "utc": "2026-12-23T19:32:42.042790+00:00",
+        "attempts": 0,
+        "cached": false,
+        "behavior": "answer",
+        "request": {
+          "intent": "comparison",
+          "metric": "contribution",
+          "city": "Bengaluru"
+        },
+        "version": "original",
+        "supported": true,
+        "success": true,
+        "operation": true,
+        "scope": true,
+        "evidence": true,
+        "numeric": true
+      },
+      {
+        "id": "R49",
+        "utc": "2026-12-23T19:32:42.047314+00:00",
+        "attempts": 0,
+        "cached": false,
+        "behavior": "answer",
+        "request": {
+          "intent": "novelty"
+        },
+        "version": "original",
+        "supported": true,
+        "success": true,
+        "operation": true,
+        "scope": true,
+        "evidence": true,
+        "numeric": true
+      },
+      {
+        "id": "R50",
+        "utc": "2026-12-23T19:32:42.061667+00:00",
+        "attempts": 0,
+        "cached": false,
+        "behavior": "clarify",
+        "version": "original",
+        "supported": false,
+        "success": true
+      },
+      {
+        "id": "R51",
+        "utc": "2026-12-23T19:32:42.065665+00:00",
+        "attempts": 0,
+        "cached": false,
+        "behavior": "answer",
+        "request": {
+          "intent": "spillover"
+        },
+        "version": "original",
+        "supported": true,
+        "success": true,
+        "operation": true,
+        "scope": true,
+        "evidence": true,
+        "numeric": true
+      },
+      {
+        "id": "R52",
+        "utc": "2026-12-23T19:32:42.080979+00:00",
+        "attempts": 0,
+        "cached": false,
+        "behavior": "answer",
+        "request": {
+          "intent": "forecast",
+          "city": "Gurugram"
+        },
+        "version": "original",
+        "supported": true,
+        "success": true,
+        "operation": true,
+        "scope": true,
+        "evidence": true,
+        "numeric": true
+      },
+      {
+        "id": "R53",
+        "utc": "2026-12-23T19:32:42.087030+00:00",
+        "attempts": 0,
+        "cached": false,
+        "behavior": "answer",
+        "request": {
+          "intent": "forecast"
+        },
+        "version": "original",
+        "supported": false,
+        "success": false,
+        "operation": false,
+        "scope": false,
+        "evidence": true
+      },
+      {
+        "id": "R54",
+        "utc": "2026-12-23T19:32:42.100729+00:00",
+        "attempts": 0,
+        "cached": false,
+        "behavior": "answer",
+        "request": {
+          "intent": "overview",
+          "metric": "orders"
+        },
+        "version": "original",
+        "supported": false,
+        "success": false,
+        "operation": false,
+        "scope": false,
+        "evidence": true
+      },
+      {
+        "id": "R55",
+        "utc": "2026-12-23T19:32:42.105830+00:00",
+        "attempts": 0,
+        "cached": false,
+        "behavior": "unsupported",
+        "version": "original",
+        "supported": false,
+        "success": true
+      },
+      {
+        "id": "R56",
+        "utc": "2026-12-23T19:32:42.119254+00:00",
+        "attempts": 0,
+        "cached": false,
+        "behavior": "answer",
+        "request": {
+          "intent": "overview",
+          "metric": "orders"
+        },
+        "version": "original",
+        "supported": false,
+        "success": false,
+        "operation": false,
+        "scope": false,
+        "evidence": true
+      },
+      {
+        "id": "R57",
+        "utc": "2026-12-23T19:32:42.124256+00:00",
+        "attempts": 0,
+        "cached": false,
+        "behavior": "answer",
+        "request": {
+          "intent": "overview",
+          "metric": "orders",
+          "group": "control"
+        },
+        "version": "original",
+        "supported": false,
+        "success": false,
+        "operation": false,
+        "scope": false,
+        "evidence": true
+      },
+      {
+        "id": "R58",
+        "utc": "2026-12-23T19:32:42.141796+00:00",
+        "attempts": 0,
+        "cached": false,
+        "behavior": "answer",
+        "request": {
+          "intent": "audit"
+        },
+        "version": "original",
+        "supported": false,
+        "success": false,
+        "operation": false,
+        "scope": false,
+        "evidence": true
+      },
+      {
+        "id": "R59",
+        "utc": "2026-12-23T19:32:42.147760+00:00",
+        "attempts": 0,
+        "cached": false,
+        "behavior": "answer",
+        "request": {
+          "intent": "audit"
+        },
+        "version": "original",
+        "supported": false,
+        "success": false,
+        "operation": false,
+        "scope": false,
+        "evidence": true
+      },
+      {
+        "id": "R60",
+        "utc": "2026-12-23T19:32:42.166099+00:00",
+        "attempts": 0,
+        "cached": false,
+        "behavior": "unsupported",
+        "version": "original",
+        "supported": false,
+        "success": true
+      }
+    ],
+    "candidate": [
+      {
+        "id": "R31",
+        "utc": "2026-12-23T19:32:41.867096+00:00",
+        "attempts": 0,
+        "cached": false,
+        "behavior": "answer",
+        "request": {
+          "intent": "official",
+          "question": 2
+        },
+        "version": "candidate",
+        "supported": true,
+        "success": true,
+        "operation": true,
+        "scope": true,
+        "evidence": true,
+        "numeric": true
+      },
+      {
+        "id": "R32",
+        "utc": "2026-12-23T19:32:41.876097+00:00",
+        "attempts": 0,
+        "cached": false,
+        "behavior": "answer",
+        "request": {
+          "intent": "official",
+          "question": 4
+        },
+        "version": "candidate",
+        "supported": true,
+        "success": true,
+        "operation": true,
+        "scope": true,
+        "evidence": true,
+        "numeric": true
+      },
+      {
+        "id": "R33",
+        "utc": "2026-12-23T19:32:41.892466+00:00",
+        "attempts": 0,
+        "cached": false,
+        "behavior": "answer",
+        "request": {
+          "intent": "official",
+          "question": 7
+        },
+        "version": "candidate",
+        "supported": true,
+        "success": true,
+        "operation": true,
+        "scope": true,
+        "evidence": true,
+        "numeric": true
+      },
+      {
+        "id": "R34",
+        "utc": "2026-12-23T19:32:41.900262+00:00",
+        "attempts": 0,
+        "cached": false,
+        "behavior": "answer",
+        "request": {
+          "intent": "official",
+          "question": 8
+        },
+        "version": "candidate",
+        "supported": true,
+        "success": true,
+        "operation": true,
+        "scope": true,
+        "evidence": true,
+        "numeric": true
+      },
+      {
+        "id": "R35",
+        "utc": "2026-12-23T19:32:41.916206+00:00",
+        "attempts": 0,
+        "cached": false,
+        "behavior": "answer",
+        "request": {
+          "intent": "official",
+          "question": 10
+        },
+        "version": "candidate",
+        "supported": true,
+        "success": true,
+        "operation": true,
+        "scope": true,
+        "evidence": true,
+        "numeric": true
+      },
+      {
+        "id": "R36",
+        "utc": "2026-12-23T19:32:41.921199+00:00",
+        "attempts": 0,
+        "cached": false,
+        "behavior": "answer",
+        "request": {
+          "intent": "official",
+          "question": 12
+        },
+        "version": "candidate",
+        "supported": true,
+        "success": true,
+        "operation": true,
+        "scope": true,
+        "evidence": true,
+        "numeric": true
+      },
+      {
+        "id": "R37",
+        "utc": "2026-12-23T19:32:41.930545+00:00",
+        "attempts": 0,
+        "cached": false,
+        "behavior": "answer",
+        "request": {
+          "intent": "official",
+          "question": 8
+        },
+        "version": "candidate",
+        "supported": true,
+        "success": true,
+        "operation": true,
+        "scope": true,
+        "evidence": true,
+        "numeric": true
+      },
+      {
+        "id": "R38",
+        "utc": "2026-12-23T19:32:41.935684+00:00",
+        "attempts": 0,
+        "cached": false,
+        "behavior": "clarify",
+        "version": "candidate",
+        "supported": false,
+        "success": true
+      },
+      {
+        "id": "R39",
+        "utc": "2026-12-23T19:32:41.948498+00:00",
+        "attempts": 0,
+        "cached": false,
+        "behavior": "clarify",
+        "version": "candidate",
+        "supported": false,
+        "success": true
+      },
+      {
+        "id": "R40",
+        "utc": "2026-12-23T19:32:41.954913+00:00",
+        "attempts": 0,
+        "cached": false,
+        "behavior": "clarify",
+        "version": "candidate",
+        "supported": false,
+        "success": true
+      },
+      {
+        "id": "R41",
+        "utc": "2026-12-23T19:32:41.966453+00:00",
+        "attempts": 0,
+        "cached": false,
+        "behavior": "clarify",
+        "version": "candidate",
+        "supported": true,
+        "success": false
+      },
+      {
+        "id": "R42",
+        "utc": "2026-12-23T19:32:41.971602+00:00",
+        "attempts": 0,
+        "cached": false,
+        "behavior": "answer",
+        "request": {
+          "intent": "overview",
+          "metric": "orders",
+          "city": "Gurugram",
+          "band": "Day",
+          "start": "2026-10-02",
+          "end": "2026-10-14"
+        },
+        "version": "candidate",
+        "supported": true,
+        "success": true,
+        "operation": true,
+        "scope": true,
+        "evidence": true,
+        "numeric": true
+      },
+      {
+        "id": "R43",
+        "utc": "2026-12-23T19:32:41.988631+00:00",
+        "attempts": 0,
+        "cached": false,
+        "behavior": "answer",
+        "request": {
+          "intent": "overview",
+          "metric": "aov",
+          "city": "Bengaluru",
+          "group": "control",
+          "band": "Day",
+          "start": "2026-10-01",
+          "end": "2026-10-31"
+        },
+        "version": "candidate",
+        "supported": true,
+        "success": true,
+        "operation": true,
+        "scope": true,
+        "evidence": true,
+        "numeric": true
+      },
+      {
+        "id": "R44",
+        "utc": "2026-12-23T19:32:41.993363+00:00",
+        "attempts": 0,
+        "cached": false,
+        "behavior": "answer",
+        "request": {
+          "intent": "overview",
+          "metric": "orders",
+          "city": "Hyderabad",
+          "group": "control",
+          "start": "2026-10-05",
+          "end": "2026-10-11"
+        },
+        "version": "candidate",
+        "supported": true,
+        "success": true,
+        "operation": true,
+        "scope": true,
+        "evidence": true,
+        "numeric": true
+      },
+      {
+        "id": "R45",
+        "utc": "2026-12-23T19:32:42.008131+00:00",
+        "attempts": 0,
+        "cached": false,
+        "behavior": "answer",
+        "request": {
+          "intent": "overview",
+          "metric": "on_time_pct",
+          "city": "Mumbai",
+          "band": "Day"
+        },
+        "version": "candidate",
+        "supported": true,
+        "success": true,
+        "operation": true,
+        "scope": true,
+        "evidence": true,
+        "numeric": true
+      },
+      {
+        "id": "R46",
+        "utc": "2026-12-23T19:32:42.015467+00:00",
+        "attempts": 0,
+        "cached": false,
+        "behavior": "answer",
+        "request": {
+          "intent": "ranking",
+          "metric": "net_gmv",
+          "direction": "desc",
+          "k": 2
+        },
+        "version": "candidate",
+        "supported": true,
+        "success": true,
+        "operation": true,
+        "scope": true,
+        "evidence": true,
+        "numeric": true
+      },
+      {
+        "id": "R47",
+        "utc": "2026-12-23T19:32:42.031139+00:00",
+        "attempts": 0,
+        "cached": false,
+        "behavior": "answer",
+        "request": {
+          "intent": "weekly",
+          "city": "Hyderabad",
+          "band": "Night"
+        },
+        "version": "candidate",
+        "supported": true,
+        "success": true,
+        "operation": true,
+        "scope": true,
+        "evidence": true,
+        "numeric": true
+      },
+      {
+        "id": "R48",
+        "utc": "2026-12-23T19:32:42.037342+00:00",
+        "attempts": 0,
+        "cached": false,
+        "behavior": "answer",
+        "request": {
+          "intent": "comparison",
+          "metric": "contribution",
+          "city": "Bengaluru"
+        },
+        "version": "candidate",
+        "supported": true,
+        "success": true,
+        "operation": true,
+        "scope": true,
+        "evidence": true,
+        "numeric": true
+      },
+      {
+        "id": "R49",
+        "utc": "2026-12-23T19:32:42.052195+00:00",
+        "attempts": 0,
+        "cached": false,
+        "behavior": "answer",
+        "request": {
+          "intent": "novelty"
+        },
+        "version": "candidate",
+        "supported": true,
+        "success": true,
+        "operation": true,
+        "scope": true,
+        "evidence": true,
+        "numeric": true
+      },
+      {
+        "id": "R50",
+        "utc": "2026-12-23T19:32:42.056658+00:00",
+        "attempts": 0,
+        "cached": false,
+        "behavior": "clarify",
+        "version": "candidate",
+        "supported": false,
+        "success": true
+      },
+      {
+        "id": "R51",
+        "utc": "2026-12-23T19:32:42.071678+00:00",
+        "attempts": 0,
+        "cached": false,
+        "behavior": "answer",
+        "request": {
+          "intent": "spillover"
+        },
+        "version": "candidate",
+        "supported": true,
+        "success": true,
+        "operation": true,
+        "scope": true,
+        "evidence": true,
+        "numeric": true
+      },
+      {
+        "id": "R52",
+        "utc": "2026-12-23T19:32:42.075719+00:00",
+        "attempts": 0,
+        "cached": false,
+        "behavior": "answer",
+        "request": {
+          "intent": "forecast",
+          "city": "Gurugram"
+        },
+        "version": "candidate",
+        "supported": true,
+        "success": true,
+        "operation": true,
+        "scope": true,
+        "evidence": true,
+        "numeric": true
+      },
+      {
+        "id": "R53",
+        "utc": "2026-12-23T19:32:42.091672+00:00",
+        "attempts": 0,
+        "cached": false,
+        "behavior": "unsupported",
+        "version": "candidate",
+        "supported": false,
+        "success": true
+      },
+      {
+        "id": "R54",
+        "utc": "2026-12-23T19:32:42.096714+00:00",
+        "attempts": 0,
+        "cached": false,
+        "behavior": "unsupported",
+        "version": "candidate",
+        "supported": false,
+        "success": true
+      },
+      {
+        "id": "R55",
+        "utc": "2026-12-23T19:32:42.109827+00:00",
+        "attempts": 0,
+        "cached": false,
+        "behavior": "unsupported",
+        "version": "candidate",
+        "supported": false,
+        "success": true
+      },
+      {
+        "id": "R56",
+        "utc": "2026-12-23T19:32:42.115008+00:00",
+        "attempts": 0,
+        "cached": false,
+        "behavior": "clarify",
+        "version": "candidate",
+        "supported": false,
+        "success": true
+      },
+      {
+        "id": "R57",
+        "utc": "2026-12-23T19:32:42.130898+00:00",
+        "attempts": 0,
+        "cached": false,
+        "behavior": "clarify",
+        "version": "candidate",
+        "supported": false,
+        "success": true
+      },
+      {
+        "id": "R58",
+        "utc": "2026-12-23T19:32:42.136666+00:00",
+        "attempts": 0,
+        "cached": false,
+        "behavior": "unsupported",
+        "version": "candidate",
+        "supported": false,
+        "success": true
+      },
+      {
+        "id": "R59",
+        "utc": "2026-12-23T19:32:42.152758+00:00",
+        "attempts": 0,
+        "cached": false,
+        "behavior": "unsupported",
+        "version": "candidate",
+        "supported": false,
+        "success": true
+      },
+      {
+        "id": "R60",
+        "utc": "2026-12-23T19:32:42.159459+00:00",
+        "attempts": 0,
+        "cached": false,
+        "behavior": "unsupported",
+        "version": "candidate",
+        "supported": false,
+        "success": true
+      }
+    ]
+  }
+}

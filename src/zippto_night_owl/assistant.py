@@ -225,7 +225,12 @@ def dispatch(root, request):
         else:
             df = groups[key][list(dict.fromkeys([key, metric, "orders"]))]
         if intent == "ranking":
-            df = df.sort_values(metric, ascending=False)
+            df = df.sort_values(
+                [metric, "city"],
+                ascending=[req.get("direction", "desc") == "asc", True],
+                na_position="last",
+            ).head(req.get("k", len(CITIES)))
+            scope += f" · {req.get('direction', 'desc')} · up to {req.get('k', len(CITIES))} cities"
         rows = df.to_dict("records")
         summary = " · ".join(f"{r[key]} {shown(r[metric])}" for r in rows) or "No observations"
     else:
